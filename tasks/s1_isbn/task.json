@@ -1,0 +1,9 @@
+{
+  "id": "s1_isbn",
+  "type": "simple",
+  "title": "ISBN-10 and ISBN-13 validation and conversion",
+  "why_this_type": "Well-known, fully specified checksums. Many small rules (separators, X, prefixes, types).",
+  "visible_expected_failures": [],
+  "human_rating": false,
+  "generated_by": "src/build_tasks.py"
+}

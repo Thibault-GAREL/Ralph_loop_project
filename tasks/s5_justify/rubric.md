@@ -1,0 +1,1 @@
+Done means wrap and justify follow every rule: paragraph detection, greedy breaking, long words cut into width-sized pieces whose last piece continues the flow, one empty string between paragraphs, extra spaces on the leftmost gaps, last lines and one-word lines left as is, and the ValueError and TypeError cases.

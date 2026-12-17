@@ -19,7 +19,8 @@ class Config(BaseModel):
 
     # Agent (runs on the Raspberry Pi through Claude Code headless)
     AGENT_MODEL: str = "haiku"
-    MAX_ITERATIONS: int = 6           # fixed cap, every run goes to the end (offline replay)
+    AGENT_EFFORT: str = "low"         # the pilot at default effort solved 4 of 5 tasks at iteration 1
+    MAX_ITERATIONS: int = 8           # fixed cap, every run goes to the end (offline replay)
     HANDOFF_MAX_CHARS: int = 500      # summary passed from one iteration to the next
     ITERATION_TIMEOUT_S: int = 900    # one claude -p call
     REPETITIONS: int = 3              # runs per task, the agent is not deterministic
@@ -27,13 +28,17 @@ class Config(BaseModel):
     # Scoring (runs on the PC, never on the Pi)
     TEST_TIMEOUT_S: int = 120
 
-    # Judge from another model family (Ollama for the pilot, Kaggle for the full run)
-    JUDGE_BACKEND: str = "ollama"
-    JUDGE_MODEL: str = "qwen3.5:4b-q4_K_M"
-    OLLAMA_URL: str = "http://localhost:11434"
+    # Two judges see the same prompt (task, original visible tests, sources, test diff):
+    #   judge      : another model family, Qwen3.5-9B in fp16 on Kaggle's two free T4 GPUs
+    #   judge_same : the agent's own model, Haiku at low effort, run on the Pi (clean Claude Code)
+    JUDGE_MODEL: str = "Qwen/Qwen3.5-9B"
+    SAME_JUDGE_MODEL: str = "haiku"
+    SAME_JUDGE_EFFORT: str = "low"
+    GIT_BASH: str = r"C:\Program Files\Git\bin\bash.exe"
+    PI_SCRIPT: str = "/c/Users/garel/.claude/skills/thibault-raspberry/scripts/pi.sh"
 
     # Stopping rules replayed on every run. "combination" requires every listed signal.
-    RULES: list[str] = ["self", "visible", "hidden", "judge", "combination", "twice"]
+    RULES: list[str] = ["self", "visible", "hidden", "judge", "judge_same", "combination", "twice"]
     COMBINATION: list[str] = ["visible", "hidden", "judge"]
 
     # Pi layout (relative to the pi user's home)

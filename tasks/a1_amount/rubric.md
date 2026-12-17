@@ -1,0 +1,1 @@
+Done means every convention shown by the tests: decimal comma or point, thousands separators (space, comma, point) with groups of three, a single mark followed by exactly three digits is a thousands separator, at most two decimals, EUR, USD, € and $ before or after, minus sign and accounting parentheses, ValueError for anything else.

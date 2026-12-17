@@ -17,7 +17,7 @@ Layout on the Pi (relative to ~/ralph):
 Transcripts live outside the workspace so the agent does not stumble on them.
 
 Usage:
-    python3 ralph.py run   --task t01_simple_roman --rep 1
+    python3 ralph.py run   --task t01_simple_roman --rep 1 --effort low
     python3 ralph.py batch --plan plan.txt          # one "task_id rep" per line, skips finished runs
 """
 
@@ -90,9 +90,10 @@ def extract(tag: str, text: str) -> str | None:
     return found[-1].strip() if found else None
 
 
-def call_agent(prompt: str, workspace: Path, transcript: Path, model: str, timeout: int) -> dict:
+def call_agent(prompt: str, workspace: Path, transcript: Path, model: str, effort: str | None,
+               timeout: int) -> dict:
     """One fresh Claude Code call. Returns the final 'result' event, plus our own fields."""
-    cmd = [CLAUDE, "-p", prompt, "--model", model,
+    cmd = [CLAUDE, "-p", prompt, "--model", model, *(["--effort", effort] if effort else []),
            "--output-format", "stream-json", "--verbose",
            "--dangerously-skip-permissions", "--no-session-persistence",
            "--settings", CLAUDE_SETTINGS]
@@ -123,9 +124,10 @@ def is_limit(result: dict) -> bool:
     return bool(result.get("is_error")) and bool(LIMIT_PATTERN.search(text))
 
 
-def run(task_id: str, rep: int, model: str, max_iter: int, chars: int, timeout: int) -> bool:
+def run(task_id: str, rep: int, model: str, effort: str | None, max_iter: int, chars: int,
+        timeout: int) -> bool:
     """Run (or resume) one task. Returns False if it had to stop on the plan limit."""
-    run_id = f"{task_id}_r{rep}"
+    run_id = f"{task_id}_{effort}_r{rep}" if effort else f"{task_id}_r{rep}"
     task_dir = HOME / "tasks" / task_id
     workspace = HOME / "work" / run_id
     logs = HOME / "logs" / run_id
@@ -143,14 +145,14 @@ def run(task_id: str, rep: int, model: str, max_iter: int, chars: int, timeout: 
     records_path = logs / "iterations.jsonl"
     records = [json.loads(x) for x in records_path.read_text().splitlines()] if records_path.exists() else []
     handoff = records[-1]["handoff"] if records else None
-    log(f"{run_id} : start at iteration {len(records) + 1}/{max_iter}, model {model}")
+    log(f"{run_id} : start at iteration {len(records) + 1}/{max_iter}, model {model}, effort {effort}")
 
     for i in range(len(records) + 1, max_iter + 1):
         prompt = PROMPT_TEMPLATE.format(
             i=i, n=max_iter, task=task_text.strip(), chars=chars,
             handoff=handoff or "None, this is the first iteration.")
         for wait in range(LIMIT_MAX_WAITS + 1):
-            result = call_agent(prompt, workspace, logs / f"iter_{i:02d}.jsonl", model, timeout)
+            result = call_agent(prompt, workspace, logs / f"iter_{i:02d}.jsonl", model, effort, timeout)
             if not is_limit(result):
                 break
             if wait == LIMIT_MAX_WAITS:
@@ -165,7 +167,7 @@ def run(task_id: str, rep: int, model: str, max_iter: int, chars: int, timeout: 
         handoff = (raw_handoff or "")[:chars]
         usage = result.get("usage", {}) or {}
         record = {
-            "run_id": run_id, "task_id": task_id, "rep": rep, "iter": i, "model": model,
+            "run_id": run_id, "task_id": task_id, "rep": rep, "iter": i, "model": model, "effort": effort,
             "promise": extract("promise", text) == "DONE",
             "handoff": handoff,
             "handoff_raw_chars": len(raw_handoff) if raw_handoff is not None else None,
@@ -205,11 +207,12 @@ def main() -> None:
     parser.add_argument("--rep", type=int, default=1)
     parser.add_argument("--plan")
     parser.add_argument("--model", default="haiku")
+    parser.add_argument("--effort", default=None, help="low, medium, high... (default: Claude Code's)")
     parser.add_argument("--max-iter", type=int, default=6)
     parser.add_argument("--handoff-chars", type=int, default=500)
     parser.add_argument("--timeout", type=int, default=900)
     args = parser.parse_args()
-    opts = dict(model=args.model, max_iter=args.max_iter, chars=args.handoff_chars, timeout=args.timeout)
+    opts = dict(model=args.model, effort=args.effort, max_iter=args.max_iter, chars=args.handoff_chars, timeout=args.timeout)
 
     if args.mode == "run":
         ok = run(args.task, args.rep, **opts)

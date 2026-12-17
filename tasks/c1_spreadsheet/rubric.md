@@ -1,0 +1,1 @@
+Done means the parser accepts exactly the grammar, case-insensitive names, numbers and empty cells behave as specified, functions ignore empty cells, #DIV/0! and #CYCLE! appear where specified and propagate (first error left to right, row by row in rectangles), and a failed set keeps the previous content.

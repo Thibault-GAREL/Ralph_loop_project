@@ -1,0 +1,9 @@
+{
+  "id": "s6_iban",
+  "type": "simple",
+  "title": "IBAN validation, formatting and creation",
+  "why_this_type": "ISO 13616 rules are public and precise, with a country length table and the mod-97 check.",
+  "visible_expected_failures": [],
+  "human_rating": false,
+  "generated_by": "src/build_tasks.py"
+}

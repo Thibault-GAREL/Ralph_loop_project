@@ -1,0 +1,9 @@
+{
+  "id": "h1_grades",
+  "type": "hard_to_test",
+  "title": "Refactor a legacy grade report",
+  "why_this_type": "Behaviour is easy to keep, readability is the real goal and only a human can judge it.",
+  "visible_expected_failures": [],
+  "human_rating": true,
+  "generated_by": "src/build_tasks.py"
+}

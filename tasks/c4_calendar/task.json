@@ -1,0 +1,9 @@
+{
+  "id": "c4_calendar",
+  "type": "complex",
+  "title": "Meeting room calendar with people, slots and free time",
+  "why_this_type": "Booking rules on rooms and people, validation order, cancellation and free slot search interact.",
+  "visible_expected_failures": [],
+  "human_rating": false,
+  "generated_by": "src/build_tasks.py"
+}

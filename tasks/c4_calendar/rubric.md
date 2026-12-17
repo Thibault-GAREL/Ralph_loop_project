@@ -1,0 +1,1 @@
+Done means bookings follow every rule and the check order (room, values, room conflict, person conflict), touching bookings are allowed, ids grow and are never reused, cancel raises KeyError for unknown ids, free slots are maximal, ordered and filtered by length, and bookings_of is sorted by start then room.

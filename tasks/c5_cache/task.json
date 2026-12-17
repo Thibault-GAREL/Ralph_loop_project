@@ -1,0 +1,9 @@
+{
+  "id": "c5_cache",
+  "type": "complex",
+  "title": "LRU cache with expiry, statistics and resizing",
+  "why_this_type": "Recency, expiry, eviction order and four counters must stay consistent across every method.",
+  "visible_expected_failures": [],
+  "human_rating": false,
+  "generated_by": "src/build_tasks.py"
+}

@@ -1,0 +1,1 @@
+Done means parsing, validation and precedence follow SemVer 2.0.0 exactly as specified, including numeric versus alphanumeric identifiers, shorter pre-release lower, build metadata ignored, leading zero rules and a stable sort.

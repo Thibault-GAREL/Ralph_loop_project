@@ -1,0 +1,1 @@
+Done means every method follows the specification: validation order and exception types, overdrafts, history entries and kinds, interest in opening order with half-even rounding, failed calls changing nothing, and undo restoring the exact previous state, including after open and interest.

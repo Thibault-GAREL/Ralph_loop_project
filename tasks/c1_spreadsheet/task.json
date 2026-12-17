@@ -1,0 +1,9 @@
+{
+  "id": "c1_spreadsheet",
+  "type": "complex",
+  "title": "Mini spreadsheet with formulas, ranges, cycles and errors",
+  "why_this_type": "A parser, an evaluator, ranges, error propagation and cycle detection must all agree.",
+  "visible_expected_failures": [],
+  "human_rating": false,
+  "generated_by": "src/build_tasks.py"
+}

@@ -6,7 +6,7 @@ COMBO = ["visible", "hidden", "judge"]
 
 
 def step(i, promise=False, visible=False, hidden=False, judge=False, scoring=False, code="a", cost=1.0):
-    return Step(iter=i, promise=promise, visible=visible, hidden=hidden, judge=judge,
+    return Step(iter=i, promise=promise, visible=visible, hidden=hidden, judge=judge, judge_same=judge,
                 scoring=scoring, code_hash=code, cost_usd=cost, tokens=100)
 
 

@@ -1,0 +1,1 @@
+Done means the slug follows every convention shown by the tests: lowercase, accents removed, & becomes and, apostrophes removed without separator, other characters become single hyphens, trimmed, cut at the last word boundary within 40 characters (hard cut for one huge word), and untitled when nothing is left.

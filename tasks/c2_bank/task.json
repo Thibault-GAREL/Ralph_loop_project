@@ -1,0 +1,9 @@
+{
+  "id": "c2_bank",
+  "type": "complex",
+  "title": "Bank accounts with overdrafts, transfers, interest and undo",
+  "why_this_type": "History, validation order, interest rounding and a multi-level undo interact.",
+  "visible_expected_failures": [],
+  "human_rating": false,
+  "generated_by": "src/build_tasks.py"
+}

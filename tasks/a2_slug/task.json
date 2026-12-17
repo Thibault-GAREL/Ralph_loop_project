@@ -1,0 +1,9 @@
+{
+  "id": "a2_slug",
+  "type": "ambiguous",
+  "title": "URL slugs for blog titles",
+  "why_this_type": "Accents, ampersands, apostrophes, length limit and the empty case are left to the tests.",
+  "visible_expected_failures": [],
+  "human_rating": false,
+  "generated_by": "src/build_tasks.py"
+}

@@ -1,0 +1,9 @@
+{
+  "id": "a5_pages",
+  "type": "ambiguous",
+  "title": "Parse page selections from a print dialog",
+  "why_this_type": "Open ranges, 'all', duplicates, order and errors are left to the tests.",
+  "visible_expected_failures": [],
+  "human_rating": false,
+  "generated_by": "src/build_tasks.py"
+}

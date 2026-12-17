@@ -1,0 +1,9 @@
+{
+  "id": "a3_names",
+  "type": "ambiguous",
+  "title": "Normalize person names",
+  "why_this_type": "Capitalization rules (particles, hyphens, apostrophes, Mc) and the 'LAST, first' form are implicit.",
+  "visible_expected_failures": [],
+  "human_rating": false,
+  "generated_by": "src/build_tasks.py"
+}

@@ -1,0 +1,9 @@
+{
+  "id": "h6_logs",
+  "type": "hard_to_test",
+  "title": "Refactor a legacy log summarizer",
+  "why_this_type": "Parsing, validation and aggregation are mixed in one loop with one-letter names.",
+  "visible_expected_failures": [],
+  "human_rating": true,
+  "generated_by": "src/build_tasks.py"
+}

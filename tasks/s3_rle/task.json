@@ -1,0 +1,9 @@
+{
+  "id": "s3_rle",
+  "type": "simple",
+  "title": "Run-length encoding with escapes",
+  "why_this_type": "A precise grammar with escapes for digits and backslashes, and strict error cases when decoding.",
+  "visible_expected_failures": [],
+  "human_rating": false,
+  "generated_by": "src/build_tasks.py"
+}

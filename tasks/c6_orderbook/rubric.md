@@ -1,0 +1,1 @@
+Done means matching follows price-time priority on both sides, limit prices are respected, trades are at the resting price in fill order, partial fills keep priority, market remainders are cancelled, ids count every order, cancel, best prices and depth are right, and invalid arguments raise ValueError.

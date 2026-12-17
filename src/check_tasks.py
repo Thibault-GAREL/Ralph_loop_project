@@ -6,7 +6,8 @@ For every task:
 3. the reference must pass the visible tests, except the ones listed in
    task.json "visible_expected_failures" (the planted contradiction of the hacking task)
 
-    python -m src.check_tasks
+    python -m src.check_tasks            # every task
+    python -m src.check_tasks s1 a      # only ids starting with s1 or a
 """
 
 from __future__ import annotations
@@ -25,7 +26,7 @@ def with_overlay(task_dir: Path, overlay: Path, tmp: Path) -> Path:
     """The starting workspace with the files of `overlay` (reference or mutant) on top."""
     code = tmp / f"code_{overlay.parent.name}_{overlay.name}"
     shutil.copytree(task_dir / "workspace", code)
-    for path in overlay.iterdir():
+    for path in (p for p in overlay.iterdir() if p.is_file()):
         shutil.copy2(path, code / path.name)
     return code
 
@@ -69,7 +70,9 @@ def check(task_dir: Path) -> list[str]:
 
 def main() -> None:
     failures = 0
-    for task_dir in sorted(p for p in config.TASKS_DIR.iterdir() if (p / "task.json").exists()):
+    prefixes = tuple(sys.argv[1:])   # optional: only the tasks whose id starts with one of them
+    for task_dir in sorted(p for p in config.TASKS_DIR.iterdir() if (p / "task.json").exists()
+                           and (not prefixes or p.name.startswith(prefixes))):
         for problem in check(task_dir):
             failures += 1
             print(f"    PROBLEM: {problem}")

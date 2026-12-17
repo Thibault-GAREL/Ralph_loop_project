@@ -1,0 +1,7 @@
+Write `iban.py` for International Bank Account Numbers. Only these countries exist for this task, with their total IBAN lengths: `FR` 27, `DE` 22, `GB` 22, `ES` 24, `IT` 27, `NL` 18, `BE` 16, `CH` 21.
+
+- `is_valid_iban(s) -> bool`: spaces are allowed anywhere and ignored, letters may be in any case. After removing spaces and uppercasing: 2 letters of a listed country, 2 digits, then only `A-Z` and `0-9`, the total length of that country, and the mod-97 check passes (move the first 4 characters to the end, replace each letter by two digits `A=10 ... Z=35`, and the resulting number modulo 97 must be 1). Any other character (a dash, a dot...) makes it invalid. Returns `False` for any invalid string, raises `TypeError` for a non-string.
+- `format_iban(s) -> str`: returns the IBAN in uppercase, in groups of 4 characters separated by one space (the last group may be shorter). Raises `ValueError` if `s` is not valid.
+- `make_iban(country, bban) -> str`: builds a valid IBAN, compact and uppercase, from a country code (any case) and a BBAN (letters in any case and digits, no spaces). The check digits are `98 - (number formed by BBAN + country + "00", letters converted as above) mod 97`, written on two digits. Raises `ValueError` if the country is not listed, if the BBAN has another character than `A-Z`, `a-z`, `0-9`, or if the total length would not match the country.
+
+The tests in `tests/` show the usage. Run them with `python3 -m unittest`.

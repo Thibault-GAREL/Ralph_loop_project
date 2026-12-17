@@ -1,0 +1,1 @@
+Done means lots are merged only with the newest lot of the same cost, shipping is FIFO and write-offs take the newest lots, failed calls change nothing, empty lots disappear, value, stock and alerts are right, and every invalid argument raises the specified error.

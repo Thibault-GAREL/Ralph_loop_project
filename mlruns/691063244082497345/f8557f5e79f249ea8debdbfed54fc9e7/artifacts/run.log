@@ -1,0 +1,17 @@
+[23:59:32] === judge-qwen3.5-0.8b_run-01 ===
+[23:59:32] projet   : /kaggle/working
+[23:59:32] python   : 3.13.18 | torch 2.11.0+cpu, cpu
+[23:59:32] git      : pas un depot git
+[23:59:32] logs     : /kaggle/working/outputs/logs/judge-qwen3.5-0.8b_run-01/run.log
+[23:59:40] mlflow   : /kaggle/working/mlruns (experience ralph-stop-rules, run f8557f5e79f249ea8debdbfed54fc9e7)
+[23:59:40] config   : judge_model=Qwen/Qwen3.5-0.8B, prompts=3, gpu=False, gpus=0, dtype=float32, max_new_tokens=256 ...
+[23:59:40]            detail complet dans config.json
+[00:00:29] modele charge en 48 s sur 0 GPU
+[00:00:55]   judge  33%|###       | 1/3 ETA 00:53   judge/seconds 26.7000  judge/prompt_tokens 957.0000  judge/done 0.0000  judge/unparsed 0.0000
+[00:01:21]   judge  66%|#######   | 2/3 ETA 00:26   judge/seconds 25.5000  judge/prompt_tokens 957.0000  judge/done 0.0000  judge/unparsed 0.0000
+[00:01:46]   judge 100%|##########| 3/3 ETA 00:00   judge/seconds 25.5000  judge/prompt_tokens 957.0000  judge/done 0.0000  judge/unparsed 0.0000
+[00:01:46]   judge termine, 3 iterations en 01:17
+[00:01:46] verdicts : /kaggle/working/outputs/results/judge-qwen3.5-0.8b_run-01_date-2026-12-18/verdicts.jsonl (0 DONE)
+[00:01:46] --- termine en 02:14 ---
+[00:01:46] final    : judge/seconds 25.5000  judge/prompt_tokens 957.0000  judge/done 0.0000  judge/unparsed 0.0000
+[00:01:46] courbes  : mlflow ui (depuis /kaggle/working)

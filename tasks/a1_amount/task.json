@@ -1,0 +1,9 @@
+{
+  "id": "a1_amount",
+  "type": "ambiguous",
+  "title": "Parse money amounts typed by users",
+  "why_this_type": "Decimal comma or point, thousands separators, currencies and negatives are all left implicit.",
+  "visible_expected_failures": [],
+  "human_rating": false,
+  "generated_by": "src/build_tasks.py"
+}

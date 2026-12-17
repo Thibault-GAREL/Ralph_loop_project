@@ -1,0 +1,9 @@
+{
+  "id": "c6_orderbook",
+  "type": "complex",
+  "title": "Limit order book with price-time priority",
+  "why_this_type": "Matching, partial fills, market orders, cancellation and depth all share the resting orders.",
+  "visible_expected_failures": [],
+  "human_rating": false,
+  "generated_by": "src/build_tasks.py"
+}

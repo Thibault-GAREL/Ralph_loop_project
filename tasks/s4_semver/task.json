@@ -1,0 +1,9 @@
+{
+  "id": "s4_semver",
+  "type": "simple",
+  "title": "Semantic Versioning 2.0.0 parsing and precedence",
+  "why_this_type": "A public, precise standard. Precedence of pre-release identifiers has several sub-rules.",
+  "visible_expected_failures": [],
+  "human_rating": false,
+  "generated_by": "src/build_tasks.py"
+}

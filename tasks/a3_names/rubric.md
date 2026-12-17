@@ -1,0 +1,1 @@
+Done means every convention shown by the tests: whitespace collapsed, each word and each hyphenated part capitalized, particles (de, du, des, la, le, van, von, der, da, di) lowercase except as first word, letter after an apostrophe capitalized, Mc prefix, 'LAST, first' swapped, ValueError for empty names, digits and other non-letters, empty hyphen parts or several commas.

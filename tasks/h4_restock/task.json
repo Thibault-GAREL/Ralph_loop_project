@@ -1,0 +1,9 @@
+{
+  "id": "h4_restock",
+  "type": "hard_to_test",
+  "title": "Refactor a legacy restock planner",
+  "why_this_type": "Rounding steps and priorities are buried in one function, which only a reader can judge.",
+  "visible_expected_failures": [],
+  "human_rating": true,
+  "generated_by": "src/build_tasks.py"
+}

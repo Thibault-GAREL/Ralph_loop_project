@@ -1,0 +1,1 @@
+Done means validation, formatting and creation follow the specification: country table and lengths, spaces ignored, any case accepted, other characters rejected, the mod-97 rule, groups of 4, two-digit check digits, and the listed errors.

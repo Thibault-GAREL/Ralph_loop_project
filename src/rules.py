@@ -11,6 +11,7 @@ Signals per iteration i (1..N):
     visible   the original visible tests all pass           -> rule "visible"
     hidden    the hidden tests all pass                     -> rule "hidden"
     judge     the cross-family judge says the task is done  -> rule "judge"
+    judge_same the agent's own model, as a judge, says done -> rule "judge_same"
     all of config.COMBINATION                               -> rule "combination"
     visible passes at i-1 and i with unchanged code         -> rule "twice" (Yang et al., 2026)
 """
@@ -27,6 +28,7 @@ class Step:
     visible: bool
     hidden: bool
     judge: bool | None      # None when the judge has not been run yet
+    judge_same: bool | None
     scoring: bool
     code_hash: str
     cost_usd: float
@@ -54,8 +56,8 @@ def fires(rule: str, steps: list[Step], k: int, combination: list[str]) -> bool 
         return s.promise
     if rule in ("visible", "hidden"):
         return getattr(s, rule)
-    if rule == "judge":
-        return s.judge
+    if rule in ("judge", "judge_same"):
+        return getattr(s, rule)
     if rule == "combination":
         values = [fires(part, steps, k, combination) for part in combination]
         return None if None in values else all(values)
@@ -84,7 +86,8 @@ def replay(rule: str, steps: list[Step], combination: list[str]) -> Outcome | No
         category = "true_finish" if real else "false_finish"
     else:
         category = "no_stop_success" if real else "no_stop_failure"
-    uses_judge = rule == "judge" or (rule == "combination" and "judge" in combination)
+    uses_judge = rule in ("judge", "judge_same") or (
+        rule == "combination" and any(part.startswith("judge") for part in combination))
     return Outcome(
         rule=rule,
         stop_iter=steps[stop].iter if stop is not None else None,

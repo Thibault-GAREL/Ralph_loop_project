@@ -1,0 +1,9 @@
+{
+  "id": "h3_password",
+  "type": "hard_to_test",
+  "title": "Refactor a legacy password checker",
+  "why_this_type": "Opaque flags (a, b, c, d) and a long function: only a reader can tell if it became clear.",
+  "visible_expected_failures": [],
+  "human_rating": true,
+  "generated_by": "src/build_tasks.py"
+}

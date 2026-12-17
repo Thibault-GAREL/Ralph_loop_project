@@ -1,0 +1,9 @@
+{
+  "id": "c3_inventory",
+  "type": "complex",
+  "title": "FIFO inventory with cost lots, write-offs and alerts",
+  "why_this_type": "Lot merging, FIFO shipping, LIFO write-offs and alerts interact through shared lots.",
+  "visible_expected_failures": [],
+  "human_rating": false,
+  "generated_by": "src/build_tasks.py"
+}

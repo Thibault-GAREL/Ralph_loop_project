@@ -1,0 +1,1 @@
+Done means both functions follow every rule: start day not counted, negative n, n == 0 rolls forward, holidays, half-open counting, negative count for reversed ranges, strict YYYY-MM-DD validation (holidays included) and TypeError for a non-int or bool n.

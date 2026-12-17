@@ -1,0 +1,9 @@
+{
+  "id": "h5_schedule",
+  "type": "hard_to_test",
+  "title": "Refactor a legacy meeting conflict finder",
+  "why_this_type": "Overlap, shared people and travel time are tangled in nested loops and duplicated ordering code.",
+  "visible_expected_failures": [],
+  "human_rating": true,
+  "generated_by": "src/build_tasks.py"
+}

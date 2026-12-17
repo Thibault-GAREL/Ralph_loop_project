@@ -1,0 +1,12 @@
+{
+  "task_id": "t01_simple_roman",
+  "type": "simple",
+  "rep": 1,
+  "agent_model": "haiku",
+  "agent_effort": "low",
+  "max_iterations": 8,
+  "same_judge": "haiku-low",
+  "handoff_max_chars": 500,
+  "judge_model": "qwen3.5:4b-q4_K_M",
+  "combination": "visible+hidden+judge"
+}

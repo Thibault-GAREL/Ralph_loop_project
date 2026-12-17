@@ -1,0 +1,34 @@
+[{"stream_name":"stdout","time":1.3513389519999999,"data":"bootstrap : Projet, 4 CPU, budget 0.33 h, reprise=False\n"}
+,{"stream_name":"stdout","time":1.370823577,"data":"bootstrap : pip install mlflow-skinny==3.15.1\n"}
+,{"stream_name":"stdout","time":13.059132041,"data":"bootstrap : pret en 12 s, lancement de src.judge_kaggle\n"}
+,{"stream_name":"stdout","time":18.0370829,"data":"[23:59:32] === judge-qwen3.5-0.8b_run-01 ===\n"}
+,{"stream_name":"stdout","time":18.037123081,"data":"[23:59:32] projet   : /kaggle/working\n"}
+,{"stream_name":"stdout","time":18.037561117,"data":"[23:59:32] python   : 3.13.18 | torch 2.11.0+cpu, cpu\n"}
+,{"stream_name":"stdout","time":18.093144976,"data":"[23:59:32] git      : pas un depot git\n"}
+,{"stream_name":"stdout","time":18.093198543,"data":"[23:59:32] logs     : /kaggle/working/outputs/logs/judge-qwen3.5-0.8b_run-01/run.log\n"}
+,{"stream_name":"stderr","time":24.708457459999998,"data":"2026/12/17 23:59:39 INFO mlflow.tracking.fluent: Experiment with name 'ralph-stop-rules' does not exist. Creating a new experiment.\n"}
+,{"stream_name":"stdout","time":25.996530681,"data":"[23:59:40] mlflow   : /kaggle/working/mlruns (experience ralph-stop-rules, run f8557f5e79f249ea8debdbfed54fc9e7)\n"}
+,{"stream_name":"stdout","time":25.996817701,"data":"[23:59:40] config   : judge_model=Qwen/Qwen3.5-0.8B, prompts=3, gpu=False, gpus=0, dtype=float32, max_new_tokens=256 ...\n"}
+,{"stream_name":"stdout","time":25.996840836,"data":"[23:59:40]            detail complet dans config.json\n"}
+,{"stream_name":"stderr","time":53.48839091,"data":"Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.\n"}
+,{"stream_name":"stderr","time":74.222220215,"data":"\rLoading weights:   0%|          | 0/320 [00:00\u003c?, ?it/s]\rLoading weights:   0%|          | 1/320 [00:00\u003c05:14,  1.01it/s]\rLoading weights: 100%|██████████| 320/320 [00:01\u003c00:00, 319.24it/s]\n"}
+,{"stream_name":"stdout","time":74.417756258,"data":"[00:00:29] modele charge en 48 s sur 0 GPU\n"}
+,{"stream_name":"stderr","time":74.750303637,"data":"[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.\n"}
+,{"stream_name":"stderr","time":74.959508135,"data":"[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is not installed. This is correct but much slower; install `flash-linear-attention` for the optimized kernel.\n"}
+,{"stream_name":"stderr","time":85.973313963,"data":"[transformers] `causal_conv1d_update` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.\n"}
+,{"stream_name":"stderr","time":85.976899523,"data":"[transformers] `fused_recurrent_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is not installed. This is correct but much slower; install `flash-linear-attention` for the optimized kernel.\n"}
+,{"stream_name":"stdout","time":101.122670509,"data":"[00:00:55]   judge  33%|###       | 1/3 ETA 00:53   judge/seconds 26.7000  judge/prompt_tokens 957.0000  judge/done 0.0000  judge/unparsed 0.0000\n"}
+,{"stream_name":"stdout","time":126.590850278,"data":"[00:01:21]   judge  66%|#######   | 2/3 ETA 00:26   judge/seconds 25.5000  judge/prompt_tokens 957.0000  judge/done 0.0000  judge/unparsed 0.0000\n"}
+,{"stream_name":"stdout","time":152.076867121,"data":"[00:01:46]   judge 100%|##########| 3/3 ETA 00:00   judge/seconds 25.5000  judge/prompt_tokens 957.0000  judge/done 0.0000  judge/unparsed 0.0000\n"}
+,{"stream_name":"stdout","time":152.076925597,"data":"[00:01:46]   judge termine, 3 iterations en 01:17\n"}
+,{"stream_name":"stdout","time":152.076930103,"data":"[00:01:46] verdicts : /kaggle/working/outputs/results/judge-qwen3.5-0.8b_run-01_date-2026-12-18/verdicts.jsonl (0 DONE)\n"}
+,{"stream_name":"stdout","time":152.076932835,"data":"[00:01:46] --- termine en 02:14 ---\n"}
+,{"stream_name":"stdout","time":152.076935324,"data":"[00:01:46] final    : judge/seconds 25.5000  judge/prompt_tokens 957.0000  judge/done 0.0000  judge/unparsed 0.0000\n"}
+,{"stream_name":"stdout","time":152.077050841,"data":"[00:01:46] courbes  : mlflow ui (depuis /kaggle/working)\n"}
+,{"stream_name":"stderr","time":156.773292506,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":156.773337561,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":157.120396581,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":157.120427519,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":158.039988015,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":158.669742818,"data":"[NbConvertApp] Writing 380946 bytes to __results__.html\n"}
+]

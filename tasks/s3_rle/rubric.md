@@ -1,0 +1,1 @@
+Done means encode and decode follow the grammar exactly: escapes for ASCII digits and backslashes only, counts of at least 2 without leading zeros, every listed ValueError, TypeError for non-strings, and decode accepting non canonical sequences.

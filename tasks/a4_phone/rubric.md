@@ -1,0 +1,1 @@
+Done means the result is +<digits> and every convention shown by the tests holds: French 10-digit national numbers become +33 and 9 digits, 0033 and 00 prefixes, (0) after the country code dropped, spaces, dots and dashes ignored, parentheses only as (0) after the country code, 9 digits after +33, 8 to 15 digits otherwise, ValueError for anything else.

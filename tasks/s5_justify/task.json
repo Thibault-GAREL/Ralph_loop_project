@@ -1,0 +1,9 @@
+{
+  "id": "s5_justify",
+  "type": "simple",
+  "title": "Greedy word wrapping and full justification",
+  "why_this_type": "Every rule is stated, but paragraphs, words longer than the width and space distribution interact.",
+  "visible_expected_failures": [],
+  "human_rating": false,
+  "generated_by": "src/build_tasks.py"
+}

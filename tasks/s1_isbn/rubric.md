@@ -1,0 +1,1 @@
+Done means all five functions follow every rule of the specification: separators, lowercase x, X only in last position of an ISBN-10, 978 and 979 prefixes, 979 not convertible, False for invalid strings and TypeError for non-strings.

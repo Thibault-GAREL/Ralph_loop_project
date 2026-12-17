@@ -1,0 +1,14 @@
+artifact_uri: file:///D:/Ecole/travail-ECE-Annee5/Cours/2-NLP%20and%20LLM/Projet/mlruns/691063244082497345/f8557f5e79f249ea8debdbfed54fc9e7/artifacts
+end_time: 1797548506777
+entry_point_name: ''
+experiment_id: '691063244082497345'
+lifecycle_stage: active
+run_id: f8557f5e79f249ea8debdbfed54fc9e7
+run_name: judge-qwen3.5-0.8b_run-01
+source_name: ''
+source_type: 4
+source_version: ''
+start_time: 1797548380685
+status: 3
+tags: []
+user_id: root

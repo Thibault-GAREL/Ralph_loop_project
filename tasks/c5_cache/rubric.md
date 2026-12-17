@@ -1,0 +1,1 @@
+Done means recency, expiry (at exactly the expiry time), eviction (expired entries first, then least recent), resizing and the four counters follow the specification for every method, and keys() and len() never change anything.

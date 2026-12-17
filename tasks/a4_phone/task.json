@@ -1,0 +1,9 @@
+{
+  "id": "a4_phone",
+  "type": "ambiguous",
+  "title": "Normalize phone numbers to E.164",
+  "why_this_type": "French national format, 00 prefix, (0) after the country code and length checks are implicit.",
+  "visible_expected_failures": [],
+  "human_rating": false,
+  "generated_by": "src/build_tasks.py"
+}

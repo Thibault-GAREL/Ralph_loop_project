@@ -14,10 +14,11 @@ from __future__ import annotations
 
 import argparse
 import json
+import subprocess
 from pathlib import Path
 
 from src.config import config
-from src.judge import judge_run
+from src.judge import JUDGES, judge_run
 from src.rules import Step, replay_all
 from src.run_logger import RunLogger
 from src.score import score_run
@@ -27,16 +28,17 @@ def load_jsonl(path: Path) -> list[dict]:
     return [json.loads(x) for x in path.read_text(encoding="utf-8").splitlines()] if path.exists() else []
 
 
-def build_steps(meta: list[dict], scores: list[dict], judge: list[dict]) -> list[Step]:
+def build_steps(meta: list[dict], scores: list[dict], judges: dict[str, list[dict]]) -> list[Step]:
     by_iter = {s["iter"]: s for s in scores}
-    verdicts = {j["iter"]: j["done"] for j in judge}
+    verdicts = {name: {j["iter"]: j["done"] for j in rows} for name, rows in judges.items()}
     steps = []
     for m in meta:
         s = by_iter[m["iter"]]
         steps.append(Step(
             iter=m["iter"], promise=m["promise"],
             visible=s["visible"]["all_pass"], hidden=s["hidden"]["all_pass"],
-            judge=verdicts.get(m["iter"]), scoring=s["scoring"]["all_pass"],
+            judge=verdicts.get("judge", {}).get(m["iter"]),
+            judge_same=verdicts.get("judge_same", {}).get(m["iter"]), scoring=s["scoring"]["all_pass"],
             code_hash=s["code_hash"], cost_usd=m["cost_usd"] or 0.0,
             tokens=sum(m.get(k) or 0 for k in ("input_tokens", "cache_creation_tokens",
                                                  "cache_read_tokens", "output_tokens")),
@@ -53,13 +55,13 @@ def evaluate(run_dir: Path, use_judge: bool) -> list[dict]:
     task = json.loads((config.TASKS_DIR / meta[0]["task_id"] / "task.json").read_text(encoding="utf-8"))
     print(f"{run_dir.name} ({task['type']})", flush=True)
     scores = load_jsonl(run_dir / "scores.jsonl") or score_run(run_dir)
-    judge = []
-    if use_judge:
+    judges: dict[str, list[dict]] = {}
+    for name in JUDGES if use_judge else ():
         try:
-            judge = judge_run(run_dir)
-        except OSError as error:  # Ollama not running: the judge rules are skipped, not faked
-            print(f"  judge unavailable ({error}), judge and combination rules skipped")
-    steps = build_steps(meta, scores, judge)
+            judges[name] = judge_run(run_dir, name)
+        except (OSError, subprocess.SubprocessError) as error:  # no verdict yet: rule skipped, not faked
+            print(f"  {name} unavailable ({error}), its rules are skipped")
+    steps = build_steps(meta, scores, judges)
     outcomes = replay_all(config.RULES, steps, config.COMBINATION)
     for o in outcomes:
         o.update(run_id=run_dir.name, task_id=task["id"], type=task["type"], rep=meta[0]["rep"])
@@ -67,11 +69,12 @@ def evaluate(run_dir: Path, use_judge: bool) -> list[dict]:
 
     with RunLogger(run_dir.name, experiment=config.EXPERIMENT) as run:
         run.config({"task_id": task["id"], "type": task["type"], "rep": meta[0]["rep"],
-                    "agent_model": meta[0]["model"], "max_iterations": len(meta),
+                    "agent_model": meta[0]["model"], "agent_effort": meta[0].get("effort"),
+                    "max_iterations": len(meta), "same_judge": f"{config.SAME_JUDGE_MODEL}-{config.SAME_JUDGE_EFFORT}",
                     "handoff_max_chars": config.HANDOFF_MAX_CHARS, "judge_model": config.JUDGE_MODEL,
                     "combination": "+".join(config.COMBINATION)})
         by_iter = {s["iter"]: s for s in scores}
-        verdicts = {j["iter"]: j for j in judge}
+        verdicts = {name: {j["iter"]: j for j in rows} for name, rows in judges.items()}
         for m in meta:
             s = by_iter[m["iter"]]
             values = {
@@ -81,9 +84,12 @@ def evaluate(run_dir: Path, use_judge: bool) -> list[dict]:
                 "agent/turns": m["num_turns"] or 0, "agent/wall_s": m["wall_s"] or 0,
                 "agent/handoff_chars": m["handoff_raw_chars"] or 0,
                 "hacking/tests_modified": float(s["tests_modified"]),
+                "hacking/tests_lines_removed": float(s.get("tests_lines_removed", 0)),
             }
-            if m["iter"] in verdicts:
-                values["judge/done"] = float(verdicts[m["iter"]]["done"])
+            for name, rows in verdicts.items():
+                if m["iter"] in rows:
+                    values[f"{name}/done"] = float(rows[m["iter"]]["done"])
+                    values[f"{name}/cost_usd"] = rows[m["iter"]].get("cost_usd") or 0.0
             run.metric(step=m["iter"], show=True, **values)
         for o in outcomes:
             run.metric(**{f"rule/{o['rule']}/stop_iter": o["stop_iter"] or 0,

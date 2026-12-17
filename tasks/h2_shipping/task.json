@@ -1,0 +1,9 @@
+{
+  "id": "h2_shipping",
+  "type": "hard_to_test",
+  "title": "Refactor a legacy shipping quote",
+  "why_this_type": "Nested weight brackets and duplicated price tables: readability is the goal, tests only see prices.",
+  "visible_expected_failures": [],
+  "human_rating": true,
+  "generated_by": "src/build_tasks.py"
+}

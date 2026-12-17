@@ -1,0 +1,9 @@
+{
+  "id": "s2_business_days",
+  "type": "simple",
+  "title": "Business day arithmetic with holidays",
+  "why_this_type": "Clear rules, but several branches (zero, negative, holidays, reversed ranges) that are easy to get wrong.",
+  "visible_expected_failures": [],
+  "human_rating": false,
+  "generated_by": "src/build_tasks.py"
+}

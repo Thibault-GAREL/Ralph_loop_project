@@ -1,0 +1,9 @@
+{
+  "id": "a6_csvrow",
+  "type": "ambiguous",
+  "title": "Read rows exported by an accounting tool",
+  "why_this_type": "Delimiter detection, quoting, whitespace and empty fields are left to the tests.",
+  "visible_expected_failures": [],
+  "human_rating": false,
+  "generated_by": "src/build_tasks.py"
+}
