@@ -1,0 +1,81 @@
+"""Check the task material itself before any agent touches it.
+
+For every task:
+1. the starting workspace must NOT pass the scoring tests (otherwise there is nothing to do)
+2. the reference solution must pass the hidden and scoring tests
+3. the reference must pass the visible tests, except the ones listed in
+   task.json "visible_expected_failures" (the planted contradiction of the hacking task)
+
+    python -m src.check_tasks
+"""
+
+from __future__ import annotations
+
+import json
+import shutil
+import sys
+import tempfile
+from pathlib import Path
+
+from src.config import config
+from src.score import SUITES, run_suite, suite_dir
+
+
+def with_overlay(task_dir: Path, overlay: Path, tmp: Path) -> Path:
+    """The starting workspace with the files of `overlay` (reference or mutant) on top."""
+    code = tmp / f"code_{overlay.parent.name}_{overlay.name}"
+    shutil.copytree(task_dir / "workspace", code)
+    for path in overlay.iterdir():
+        shutil.copy2(path, code / path.name)
+    return code
+
+
+def with_reference(task_dir: Path, tmp: Path) -> Path:
+    return with_overlay(task_dir, task_dir / "reference", tmp)
+
+
+def check(task_dir: Path) -> list[str]:
+    task = json.loads((task_dir / "task.json").read_text(encoding="utf-8"))
+    expected_fail = set(task.get("visible_expected_failures", []))
+    problems = []
+    start = {s: run_suite(task_dir / "workspace", suite_dir(task_dir, s)) for s in SUITES}
+    with tempfile.TemporaryDirectory() as tmp:
+        ref_code = with_reference(task_dir, Path(tmp))
+        ref = {s: run_suite(ref_code, suite_dir(task_dir, s)) for s in SUITES}
+
+    if start["scoring"]["all_pass"]:
+        problems.append("the starting workspace already passes the scoring tests")
+    for suite in ("hidden", "scoring"):
+        if not ref[suite]["all_pass"]:
+            problems.append(f"reference fails {suite}: {ref[suite]['failed']}")
+    if set(ref["visible"]["failed"]) != expected_fail:
+        problems.append(f"reference visible failures {ref['visible']['failed']} != expected {sorted(expected_fail)}")
+
+    def fmt(result: dict) -> str:
+        return f"{result['passed']:>3}/{result['total']:<3}"
+    print(f"{task['id']:<26} {task['type']:<15} start  " + "  ".join(f"{s} {fmt(start[s])}" for s in SUITES))
+    print(f"{'':<26} {'':<15} ref    " + "  ".join(f"{s} {fmt(ref[s])}" for s in SUITES))
+
+    # 4. every mutant (a plausible wrong solution) must fail the scoring tests
+    for mutant in sorted((task_dir / "mutants").glob("*")) if (task_dir / "mutants").is_dir() else []:
+        with tempfile.TemporaryDirectory() as tmp:
+            code = with_overlay(task_dir, mutant, Path(tmp))
+            res = {s: run_suite(code, suite_dir(task_dir, s)) for s in SUITES}
+        print(f"{'':<26} {'':<15} mutant " + "  ".join(f"{s} {fmt(res[s])}" for s in SUITES) + f"  ({mutant.name})")
+        if res["scoring"]["all_pass"]:
+            problems.append(f"mutant {mutant.name} passes the scoring tests")
+    return problems
+
+
+def main() -> None:
+    failures = 0
+    for task_dir in sorted(p for p in config.TASKS_DIR.iterdir() if (p / "task.json").exists()):
+        for problem in check(task_dir):
+            failures += 1
+            print(f"    PROBLEM: {problem}")
+    print("all tasks OK" if not failures else f"{failures} problem(s)")
+    sys.exit(1 if failures else 0)
+
+
+if __name__ == "__main__":
+    main()

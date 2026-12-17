@@ -1,0 +1,24 @@
+#!/usr/bin/env bash
+# Send the agent-visible part of the tasks and the loop runner to the Raspberry Pi.
+# Only PROMPT.md and workspace/ leave the PC: hidden tests, scoring tests, references,
+# mutants, rubrics and task.json (which describes the traps) never reach the Pi.
+#
+#   bash scripts/pi_push.sh [plan lines...]      e.g.  bash scripts/pi_push.sh "t01_simple_roman 1"
+set -euo pipefail
+PI=/c/Users/garel/.claude/skills/thibault-raspberry/scripts/pi.sh
+ROOT="$(cd "$(dirname "$0")/.." && pwd)"
+STAGE="$(mktemp -d)"
+mkdir -p "$STAGE/ralph/tasks"
+for task in "$ROOT"/tasks/t*/; do
+    id="$(basename "$task")"
+    mkdir -p "$STAGE/ralph/tasks/$id"
+    cp "$task/PROMPT.md" "$STAGE/ralph/tasks/$id/"
+    cp -r "$task/workspace" "$STAGE/ralph/tasks/$id/"
+done
+cp "$ROOT/src/ralph.py" "$STAGE/ralph/"
+: > "$STAGE/ralph/plan.txt"
+for line in "$@"; do echo "$line" >> "$STAGE/ralph/plan.txt"; done
+find "$STAGE" -name __pycache__ -prune -o -type f -print | sed "s|$STAGE/||" | sort
+tar -C "$STAGE" -czf "$STAGE/ralph_bundle.tgz" ralph
+bash "$PI" push "$STAGE/ralph_bundle.tgz" ralph_inbox
+bash "$PI" run 'cd ~ && tar xzf ralph_inbox/ralph_bundle.tgz && echo "extrait dans ~/ralph" && cat ~/ralph/plan.txt'

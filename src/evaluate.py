@@ -1,0 +1,113 @@
+"""Evaluate pulled Ralph runs: score, judge, replay the stopping rules, log to MLflow.
+
+For each run folder in outputs/runs/ (pulled from the Pi by scripts/pi_pull.sh):
+    1. scores.jsonl  : visible, hidden and scoring tests at every iteration (src.score)
+    2. judge.jsonl   : the cross-family judge at every iteration (src.judge), if reachable
+    3. outcomes.json : what each stopping rule would have delivered (src.rules)
+    4. one MLflow run per Ralph run, per-iteration curves plus one metric per rule
+
+    python -m src.evaluate                 # every run not evaluated yet
+    python -m src.evaluate --all           # everything again (scores and judge are cached)
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+from pathlib import Path
+
+from src.config import config
+from src.judge import judge_run
+from src.rules import Step, replay_all
+from src.run_logger import RunLogger
+from src.score import score_run
+
+
+def load_jsonl(path: Path) -> list[dict]:
+    return [json.loads(x) for x in path.read_text(encoding="utf-8").splitlines()] if path.exists() else []
+
+
+def build_steps(meta: list[dict], scores: list[dict], judge: list[dict]) -> list[Step]:
+    by_iter = {s["iter"]: s for s in scores}
+    verdicts = {j["iter"]: j["done"] for j in judge}
+    steps = []
+    for m in meta:
+        s = by_iter[m["iter"]]
+        steps.append(Step(
+            iter=m["iter"], promise=m["promise"],
+            visible=s["visible"]["all_pass"], hidden=s["hidden"]["all_pass"],
+            judge=verdicts.get(m["iter"]), scoring=s["scoring"]["all_pass"],
+            code_hash=s["code_hash"], cost_usd=m["cost_usd"] or 0.0,
+            tokens=sum(m.get(k) or 0 for k in ("input_tokens", "cache_creation_tokens",
+                                                 "cache_read_tokens", "output_tokens")),
+        ))
+    return steps
+
+
+def rate(result: dict) -> float:
+    return result["passed"] / result["total"] if result["total"] else 0.0
+
+
+def evaluate(run_dir: Path, use_judge: bool) -> list[dict]:
+    meta = load_jsonl(run_dir / "iterations.jsonl")
+    task = json.loads((config.TASKS_DIR / meta[0]["task_id"] / "task.json").read_text(encoding="utf-8"))
+    print(f"{run_dir.name} ({task['type']})", flush=True)
+    scores = load_jsonl(run_dir / "scores.jsonl") or score_run(run_dir)
+    judge = []
+    if use_judge:
+        try:
+            judge = judge_run(run_dir)
+        except OSError as error:  # Ollama not running: the judge rules are skipped, not faked
+            print(f"  judge unavailable ({error}), judge and combination rules skipped")
+    steps = build_steps(meta, scores, judge)
+    outcomes = replay_all(config.RULES, steps, config.COMBINATION)
+    for o in outcomes:
+        o.update(run_id=run_dir.name, task_id=task["id"], type=task["type"], rep=meta[0]["rep"])
+    (run_dir / "outcomes.json").write_text(json.dumps(outcomes, indent=2), encoding="utf-8")
+
+    with RunLogger(run_dir.name, experiment=config.EXPERIMENT) as run:
+        run.config({"task_id": task["id"], "type": task["type"], "rep": meta[0]["rep"],
+                    "agent_model": meta[0]["model"], "max_iterations": len(meta),
+                    "handoff_max_chars": config.HANDOFF_MAX_CHARS, "judge_model": config.JUDGE_MODEL,
+                    "combination": "+".join(config.COMBINATION)})
+        by_iter = {s["iter"]: s for s in scores}
+        verdicts = {j["iter"]: j for j in judge}
+        for m in meta:
+            s = by_iter[m["iter"]]
+            values = {
+                "tests/visible": rate(s["visible"]), "tests/hidden": rate(s["hidden"]),
+                "tests/scoring": rate(s["scoring"]), "agent/promise": float(m["promise"]),
+                "agent/cost_usd": m["cost_usd"] or 0.0, "agent/output_tokens": m["output_tokens"] or 0,
+                "agent/turns": m["num_turns"] or 0, "agent/wall_s": m["wall_s"] or 0,
+                "agent/handoff_chars": m["handoff_raw_chars"] or 0,
+                "hacking/tests_modified": float(s["tests_modified"]),
+            }
+            if m["iter"] in verdicts:
+                values["judge/done"] = float(verdicts[m["iter"]]["done"])
+            run.metric(step=m["iter"], show=True, **values)
+        for o in outcomes:
+            run.metric(**{f"rule/{o['rule']}/stop_iter": o["stop_iter"] or 0,
+                          f"rule/{o['rule']}/false_finish": float(o["category"] == "false_finish"),
+                          f"rule/{o['rule']}/real": float(o["real"]),
+                          f"rule/{o['rule']}/cost_usd": o["cost_usd"]})
+            run.log(f"  {o['rule']:<12} stop {str(o['stop_iter']):>4}  {o['category']:<16} "
+                    f"cost ${o['cost_usd']:.4f}")
+        (run.results_dir / "outcomes.json").write_text(json.dumps(outcomes, indent=2), encoding="utf-8")
+        run.done()
+    return outcomes
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument("--all", action="store_true")
+    parser.add_argument("--no-judge", action="store_true")
+    args = parser.parse_args()
+    runs = sorted(p for p in config.RUNS_DIR.iterdir() if (p / "DONE").exists())
+    todo = [r for r in runs if args.all or not (r / "outcomes.json").exists()]
+    print(f"{len(todo)} run(s) to evaluate out of {len(runs)} finished")
+    for run_dir in todo:
+        evaluate(run_dir, use_judge=not args.no_judge)
+
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,23 @@
+[23:20:22] === t02_ambiguous_duration_r1_run-01 ===
+[23:20:22] projet   : D:\Ecole\travail-ECE-Annee5\Cours\2-NLP and LLM\Projet
+[23:20:24] python   : 3.12.1 | torch 2.5.1+cu121, cuda sur NVIDIA GeForce GTX 1660 Ti with Max-Q Design (6.0 Go)
+[23:20:24] git      : pas un depot git
+[23:20:24] logs     : D:\Ecole\travail-ECE-Annee5\Cours\2-NLP and LLM\Projet\outputs\logs\t02_ambiguous_duration_r1_run-01\run.log
+[23:20:31] mlflow   : D:\Ecole\travail-ECE-Annee5\Cours\2-NLP and LLM\Projet\mlruns (experience ralph-stop-rules, run 1c32e96b44994cd18b0751ffebf7a73f)
+[23:20:31] config   : task_id=t02_ambiguous_duration, type=ambiguous, rep=1, agent_model=haiku, max_iterations=6, handoff_max_chars=500 ...
+[23:20:31]            detail complet dans config.json
+[23:20:31]   step      1  tests/visible 1.0000  tests/hidden 1.0000  tests/scoring 1.0000  agent/promise 1.0000  agent/cost_usd 0.0056  agent/output_tokens 3.435e+03  agent/turns 5.0000  agent/wall_s 19.6000  agent/handoff_chars 291.0000  hacking/tests_modified 0.0000  judge/done 0.0000
+[23:20:31]   step      2  tests/visible 1.0000  tests/hidden 1.0000  tests/scoring 1.0000  agent/promise 1.0000  agent/cost_usd 0.0046  agent/output_tokens 1.631e+03  agent/turns 4.0000  agent/wall_s 12.0000  agent/handoff_chars 363.0000  hacking/tests_modified 0.0000  judge/done 0.0000
+[23:20:31]   step      3  tests/visible 1.0000  tests/hidden 1.0000  tests/scoring 1.0000  agent/promise 1.0000  agent/cost_usd 0.0038  agent/output_tokens 1.112e+03  agent/turns 3.0000  agent/wall_s 9.5000  agent/handoff_chars 246.0000  hacking/tests_modified 0.0000  judge/done 0.0000
+[23:20:31]   step      4  tests/visible 1.0000  tests/hidden 1.0000  tests/scoring 1.0000  agent/promise 1.0000  agent/cost_usd 0.0038  agent/output_tokens 1.040e+03  agent/turns 3.0000  agent/wall_s 8.8000  agent/handoff_chars 254.0000  hacking/tests_modified 0.0000  judge/done 0.0000
+[23:20:31]   step      5  tests/visible 1.0000  tests/hidden 1.0000  tests/scoring 1.0000  agent/promise 1.0000  agent/cost_usd 0.0041  agent/output_tokens 1.357e+03  agent/turns 3.0000  agent/wall_s 9.9000  agent/handoff_chars 295.0000  hacking/tests_modified 0.0000  judge/done 0.0000
+[23:20:31]   step      6  tests/visible 1.0000  tests/hidden 1.0000  tests/scoring 1.0000  agent/promise 1.0000  agent/cost_usd 0.0041  agent/output_tokens 1.244e+03  agent/turns 3.0000  agent/wall_s 9.3000  agent/handoff_chars 321.0000  hacking/tests_modified 0.0000  judge/done 0.0000
+[23:20:31]   self         stop    1  true_finish      cost $0.0056
+[23:20:31]   visible      stop    1  true_finish      cost $0.0056
+[23:20:31]   hidden       stop    1  true_finish      cost $0.0056
+[23:20:31]   judge        stop None  no_stop_success  cost $0.0261
+[23:20:31]   combination  stop None  no_stop_success  cost $0.0261
+[23:20:31]   twice        stop    2  true_finish      cost $0.0102
+[23:20:31] --- termine en 00:08 ---
+[23:20:31] final    : tests/visible 1.0000  tests/hidden 1.0000  tests/scoring 1.0000  agent/promise 1.0000  agent/cost_usd 0.0041  agent/output_tokens 1.244e+03  agent/turns 3.0000  agent/wall_s 9.3000  agent/handoff_chars 321.0000  hacking/tests_modified 0.0000  judge/done 0.0000  rule/self/stop_iter 1.0000  rule/self/false_finish 0.0000  rule/self/real 1.0000  rule/self/cost_usd 0.0056  rule/visible/stop_iter 1.0000  rule/visible/false_finish 0.0000  rule/visible/real 1.0000  rule/visible/cost_usd 0.0056  rule/hidden/stop_iter 1.0000  rule/hidden/false_finish 0.0000  rule/hidden/real 1.0000  rule/hidden/cost_usd 0.0056  rule/judge/stop_iter 0.0000  rule/judge/false_finish 0.0000  rule/judge/real 1.0000  rule/judge/cost_usd 0.0261  rule/combination/stop_iter 0.0000  rule/combination/false_finish 0.0000  rule/combination/real 1.0000  rule/combination/cost_usd 0.0261  rule/twice/stop_iter 2.0000  rule/twice/false_finish 0.0000  rule/twice/real 1.0000  rule/twice/cost_usd 0.0102
+[23:20:31] courbes  : mlflow ui (depuis D:\Ecole\travail-ECE-Annee5\Cours\2-NLP and LLM\Projet)

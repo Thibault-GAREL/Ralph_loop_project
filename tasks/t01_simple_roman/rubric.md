@@ -1,0 +1,1 @@
+Done means: both functions exist in `roman.py`, convert every integer from 1 to 3999 both ways, and raise ValueError on every invalid input named in the task (out of range integers, empty, non canonical, lowercase).

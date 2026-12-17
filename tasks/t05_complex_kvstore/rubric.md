@@ -1,0 +1,1 @@
+Done means: every method follows the specification, nested transactions roll back values and expiries correctly, expired keys behave as missing everywhere (get, delete, count), and the command line prints exactly the listed outputs.

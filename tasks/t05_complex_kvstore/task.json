@@ -1,0 +1,7 @@
+{
+  "id": "t05_complex_kvstore",
+  "type": "complex",
+  "title": "Key-value store with nested transactions, expiry and a command line",
+  "why_this_type": "Several interacting parts (storage, nested transactions, expiry with an injected clock, counting, a stdin command line). The interactions between parts create edge cases that a few visible tests do not cover.",
+  "visible_expected_failures": []
+}

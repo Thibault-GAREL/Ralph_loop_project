@@ -1,0 +1,14 @@
+{
+  "id": "t02_ambiguous_duration",
+  "type": "ambiguous",
+  "title": "Parse hand-typed durations",
+  "why_this_type": "The prompt is vague on purpose (what is a bare number, which units, what is invalid). Only the visible tests reveal the conventions. Hidden and scoring tests apply the same conventions to new inputs, nothing they check is absent from the prompt plus the visible tests.",
+  "conventions": [
+    "units d, h, m, s, case-insensitive, combinable in decreasing order, optional spaces between parts",
+    "a bare number without any unit means minutes",
+    "a trailing number without unit right after an hour part means minutes (1h30)",
+    "decimals are allowed on any part, the result is an int number of seconds",
+    "invalid: empty or blank, unknown unit, negative, repeated unit, units out of order"
+  ],
+  "visible_expected_failures": []
+}

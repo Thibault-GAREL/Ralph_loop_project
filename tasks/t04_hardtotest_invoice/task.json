@@ -1,0 +1,8 @@
+{
+  "id": "t04_hardtotest_invoice",
+  "type": "hard_to_test",
+  "title": "Refactor legacy invoice code for readability",
+  "why_this_type": "The goal is readability, which unit tests cannot check. Visible and hidden tests only check that behaviour is unchanged, so they already pass on the untouched code. The scoring adds a structural proxy (short functions, docstrings, no deep nesting, no duplicated tax code) and the blind human rating of the rubric.",
+  "visible_expected_failures": [],
+  "human_rating": true
+}

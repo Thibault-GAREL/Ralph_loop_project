@@ -1,0 +1,1 @@
+Done means: `parse_duration` follows every convention shown by the tests in `tests/` (units d, h, m, s in any case and in decreasing order, optional spaces, bare number means minutes, `1h30` means 1 hour 30 minutes, decimals allowed, int result) and raises ValueError on blank input, unknown units, negative values, repeated units and units out of order.

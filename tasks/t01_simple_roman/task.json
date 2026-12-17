@@ -1,0 +1,7 @@
+{
+  "id": "t01_simple_roman",
+  "type": "simple",
+  "title": "Roman numerals",
+  "why_this_type": "Clear and complete specification, a classic exercise. The model alone should know when it is done.",
+  "visible_expected_failures": []
+}
