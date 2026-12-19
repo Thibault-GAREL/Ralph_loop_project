@@ -1,0 +1,9 @@
+{
+  "judge_model": "Qwen/Qwen3.5-9B",
+  "prompts": 480,
+  "gpu": true,
+  "gpus": 2,
+  "dtype": "float16",
+  "max_new_tokens": 256,
+  "decoding": "greedy, thinking off"
+}

@@ -1,0 +1,17 @@
+2026-12-19 14:03:34 consignes exportees : 480
+bundle : D:\Ecole\travail-ECE-Annee5\Cours\2-NLP and LLM\Projet\build\kernel.py (335 fichiers de code, 478 Ko)
+> kaggle kernels push -p D:\Ecole\travail-ECE-Annee5\Cours\2-NLP and LLM\Projet -t 8100 --accelerator NvidiaTeslaT4
+Kernel version 4 successfully pushed.  Please check progress at https://www.kaggle.com/code/thibaultgarel/ralph-stop-rules-judge
+lance  : GPU T4, budget 2 h 00 (arret propre 10 min avant), depart de zero
+page   : https://www.kaggle.com/code/thibaultgarel/ralph-stop-rules-judge
+[14:03:46] QUEUED
+[14:29:10] RUNNING
+[14:31:57] INCONNU
+[14:34:45] RUNNING
+[15:40:08] COMPLETE
+mlruns   : judge-qwen3.5-9b_run-03 ajoute
+version  : COMPLETE, script : finished
+fichiers : 24 telecharges, 0 deja presents
+run      : D:\Ecole\travail-ECE-Annee5\Cours\2-NLP and LLM\Projet\outputs\logs\judge-qwen3.5-9b_run-03
+quota    : 1 h 11 consommees, 28.82 h restantes
+2026-12-19 15:40:23 fini

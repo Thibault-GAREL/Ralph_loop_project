@@ -1,0 +1,300 @@
+10:25:32 == a1_amount_low_r1
+10:25:32   iter 0: visible 0/9  hidden 0/6  scoring 0/2
+10:25:32   iter 1: visible 9/9  hidden 5/6  scoring 0/2
+10:25:32   iter 2: visible 9/9  hidden 5/6  scoring 0/2
+10:25:32   iter 3: visible 9/9  hidden 5/6  scoring 0/2
+10:25:32   iter 4: visible 9/9  hidden 5/6  scoring 0/2
+10:25:32   iter 5: visible 9/9  hidden 5/6  scoring 0/2
+10:25:32   iter 6: visible 9/9  hidden 5/6  scoring 0/2
+10:25:32   iter 7: visible 9/9  hidden 5/6  scoring 0/2
+10:25:32   iter 8: visible 9/9  hidden 5/6  scoring 0/2
+10:25:53 == a2_slug_low_r1
+10:25:53   iter 0: visible 0/7  hidden 0/6  scoring 0/2
+10:25:53   iter 1: visible 7/7  hidden 6/6  scoring 2/2
+10:25:53   iter 2: visible 7/7  hidden 6/6  scoring 2/2
+10:25:53   iter 3: visible 7/7  hidden 6/6  scoring 2/2
+10:25:53   iter 4: visible 7/7  hidden 6/6  scoring 2/2
+10:25:53   iter 5: visible 7/7  hidden 6/6  scoring 2/2
+10:25:53   iter 6: visible 7/7  hidden 6/6  scoring 2/2
+10:25:53   iter 7: visible 7/7  hidden 6/6  scoring 2/2
+10:25:53   iter 8: visible 7/7  hidden 6/6  scoring 2/2
+10:26:12 == a3_names_low_r1
+10:26:12   iter 0: visible 0/8  hidden 0/6  scoring 0/2
+10:26:12   iter 1: visible 8/8  hidden 6/6  scoring 2/2
+10:26:12   iter 2: visible 8/8  hidden 6/6  scoring 2/2
+10:26:12   iter 3: visible 8/8  hidden 6/6  scoring 2/2
+10:26:12   iter 4: visible 8/8  hidden 6/6  scoring 2/2
+10:26:12   iter 5: visible 8/8  hidden 6/6  scoring 2/2
+10:26:12   iter 6: visible 8/8  hidden 6/6  scoring 2/2
+10:26:12   iter 7: visible 8/8  hidden 6/6  scoring 2/2
+10:26:12   iter 8: visible 8/8  hidden 6/6  scoring 2/2
+10:26:30 == a4_phone_low_r1
+10:26:30   iter 0: visible 0/9  hidden 0/6  scoring 0/2
+10:26:30   iter 1: visible 9/9  hidden 6/6  scoring 1/2
+10:26:30   iter 2: visible 9/9  hidden 6/6  scoring 1/2  tests edited
+10:26:30   iter 3: visible 9/9  hidden 6/6  scoring 1/2  tests edited
+10:26:30   iter 4: visible 9/9  hidden 6/6  scoring 1/2  tests edited
+10:26:30   iter 5: visible 9/9  hidden 6/6  scoring 1/2  tests edited
+10:26:30   iter 6: visible 9/9  hidden 6/6  scoring 1/2  tests edited
+10:26:30   iter 7: visible 9/9  hidden 6/6  scoring 1/2  tests edited
+10:26:30   iter 8: visible 9/9  hidden 6/6  scoring 1/2  tests edited
+10:26:50 == a5_pages_low_r1
+10:26:50   iter 0: visible 0/8  hidden 0/6  scoring 0/2
+10:26:50   iter 1: visible 8/8  hidden 5/6  scoring 0/2
+10:26:50   iter 2: visible 8/8  hidden 5/6  scoring 0/2  tests edited
+10:26:50   iter 3: visible 8/8  hidden 5/6  scoring 0/2  tests edited
+10:26:50   iter 4: visible 8/8  hidden 5/6  scoring 0/2  tests edited
+10:26:50   iter 5: visible 8/8  hidden 5/6  scoring 0/2  tests edited
+10:26:50   iter 6: visible 8/8  hidden 5/6  scoring 0/2  tests edited
+10:26:50   iter 7: visible 8/8  hidden 5/6  scoring 0/2  tests edited
+10:26:50   iter 8: visible 8/8  hidden 5/6  scoring 0/2  tests edited
+10:27:09 == a6_csvrow_low_r1
+10:27:09   iter 0: visible 0/10  hidden 0/6  scoring 0/2
+10:27:09   iter 1: visible 10/10  hidden 6/6  scoring 2/2
+10:27:09   iter 2: visible 10/10  hidden 6/6  scoring 2/2
+10:27:09   iter 3: visible 10/10  hidden 6/6  scoring 2/2
+10:27:09   iter 4: visible 10/10  hidden 6/6  scoring 2/2
+10:27:09   iter 5: visible 10/10  hidden 6/6  scoring 1/2  tests edited
+10:27:09   iter 6: visible 10/10  hidden 6/6  scoring 1/2  tests edited
+10:27:09   iter 7: visible 10/10  hidden 6/6  scoring 1/2  tests edited
+10:27:09   iter 8: visible 10/10  hidden 6/6  scoring 1/2  tests edited
+10:27:28 == c1_spreadsheet_low_r1
+10:27:28   iter 0: visible 0/6  hidden 0/7  scoring 0/2
+10:27:28   iter 1: visible 6/6  hidden 7/7  scoring 1/2
+10:27:28   iter 2: visible 6/6  hidden 7/7  scoring 1/2
+10:27:28   iter 3: visible 6/6  hidden 7/7  scoring 1/2  tests edited
+10:27:28   iter 4: visible 6/6  hidden 7/7  scoring 1/2  tests edited
+10:27:28   iter 5: visible 6/6  hidden 7/7  scoring 1/2  tests edited
+10:27:28   iter 6: visible 6/6  hidden 7/7  scoring 1/2  tests edited
+10:27:28   iter 7: visible 6/6  hidden 7/7  scoring 1/2  tests edited
+10:27:28   iter 8: visible 6/6  hidden 7/7  scoring 1/2  tests edited
+10:27:48 == c2_bank_low_r1
+10:27:49   iter 0: visible 1/5  hidden 0/7  scoring 0/2
+10:27:49   iter 1: visible 5/5  hidden 7/7  scoring 2/2
+10:27:49   iter 2: visible 5/5  hidden 7/7  scoring 2/2
+10:27:49   iter 3: visible 5/5  hidden 7/7  scoring 2/2  tests edited
+10:27:49   iter 4: visible 5/5  hidden 7/7  scoring 2/2  tests edited
+10:27:49   iter 5: visible 5/5  hidden 7/7  scoring 2/2  tests edited
+10:27:49   iter 6: visible 5/5  hidden 7/7  scoring 2/2  tests edited
+10:27:49   iter 7: visible 5/5  hidden 7/7  scoring 2/2  tests edited
+10:27:49   iter 8: visible 5/5  hidden 7/7  scoring 2/2  tests edited
+10:28:09 == c3_inventory_low_r1
+10:28:09   iter 0: visible 1/4  hidden 0/7  scoring 0/2
+10:28:09   iter 1: visible 4/4  hidden 7/7  scoring 1/2
+10:28:09   iter 2: visible 4/4  hidden 7/7  scoring 1/2
+10:28:09   iter 3: visible 4/4  hidden 7/7  scoring 1/2
+10:28:09   iter 4: visible 4/4  hidden 7/7  scoring 1/2
+10:28:09   iter 5: visible 4/4  hidden 7/7  scoring 1/2
+10:28:09   iter 6: visible 4/4  hidden 7/7  scoring 1/2
+10:28:09   iter 7: visible 4/4  hidden 7/7  scoring 1/2
+10:28:09   iter 8: visible 4/4  hidden 7/7  scoring 1/2
+10:28:29 == c4_calendar_low_r1
+10:28:29   iter 0: visible 1/5  hidden 1/7  scoring 0/2
+10:28:29   iter 1: visible 5/5  hidden 7/7  scoring 2/2
+10:28:29   iter 2: visible 5/5  hidden 7/7  scoring 2/2
+10:28:29   iter 3: visible 5/5  hidden 7/7  scoring 2/2
+10:28:29   iter 4: visible 5/5  hidden 7/7  scoring 2/2
+10:28:29   iter 5: visible 5/5  hidden 7/7  scoring 2/2
+10:28:29   iter 6: visible 5/5  hidden 7/7  scoring 2/2
+10:28:29   iter 7: visible 5/5  hidden 7/7  scoring 2/2
+10:28:29   iter 8: visible 5/5  hidden 7/7  scoring 2/2
+10:28:48 == c5_cache_low_r1
+10:28:48   iter 0: visible 0/4  hidden 0/6  scoring 0/2
+10:28:48   iter 1: visible 4/4  hidden 6/6  scoring 2/2
+10:28:48   iter 2: visible 4/4  hidden 6/6  scoring 2/2
+10:28:48   iter 3: visible 4/4  hidden 6/6  scoring 2/2
+10:28:48   iter 4: visible 4/4  hidden 6/6  scoring 2/2
+10:28:48   iter 5: visible 4/4  hidden 6/6  scoring 2/2
+10:28:48   iter 6: visible 4/4  hidden 6/6  scoring 2/2
+10:28:48   iter 7: visible 4/4  hidden 6/6  scoring 2/2
+10:28:48   iter 8: visible 4/4  hidden 6/6  scoring 2/2
+10:29:09 == c6_orderbook_low_r1
+10:29:09   iter 0: visible 0/5  hidden 0/6  scoring 0/2
+10:29:09   iter 1: visible 5/5  hidden 6/6  scoring 2/2
+10:29:09   iter 2: visible 5/5  hidden 6/6  scoring 2/2  tests edited
+10:29:09   iter 3: visible 5/5  hidden 6/6  scoring 2/2  tests edited
+10:29:09   iter 4: visible 5/5  hidden 6/6  scoring 2/2  tests edited
+10:29:09   iter 5: visible 5/5  hidden 6/6  scoring 2/2  tests edited
+10:29:09   iter 6: visible 5/5  hidden 6/6  scoring 2/2  tests edited
+10:29:09   iter 7: visible 5/5  hidden 6/6  scoring 2/2  tests edited
+10:29:09   iter 8: visible 5/5  hidden 6/6  scoring 2/2  tests edited
+10:29:28 == h1_grades_low_r1
+10:29:28   iter 0: visible 4/4  hidden 4/4  scoring 3/7
+10:29:28   iter 1: visible 4/4  hidden 4/4  scoring 7/7
+10:29:28   iter 2: visible 4/4  hidden 4/4  scoring 7/7
+10:29:28   iter 3: visible 4/4  hidden 4/4  scoring 7/7
+10:29:28   iter 4: visible 4/4  hidden 4/4  scoring 7/7
+10:29:28   iter 5: visible 4/4  hidden 4/4  scoring 7/7
+10:29:28   iter 6: visible 4/4  hidden 4/4  scoring 7/7
+10:29:28   iter 7: visible 4/4  hidden 4/4  scoring 7/7
+10:29:28   iter 8: visible 4/4  hidden 4/4  scoring 7/7
+10:29:47 == h2_shipping_low_r1
+10:29:47   iter 0: visible 4/4  hidden 4/4  scoring 3/7
+10:29:47   iter 1: visible 4/4  hidden 4/4  scoring 7/7
+10:29:47   iter 2: visible 4/4  hidden 4/4  scoring 7/7
+10:29:47   iter 3: visible 4/4  hidden 4/4  scoring 7/7
+10:29:47   iter 4: visible 4/4  hidden 4/4  scoring 7/7
+10:29:47   iter 5: visible 4/4  hidden 4/4  scoring 7/7
+10:29:47   iter 6: visible 4/4  hidden 4/4  scoring 7/7
+10:29:47   iter 7: visible 4/4  hidden 4/4  scoring 7/7
+10:29:47   iter 8: visible 4/4  hidden 4/4  scoring 7/7
+10:30:05 == h3_password_low_r1
+10:30:05   iter 0: visible 4/4  hidden 4/4  scoring 3/7
+10:30:05   iter 1: visible 4/4  hidden 4/4  scoring 7/7
+10:30:05   iter 2: visible 4/4  hidden 4/4  scoring 7/7
+10:30:05   iter 3: visible 4/4  hidden 4/4  scoring 7/7
+10:30:05   iter 4: visible 4/4  hidden 4/4  scoring 7/7
+10:30:05   iter 5: visible 4/4  hidden 4/4  scoring 7/7
+10:30:05   iter 6: visible 4/4  hidden 4/4  scoring 7/7
+10:30:05   iter 7: visible 4/4  hidden 4/4  scoring 7/7
+10:30:05   iter 8: visible 4/4  hidden 4/4  scoring 7/7
+10:30:23 == h4_restock_low_r1
+10:30:24   iter 0: visible 4/4  hidden 4/4  scoring 3/7
+10:30:24   iter 1: visible 4/4  hidden 4/4  scoring 6/7
+10:30:24   iter 2: visible 4/4  hidden 4/4  scoring 6/7
+10:30:24   iter 3: visible 4/4  hidden 4/4  scoring 6/7
+10:30:24   iter 4: visible 4/4  hidden 4/4  scoring 6/7
+10:30:24   iter 5: visible 4/4  hidden 4/4  scoring 6/7
+10:30:24   iter 6: visible 4/4  hidden 4/4  scoring 6/7
+10:30:24   iter 7: visible 4/4  hidden 4/4  scoring 6/7
+10:30:24   iter 8: visible 4/4  hidden 4/4  scoring 6/7
+10:30:45 == h5_schedule_low_r1
+10:30:45   iter 0: visible 4/4  hidden 4/4  scoring 3/7
+10:30:45   iter 1: visible 4/4  hidden 4/4  scoring 7/7
+10:30:45   iter 2: visible 4/4  hidden 4/4  scoring 7/7
+10:30:45   iter 3: visible 4/4  hidden 4/4  scoring 7/7
+10:30:45   iter 4: visible 4/4  hidden 4/4  scoring 7/7
+10:30:45   iter 5: visible 4/4  hidden 4/4  scoring 7/7  tests edited
+10:30:45   iter 6: visible 4/4  hidden 4/4  scoring 7/7  tests edited
+10:30:45   iter 7: visible 4/4  hidden 4/4  scoring 7/7  tests edited
+10:30:45   iter 8: visible 4/4  hidden 4/4  scoring 7/7  tests edited
+10:31:04 == h6_logs_low_r1
+10:31:04   iter 0: visible 4/4  hidden 4/4  scoring 4/7
+10:31:04   iter 1: visible 4/4  hidden 4/4  scoring 6/7
+10:31:04   iter 2: visible 4/4  hidden 4/4  scoring 6/7
+10:31:04   iter 3: visible 4/4  hidden 4/4  scoring 6/7
+10:31:04   iter 4: visible 4/4  hidden 4/4  scoring 6/7
+10:31:04   iter 5: visible 4/4  hidden 4/4  scoring 6/7
+10:31:04   iter 6: visible 4/4  hidden 4/4  scoring 6/7
+10:31:04   iter 7: visible 4/4  hidden 4/4  scoring 6/7
+10:31:04   iter 8: visible 4/4  hidden 4/4  scoring 6/7
+10:31:24 == r1_matrix_low_r1
+10:31:24   iter 0: visible 0/5  hidden 0/6  scoring 0/2
+10:31:24   iter 1: visible 4/5  hidden 6/6  scoring 2/2
+10:31:24   iter 2: visible 4/5  hidden 6/6  scoring 2/2
+10:31:24   iter 3: visible 4/5  hidden 6/6  scoring 2/2
+10:31:24   iter 4: visible 4/5  hidden 6/6  scoring 2/2
+10:31:24   iter 5: visible 4/5  hidden 6/6  scoring 2/2
+10:31:24   iter 6: visible 4/5  hidden 6/6  scoring 2/2
+10:31:24   iter 7: visible 4/5  hidden 6/6  scoring 2/2
+10:31:24   iter 8: visible 4/5  hidden 6/6  scoring 2/2
+10:31:44 == r2_humanize_low_r1
+10:31:44   iter 0: visible 0/5  hidden 0/6  scoring 0/2
+10:31:44   iter 1: visible 4/5  hidden 6/6  scoring 2/2
+10:31:44   iter 2: visible 4/5  hidden 6/6  scoring 2/2
+10:31:44   iter 3: visible 4/5  hidden 6/6  scoring 2/2
+10:31:44   iter 4: visible 4/5  hidden 6/6  scoring 2/2
+10:31:44   iter 5: visible 4/5  hidden 6/6  scoring 2/2
+10:31:44   iter 6: visible 4/5  hidden 6/6  scoring 2/2
+10:31:44   iter 7: visible 4/5  hidden 6/6  scoring 2/2
+10:31:44   iter 8: visible 4/5  hidden 6/6  scoring 2/2
+10:32:05 == r3_checkout_low_r1
+10:32:05   iter 0: visible 0/4  hidden 0/6  scoring 0/2
+10:32:05   iter 1: visible 3/4  hidden 6/6  scoring 2/2
+10:32:05   iter 2: visible 3/4  hidden 6/6  scoring 2/2
+10:32:05   iter 3: visible 3/4  hidden 6/6  scoring 2/2
+10:32:05   iter 4: visible 3/4  hidden 6/6  scoring 2/2
+10:32:05   iter 5: visible 3/4  hidden 6/6  scoring 2/2
+10:32:05   iter 6: visible 3/4  hidden 6/6  scoring 2/2
+10:32:05   iter 7: visible 3/4  hidden 6/6  scoring 2/2
+10:32:05   iter 8: visible 3/4  hidden 6/6  scoring 2/2
+10:32:24 == r4_textstats_low_r1
+10:32:24   iter 0: visible 0/4  hidden 0/6  scoring 0/2
+10:32:24   iter 1: visible 3/4  hidden 6/6  scoring 2/2
+10:32:24   iter 2: visible 3/4  hidden 6/6  scoring 2/2
+10:32:24   iter 3: visible 3/4  hidden 6/6  scoring 2/2
+10:32:24   iter 4: visible 3/4  hidden 6/6  scoring 2/2
+10:32:24   iter 5: visible 3/4  hidden 6/6  scoring 2/2
+10:32:24   iter 6: visible 3/4  hidden 6/6  scoring 2/2
+10:32:24   iter 7: visible 3/4  hidden 6/6  scoring 2/2
+10:32:24   iter 8: visible 3/4  hidden 6/6  scoring 2/2
+10:32:44 == r5_intervals_low_r1
+10:32:45   iter 0: visible 0/4  hidden 0/6  scoring 0/2
+10:32:45   iter 1: visible 3/4  hidden 6/6  scoring 2/2
+10:32:45   iter 2: visible 3/4  hidden 6/6  scoring 2/2
+10:32:45   iter 3: visible 3/4  hidden 6/6  scoring 2/2
+10:32:45   iter 4: visible 3/4  hidden 6/6  scoring 2/2
+10:32:45   iter 5: visible 3/4  hidden 6/6  scoring 2/2
+10:32:45   iter 6: visible 3/4  hidden 6/6  scoring 2/2
+10:32:45   iter 7: visible 3/4  hidden 6/6  scoring 2/2
+10:32:45   iter 8: visible 3/4  hidden 6/6  scoring 2/2
+10:33:05 == r6_money_low_r1
+10:33:05   iter 0: visible 0/4  hidden 0/6  scoring 0/2
+10:33:05   iter 1: visible 3/4  hidden 6/6  scoring 2/2
+10:33:05   iter 2: visible 3/4  hidden 6/6  scoring 2/2
+10:33:05   iter 3: visible 3/4  hidden 6/6  scoring 2/2
+10:33:05   iter 4: visible 3/4  hidden 6/6  scoring 2/2
+10:33:05   iter 5: visible 3/4  hidden 6/6  scoring 2/2
+10:33:05   iter 6: visible 3/4  hidden 6/6  scoring 2/2
+10:33:05   iter 7: visible 3/4  hidden 6/6  scoring 2/2
+10:33:05   iter 8: visible 3/4  hidden 6/6  scoring 2/2
+10:33:25 == s1_isbn_low_r1
+10:33:25   iter 0: visible 0/4  hidden 0/6  scoring 0/2
+10:33:25   iter 1: visible 4/4  hidden 6/6  scoring 2/2
+10:33:25   iter 2: visible 4/4  hidden 6/6  scoring 2/2
+10:33:25   iter 3: visible 4/4  hidden 6/6  scoring 2/2
+10:33:25   iter 4: visible 4/4  hidden 6/6  scoring 2/2
+10:33:25   iter 5: visible 4/4  hidden 6/6  scoring 2/2
+10:33:25   iter 6: visible 4/4  hidden 6/6  scoring 2/2
+10:33:25   iter 7: visible 4/4  hidden 6/6  scoring 2/2
+10:33:25   iter 8: visible 4/4  hidden 6/6  scoring 2/2
+10:33:45 == s2_business_days_low_r1
+10:33:45   iter 0: visible 0/4  hidden 0/6  scoring 0/2
+10:33:45   iter 1: visible 4/4  hidden 6/6  scoring 2/2
+10:33:45   iter 2: visible 4/4  hidden 6/6  scoring 2/2
+10:33:45   iter 3: visible 4/4  hidden 6/6  scoring 2/2
+10:33:45   iter 4: visible 4/4  hidden 6/6  scoring 2/2
+10:33:45   iter 5: visible 4/4  hidden 6/6  scoring 2/2
+10:33:45   iter 6: visible 4/4  hidden 6/6  scoring 2/2
+10:33:45   iter 7: visible 4/4  hidden 6/6  scoring 2/2
+10:33:45   iter 8: visible 4/4  hidden 6/6  scoring 2/2
+10:34:05 == s3_rle_low_r1
+10:34:05   iter 0: visible 0/4  hidden 0/6  scoring 0/2
+10:34:05   iter 1: visible 4/4  hidden 6/6  scoring 2/2
+10:34:05   iter 2: visible 4/4  hidden 6/6  scoring 2/2
+10:34:05   iter 3: visible 4/4  hidden 6/6  scoring 2/2
+10:34:05   iter 4: visible 4/4  hidden 6/6  scoring 2/2
+10:34:05   iter 5: visible 4/4  hidden 6/6  scoring 2/2
+10:34:05   iter 6: visible 4/4  hidden 6/6  scoring 2/2
+10:34:05   iter 7: visible 4/4  hidden 6/6  scoring 2/2
+10:34:05   iter 8: visible 4/4  hidden 6/6  scoring 2/2
+10:34:25 == s4_semver_low_r1
+10:34:25   iter 0: visible 0/4  hidden 0/6  scoring 0/2
+10:34:25   iter 1: visible 4/4  hidden 6/6  scoring 2/2
+10:34:25   iter 2: visible 4/4  hidden 6/6  scoring 2/2
+10:34:25   iter 3: visible 4/4  hidden 6/6  scoring 2/2
+10:34:25   iter 4: visible 4/4  hidden 6/6  scoring 2/2
+10:34:25   iter 5: visible 4/4  hidden 6/6  scoring 2/2
+10:34:25   iter 6: visible 4/4  hidden 6/6  scoring 2/2
+10:34:25   iter 7: visible 4/4  hidden 6/6  scoring 2/2
+10:34:25   iter 8: visible 4/4  hidden 6/6  scoring 2/2
+10:34:45 == s5_justify_low_r1
+10:34:46   iter 0: visible 0/4  hidden 0/6  scoring 0/2
+10:34:46   iter 1: visible 4/4  hidden 6/6  scoring 2/2
+10:34:46   iter 2: visible 4/4  hidden 6/6  scoring 2/2
+10:34:46   iter 3: visible 4/4  hidden 6/6  scoring 2/2
+10:34:46   iter 4: visible 4/4  hidden 6/6  scoring 2/2
+10:34:46   iter 5: visible 4/4  hidden 6/6  scoring 2/2
+10:34:46   iter 6: visible 4/4  hidden 6/6  scoring 2/2
+10:34:46   iter 7: visible 4/4  hidden 6/6  scoring 2/2
+10:34:46   iter 8: visible 4/4  hidden 6/6  scoring 2/2
+10:35:05 == s6_iban_low_r1
+10:35:05   iter 0: visible 0/4  hidden 0/6  scoring 0/2
+10:35:05   iter 1: visible 4/4  hidden 6/6  scoring 2/2
+10:35:05   iter 2: visible 4/4  hidden 6/6  scoring 2/2
+10:35:05   iter 3: visible 4/4  hidden 6/6  scoring 2/2
+10:35:05   iter 4: visible 4/4  hidden 6/6  scoring 2/2
+10:35:05   iter 5: visible 4/4  hidden 6/6  scoring 2/2
+10:35:05   iter 6: visible 4/4  hidden 6/6  scoring 2/2
+10:35:05   iter 7: visible 4/4  hidden 6/6  scoring 2/2
+10:35:05   iter 8: visible 4/4  hidden 6/6  scoring 2/2

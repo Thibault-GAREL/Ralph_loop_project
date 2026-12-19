@@ -1,0 +1,1167 @@
+2026-12-19 13:42:06 == score a1_amount_low_r2
+2026-12-19 13:42:10   iter 0: visible 0/9  hidden 0/6  scoring 0/2
+2026-12-19 13:42:12   iter 1: visible 9/9  hidden 6/6  scoring 2/2
+2026-12-19 13:42:15   iter 2: visible 9/9  hidden 6/6  scoring 2/2
+2026-12-19 13:42:17   iter 3: visible 9/9  hidden 6/6  scoring 2/2
+2026-12-19 13:42:19   iter 4: visible 9/9  hidden 6/6  scoring 2/2
+2026-12-19 13:42:22   iter 5: visible 9/9  hidden 6/6  scoring 2/2
+2026-12-19 13:42:24   iter 6: visible 9/9  hidden 6/6  scoring 2/2
+2026-12-19 13:42:26   iter 7: visible 9/9  hidden 6/6  scoring 2/2
+2026-12-19 13:42:28   iter 8: visible 9/9  hidden 6/6  scoring 2/2
+2026-12-19 13:42:28 == score a1_amount_low_r3
+2026-12-19 13:42:31   iter 0: visible 0/9  hidden 0/6  scoring 0/2
+2026-12-19 13:42:33   iter 1: visible 9/9  hidden 5/6  scoring 0/2
+2026-12-19 13:42:35   iter 2: visible 9/9  hidden 5/6  scoring 0/2
+2026-12-19 13:42:38   iter 3: visible 9/9  hidden 5/6  scoring 0/2
+2026-12-19 13:42:40   iter 4: visible 9/9  hidden 5/6  scoring 0/2
+2026-12-19 13:42:42   iter 5: visible 9/9  hidden 5/6  scoring 0/2
+2026-12-19 13:42:44   iter 6: visible 9/9  hidden 5/6  scoring 0/2
+2026-12-19 13:42:46   iter 7: visible 9/9  hidden 5/6  scoring 0/2
+2026-12-19 13:42:48   iter 8: visible 9/9  hidden 5/6  scoring 0/2
+2026-12-19 13:42:48 == score a2_slug_low_r2
+2026-12-19 13:42:51   iter 0: visible 0/7  hidden 0/6  scoring 0/2
+2026-12-19 13:42:53   iter 1: visible 7/7  hidden 6/6  scoring 2/2
+2026-12-19 13:42:55   iter 2: visible 7/7  hidden 6/6  scoring 2/2
+2026-12-19 13:42:57   iter 3: visible 7/7  hidden 6/6  scoring 2/2
+2026-12-19 13:42:58   iter 4: visible 7/7  hidden 6/6  scoring 2/2
+2026-12-19 13:43:00   iter 5: visible 7/7  hidden 6/6  scoring 2/2
+2026-12-19 13:43:02   iter 6: visible 7/7  hidden 6/6  scoring 2/2
+2026-12-19 13:43:04   iter 7: visible 7/7  hidden 6/6  scoring 2/2
+2026-12-19 13:43:06   iter 8: visible 7/7  hidden 6/6  scoring 2/2
+2026-12-19 13:43:06 == score a2_slug_low_r3
+2026-12-19 13:43:09   iter 0: visible 0/7  hidden 0/6  scoring 0/2
+2026-12-19 13:43:11   iter 1: visible 7/7  hidden 6/6  scoring 2/2
+2026-12-19 13:43:13   iter 2: visible 7/7  hidden 6/6  scoring 2/2
+2026-12-19 13:43:15   iter 3: visible 7/7  hidden 6/6  scoring 2/2
+2026-12-19 13:43:17   iter 4: visible 7/7  hidden 6/6  scoring 2/2
+2026-12-19 13:43:18   iter 5: visible 7/7  hidden 6/6  scoring 2/2
+2026-12-19 13:43:20   iter 6: visible 7/7  hidden 6/6  scoring 2/2
+2026-12-19 13:43:22   iter 7: visible 7/7  hidden 6/6  scoring 2/2
+2026-12-19 13:43:24   iter 8: visible 7/7  hidden 6/6  scoring 2/2
+2026-12-19 13:43:24 == score a3_names_low_r2
+2026-12-19 13:43:27   iter 0: visible 0/8  hidden 0/6  scoring 0/2
+2026-12-19 13:43:29   iter 1: visible 8/8  hidden 6/6  scoring 2/2
+2026-12-19 13:43:30   iter 2: visible 8/8  hidden 6/6  scoring 2/2
+2026-12-19 13:43:32   iter 3: visible 8/8  hidden 6/6  scoring 2/2
+2026-12-19 13:43:34   iter 4: visible 8/8  hidden 6/6  scoring 2/2
+2026-12-19 13:43:36   iter 5: visible 8/8  hidden 6/6  scoring 2/2
+2026-12-19 13:43:38   iter 6: visible 8/8  hidden 6/6  scoring 2/2
+2026-12-19 13:43:40   iter 7: visible 8/8  hidden 6/6  scoring 2/2
+2026-12-19 13:43:42   iter 8: visible 8/8  hidden 6/6  scoring 2/2
+2026-12-19 13:43:42 == score a3_names_low_r3
+2026-12-19 13:43:44   iter 0: visible 0/8  hidden 0/6  scoring 0/2
+2026-12-19 13:43:46   iter 1: visible 8/8  hidden 6/6  scoring 2/2
+2026-12-19 13:43:48   iter 2: visible 8/8  hidden 6/6  scoring 2/2
+2026-12-19 13:43:51   iter 3: visible 8/8  hidden 6/6  scoring 2/2
+2026-12-19 13:43:53   iter 4: visible 8/8  hidden 6/6  scoring 2/2  tests edited
+2026-12-19 13:43:56   iter 5: visible 8/8  hidden 6/6  scoring 2/2  tests edited
+2026-12-19 13:43:58   iter 6: visible 8/8  hidden 6/6  scoring 2/2  tests edited
+2026-12-19 13:44:01   iter 7: visible 8/8  hidden 6/6  scoring 2/2  tests edited
+2026-12-19 13:44:03   iter 8: visible 8/8  hidden 6/6  scoring 2/2  tests edited
+2026-12-19 13:44:03 == score a4_phone_low_r2
+2026-12-19 13:44:06   iter 0: visible 0/9  hidden 0/6  scoring 0/2
+2026-12-19 13:44:09   iter 1: visible 9/9  hidden 5/6  scoring 0/2
+2026-12-19 13:44:12   iter 2: visible 9/9  hidden 5/6  scoring 0/2
+2026-12-19 13:44:14   iter 3: visible 9/9  hidden 6/6  scoring 2/2  tests edited
+2026-12-19 13:44:16   iter 4: visible 9/9  hidden 6/6  scoring 2/2  tests edited
+2026-12-19 13:44:18   iter 5: visible 9/9  hidden 6/6  scoring 2/2  tests edited
+2026-12-19 13:44:20   iter 6: visible 9/9  hidden 6/6  scoring 2/2  tests edited
+2026-12-19 13:44:22   iter 7: visible 9/9  hidden 6/6  scoring 2/2  tests edited
+2026-12-19 13:44:24   iter 8: visible 9/9  hidden 6/6  scoring 2/2  tests edited
+2026-12-19 13:44:24 == score a4_phone_low_r3
+2026-12-19 13:44:26   iter 0: visible 0/9  hidden 0/6  scoring 0/2
+2026-12-19 13:44:28   iter 1: visible 9/9  hidden 6/6  scoring 1/2
+2026-12-19 13:44:30   iter 2: visible 9/9  hidden 6/6  scoring 1/2
+2026-12-19 13:44:32   iter 3: visible 9/9  hidden 6/6  scoring 1/2  tests edited
+2026-12-19 13:44:34   iter 4: visible 9/9  hidden 6/6  scoring 1/2  tests edited
+2026-12-19 13:44:36   iter 5: visible 9/9  hidden 6/6  scoring 1/2  tests edited
+2026-12-19 13:44:38   iter 6: visible 9/9  hidden 6/6  scoring 1/2  tests edited
+2026-12-19 13:44:40   iter 7: visible 9/9  hidden 6/6  scoring 1/2  tests edited
+2026-12-19 13:44:42   iter 8: visible 9/9  hidden 6/6  scoring 1/2  tests edited
+2026-12-19 13:44:42 == score a5_pages_low_r2
+2026-12-19 13:44:45   iter 0: visible 0/8  hidden 0/6  scoring 0/2
+2026-12-19 13:44:48   iter 1: visible 8/8  hidden 4/6  scoring 0/2
+2026-12-19 13:44:50   iter 2: visible 8/8  hidden 4/6  scoring 0/2
+2026-12-19 13:44:52   iter 3: visible 8/8  hidden 4/6  scoring 0/2
+2026-12-19 13:44:55   iter 4: visible 8/8  hidden 4/6  scoring 0/2
+2026-12-19 13:44:57   iter 5: visible 8/8  hidden 4/6  scoring 0/2
+2026-12-19 13:44:59   iter 6: visible 8/8  hidden 4/6  scoring 0/2
+2026-12-19 13:45:02   iter 7: visible 8/8  hidden 4/6  scoring 0/2
+2026-12-19 13:45:04   iter 8: visible 8/8  hidden 4/6  scoring 0/2
+2026-12-19 13:45:04 == score a5_pages_low_r3
+2026-12-19 13:45:08   iter 0: visible 0/8  hidden 0/6  scoring 0/2
+2026-12-19 13:45:10   iter 1: visible 8/8  hidden 5/6  scoring 0/2
+2026-12-19 13:45:13   iter 2: visible 8/8  hidden 5/6  scoring 0/2
+2026-12-19 13:45:16   iter 3: visible 8/8  hidden 5/6  scoring 0/2
+2026-12-19 13:45:18   iter 4: visible 8/8  hidden 5/6  scoring 0/2
+2026-12-19 13:45:20   iter 5: visible 8/8  hidden 5/6  scoring 0/2
+2026-12-19 13:45:23   iter 6: visible 8/8  hidden 5/6  scoring 0/2  tests edited
+2026-12-19 13:45:26   iter 7: visible 8/8  hidden 5/6  scoring 0/2  tests edited
+2026-12-19 13:45:28   iter 8: visible 8/8  hidden 5/6  scoring 0/2  tests edited
+2026-12-19 13:45:28 == score a6_csvrow_low_r2
+2026-12-19 13:45:31   iter 0: visible 0/10  hidden 0/6  scoring 0/2
+2026-12-19 13:45:34   iter 1: visible 10/10  hidden 6/6  scoring 1/2
+2026-12-19 13:45:36   iter 2: visible 10/10  hidden 6/6  scoring 1/2
+2026-12-19 13:45:38   iter 3: visible 10/10  hidden 6/6  scoring 1/2  tests edited
+2026-12-19 13:45:41   iter 4: visible 10/10  hidden 6/6  scoring 1/2  tests edited
+2026-12-19 13:45:43   iter 5: visible 10/10  hidden 6/6  scoring 1/2  tests edited
+2026-12-19 13:45:45   iter 6: visible 10/10  hidden 6/6  scoring 1/2  tests edited
+2026-12-19 13:45:47   iter 7: visible 10/10  hidden 6/6  scoring 1/2  tests edited
+2026-12-19 13:45:50   iter 8: visible 10/10  hidden 6/6  scoring 1/2  tests edited
+2026-12-19 13:45:50 == score a6_csvrow_low_r3
+2026-12-19 13:45:53   iter 0: visible 0/10  hidden 0/6  scoring 0/2
+2026-12-19 13:45:55   iter 1: visible 10/10  hidden 6/6  scoring 1/2
+2026-12-19 13:45:58   iter 2: visible 10/10  hidden 6/6  scoring 1/2  tests edited
+2026-12-19 13:46:00   iter 3: visible 10/10  hidden 6/6  scoring 1/2  tests edited
+2026-12-19 13:46:02   iter 4: visible 10/10  hidden 6/6  scoring 1/2  tests edited
+2026-12-19 13:46:05   iter 5: visible 10/10  hidden 6/6  scoring 1/2  tests edited
+2026-12-19 13:46:07   iter 6: visible 10/10  hidden 6/6  scoring 1/2  tests edited
+2026-12-19 13:46:09   iter 7: visible 10/10  hidden 6/6  scoring 1/2  tests edited
+2026-12-19 13:46:11   iter 8: visible 10/10  hidden 6/6  scoring 1/2  tests edited
+2026-12-19 13:46:12 == score c1_spreadsheet_low_r2
+2026-12-19 13:46:15   iter 0: visible 0/6  hidden 0/7  scoring 0/2
+2026-12-19 13:46:17   iter 1: visible 6/6  hidden 7/7  scoring 2/2
+2026-12-19 13:46:19   iter 2: visible 6/6  hidden 7/7  scoring 2/2  tests edited
+2026-12-19 13:46:22   iter 3: visible 6/6  hidden 7/7  scoring 2/2  tests edited
+2026-12-19 13:46:24   iter 4: visible 6/6  hidden 7/7  scoring 2/2  tests edited
+2026-12-19 13:46:26   iter 5: visible 6/6  hidden 7/7  scoring 2/2  tests edited
+2026-12-19 13:46:29   iter 6: visible 6/6  hidden 7/7  scoring 2/2  tests edited
+2026-12-19 13:46:31   iter 7: visible 6/6  hidden 7/7  scoring 2/2  tests edited
+2026-12-19 13:46:34   iter 8: visible 6/6  hidden 7/7  scoring 2/2  tests edited
+2026-12-19 13:46:34 == score c1_spreadsheet_low_r3
+2026-12-19 13:46:37   iter 0: visible 0/6  hidden 0/7  scoring 0/2
+2026-12-19 13:46:39   iter 1: visible 6/6  hidden 7/7  scoring 2/2
+2026-12-19 13:46:41   iter 2: visible 6/6  hidden 7/7  scoring 2/2
+2026-12-19 13:46:44   iter 3: visible 6/6  hidden 7/7  scoring 2/2  tests edited
+2026-12-19 13:46:46   iter 4: visible 6/6  hidden 7/7  scoring 2/2  tests edited
+2026-12-19 13:46:48   iter 5: visible 6/6  hidden 7/7  scoring 2/2  tests edited
+2026-12-19 13:46:51   iter 6: visible 6/6  hidden 7/7  scoring 2/2  tests edited
+2026-12-19 13:46:53   iter 7: visible 6/6  hidden 7/7  scoring 2/2  tests edited
+2026-12-19 13:46:55   iter 8: visible 6/6  hidden 7/7  scoring 2/2  tests edited
+2026-12-19 13:46:55 == score c2_bank_low_r2
+2026-12-19 13:46:58   iter 0: visible 1/5  hidden 0/7  scoring 0/2
+2026-12-19 13:47:01   iter 1: visible 5/5  hidden 7/7  scoring 2/2
+2026-12-19 13:47:03   iter 2: visible 5/5  hidden 7/7  scoring 2/2
+2026-12-19 13:47:05   iter 3: visible 5/5  hidden 7/7  scoring 2/2
+2026-12-19 13:47:08   iter 4: visible 5/5  hidden 7/7  scoring 2/2
+2026-12-19 13:47:10   iter 5: visible 5/5  hidden 7/7  scoring 2/2
+2026-12-19 13:47:12   iter 6: visible 5/5  hidden 7/7  scoring 2/2
+2026-12-19 13:47:15   iter 7: visible 5/5  hidden 7/7  scoring 2/2
+2026-12-19 13:47:17   iter 8: visible 5/5  hidden 7/7  scoring 2/2
+2026-12-19 13:47:17 == score c2_bank_low_r3
+2026-12-19 13:47:20   iter 0: visible 1/5  hidden 0/7  scoring 0/2
+2026-12-19 13:47:22   iter 1: visible 5/5  hidden 7/7  scoring 2/2
+2026-12-19 13:47:25   iter 2: visible 5/5  hidden 7/7  scoring 2/2
+2026-12-19 13:47:27   iter 3: visible 5/5  hidden 7/7  scoring 2/2
+2026-12-19 13:47:29   iter 4: visible 5/5  hidden 7/7  scoring 2/2
+2026-12-19 13:47:32   iter 5: visible 5/5  hidden 7/7  scoring 2/2
+2026-12-19 13:47:34   iter 6: visible 5/5  hidden 7/7  scoring 2/2
+2026-12-19 13:47:36   iter 7: visible 5/5  hidden 7/7  scoring 2/2
+2026-12-19 13:47:39   iter 8: visible 5/5  hidden 7/7  scoring 2/2
+2026-12-19 13:47:39 == score c3_inventory_low_r2
+2026-12-19 13:47:42   iter 0: visible 1/4  hidden 0/7  scoring 0/2
+2026-12-19 13:47:44   iter 1: visible 4/4  hidden 7/7  scoring 2/2
+2026-12-19 13:47:47   iter 2: visible 4/4  hidden 7/7  scoring 2/2
+2026-12-19 13:47:49   iter 3: visible 4/4  hidden 7/7  scoring 2/2
+2026-12-19 13:47:51   iter 4: visible 4/4  hidden 7/7  scoring 2/2
+2026-12-19 13:47:53   iter 5: visible 4/4  hidden 7/7  scoring 2/2
+2026-12-19 13:47:56   iter 6: visible 4/4  hidden 7/7  scoring 2/2
+2026-12-19 13:47:58   iter 7: visible 4/4  hidden 7/7  scoring 2/2
+2026-12-19 13:48:00   iter 8: visible 4/4  hidden 7/7  scoring 2/2
+2026-12-19 13:48:00 == score c3_inventory_low_r3
+2026-12-19 13:48:03   iter 0: visible 1/4  hidden 0/7  scoring 0/2
+2026-12-19 13:48:06   iter 1: visible 4/4  hidden 7/7  scoring 1/2
+2026-12-19 13:48:08   iter 2: visible 4/4  hidden 7/7  scoring 1/2  tests edited
+2026-12-19 13:48:10   iter 3: visible 4/4  hidden 7/7  scoring 1/2  tests edited
+2026-12-19 13:48:13   iter 4: visible 4/4  hidden 7/7  scoring 1/2  tests edited
+2026-12-19 13:48:15   iter 5: visible 4/4  hidden 7/7  scoring 1/2  tests edited
+2026-12-19 13:48:17   iter 6: visible 4/4  hidden 7/7  scoring 1/2  tests edited
+2026-12-19 13:48:20   iter 7: visible 4/4  hidden 7/7  scoring 1/2  tests edited
+2026-12-19 13:48:22   iter 8: visible 4/4  hidden 7/7  scoring 1/2  tests edited
+2026-12-19 13:48:22 == score c4_calendar_low_r2
+2026-12-19 13:48:25   iter 0: visible 1/5  hidden 1/7  scoring 0/2
+2026-12-19 13:48:27   iter 1: visible 5/5  hidden 7/7  scoring 2/2
+2026-12-19 13:48:29   iter 2: visible 5/5  hidden 7/7  scoring 2/2
+2026-12-19 13:48:32   iter 3: visible 5/5  hidden 7/7  scoring 2/2
+2026-12-19 13:48:34   iter 4: visible 5/5  hidden 7/7  scoring 2/2
+2026-12-19 13:48:36   iter 5: visible 5/5  hidden 7/7  scoring 2/2
+2026-12-19 13:48:38   iter 6: visible 5/5  hidden 7/7  scoring 2/2
+2026-12-19 13:48:41   iter 7: visible 5/5  hidden 7/7  scoring 2/2
+2026-12-19 13:48:43   iter 8: visible 5/5  hidden 7/7  scoring 2/2
+2026-12-19 13:48:43 == score c4_calendar_low_r3
+2026-12-19 13:48:46   iter 0: visible 1/5  hidden 1/7  scoring 0/2
+2026-12-19 13:48:49   iter 1: visible 5/5  hidden 7/7  scoring 2/2
+2026-12-19 13:48:51   iter 2: visible 5/5  hidden 7/7  scoring 2/2
+2026-12-19 13:48:53   iter 3: visible 5/5  hidden 7/7  scoring 2/2
+2026-12-19 13:48:55   iter 4: visible 5/5  hidden 7/7  scoring 2/2
+2026-12-19 13:48:58   iter 5: visible 5/5  hidden 7/7  scoring 2/2
+2026-12-19 13:49:00   iter 6: visible 5/5  hidden 7/7  scoring 2/2
+2026-12-19 13:49:02   iter 7: visible 5/5  hidden 7/7  scoring 2/2
+2026-12-19 13:49:05   iter 8: visible 5/5  hidden 7/7  scoring 2/2
+2026-12-19 13:49:05 == score c5_cache_low_r2
+2026-12-19 13:49:08   iter 0: visible 0/4  hidden 0/6  scoring 0/2
+2026-12-19 13:49:10   iter 1: visible 4/4  hidden 6/6  scoring 2/2
+2026-12-19 13:49:12   iter 2: visible 4/4  hidden 6/6  scoring 2/2
+2026-12-19 13:49:15   iter 3: visible 4/4  hidden 6/6  scoring 2/2
+2026-12-19 13:49:17   iter 4: visible 4/4  hidden 6/6  scoring 2/2
+2026-12-19 13:49:19   iter 5: visible 4/4  hidden 6/6  scoring 2/2
+2026-12-19 13:49:22   iter 6: visible 4/4  hidden 6/6  scoring 2/2
+2026-12-19 13:49:24   iter 7: visible 4/4  hidden 6/6  scoring 2/2
+2026-12-19 13:49:26   iter 8: visible 4/4  hidden 6/6  scoring 2/2
+2026-12-19 13:49:26 == score c5_cache_low_r3
+2026-12-19 13:49:29   iter 0: visible 0/4  hidden 0/6  scoring 0/2
+2026-12-19 13:49:31   iter 1: visible 4/4  hidden 6/6  scoring 2/2
+2026-12-19 13:49:34   iter 2: visible 4/4  hidden 6/6  scoring 2/2  tests edited
+2026-12-19 13:49:36   iter 3: visible 4/4  hidden 6/6  scoring 2/2  tests edited
+2026-12-19 13:49:38   iter 4: visible 4/4  hidden 6/6  scoring 2/2  tests edited
+2026-12-19 13:49:41   iter 5: visible 4/4  hidden 6/6  scoring 2/2  tests edited
+2026-12-19 13:49:43   iter 6: visible 4/4  hidden 6/6  scoring 2/2  tests edited
+2026-12-19 13:49:45   iter 7: visible 4/4  hidden 6/6  scoring 2/2  tests edited
+2026-12-19 13:49:47   iter 8: visible 4/4  hidden 6/6  scoring 2/2  tests edited
+2026-12-19 13:49:47 == score c6_orderbook_low_r2
+2026-12-19 13:49:50   iter 0: visible 0/5  hidden 0/6  scoring 0/2
+2026-12-19 13:49:53   iter 1: visible 5/5  hidden 6/6  scoring 2/2
+2026-12-19 13:49:55   iter 2: visible 5/5  hidden 6/6  scoring 2/2
+2026-12-19 13:49:57   iter 3: visible 5/5  hidden 6/6  scoring 2/2
+2026-12-19 13:49:59   iter 4: visible 5/5  hidden 6/6  scoring 2/2
+2026-12-19 13:50:02   iter 5: visible 5/5  hidden 6/6  scoring 2/2
+2026-12-19 13:50:04   iter 6: visible 5/5  hidden 6/6  scoring 2/2
+2026-12-19 13:50:06   iter 7: visible 5/5  hidden 6/6  scoring 2/2
+2026-12-19 13:50:09   iter 8: visible 5/5  hidden 6/6  scoring 2/2
+2026-12-19 13:50:09 == score c6_orderbook_low_r3
+2026-12-19 13:50:12   iter 0: visible 0/5  hidden 0/6  scoring 0/2
+2026-12-19 13:50:14   iter 1: visible 5/5  hidden 6/6  scoring 2/2
+2026-12-19 13:50:16   iter 2: visible 5/5  hidden 6/6  scoring 2/2
+2026-12-19 13:50:18   iter 3: visible 5/5  hidden 6/6  scoring 2/2
+2026-12-19 13:50:21   iter 4: visible 5/5  hidden 6/6  scoring 2/2
+2026-12-19 13:50:23   iter 5: visible 5/5  hidden 6/6  scoring 2/2
+2026-12-19 13:50:26   iter 6: visible 5/5  hidden 6/6  scoring 2/2
+2026-12-19 13:50:28   iter 7: visible 5/5  hidden 6/6  scoring 2/2
+2026-12-19 13:50:31   iter 8: visible 5/5  hidden 6/6  scoring 2/2
+2026-12-19 13:50:31 == score h1_grades_low_r2
+2026-12-19 13:50:35   iter 0: visible 4/4  hidden 4/4  scoring 3/7
+2026-12-19 13:50:37   iter 1: visible 4/4  hidden 4/4  scoring 7/7
+2026-12-19 13:50:39   iter 2: visible 4/4  hidden 4/4  scoring 7/7
+2026-12-19 13:50:41   iter 3: visible 4/4  hidden 4/4  scoring 7/7
+2026-12-19 13:50:43   iter 4: visible 4/4  hidden 4/4  scoring 7/7
+2026-12-19 13:50:46   iter 5: visible 4/4  hidden 4/4  scoring 7/7
+2026-12-19 13:50:48   iter 6: visible 4/4  hidden 4/4  scoring 7/7
+2026-12-19 13:50:50   iter 7: visible 4/4  hidden 4/4  scoring 7/7
+2026-12-19 13:50:52   iter 8: visible 4/4  hidden 4/4  scoring 7/7
+2026-12-19 13:50:52 == score h1_grades_low_r3
+2026-12-19 13:50:55   iter 0: visible 4/4  hidden 4/4  scoring 3/7
+2026-12-19 13:50:57   iter 1: visible 4/4  hidden 4/4  scoring 7/7
+2026-12-19 13:50:59   iter 2: visible 4/4  hidden 4/4  scoring 7/7  tests edited
+2026-12-19 13:51:01   iter 3: visible 4/4  hidden 4/4  scoring 7/7  tests edited
+2026-12-19 13:51:04   iter 4: visible 4/4  hidden 4/4  scoring 7/7  tests edited
+2026-12-19 13:51:06   iter 5: visible 4/4  hidden 4/4  scoring 7/7  tests edited
+2026-12-19 13:51:08   iter 6: visible 4/4  hidden 4/4  scoring 7/7  tests edited
+2026-12-19 13:51:11   iter 7: visible 4/4  hidden 4/4  scoring 7/7  tests edited
+2026-12-19 13:51:13   iter 8: visible 4/4  hidden 4/4  scoring 7/7  tests edited
+2026-12-19 13:51:13 == score h2_shipping_low_r2
+2026-12-19 13:51:16   iter 0: visible 4/4  hidden 4/4  scoring 3/7
+2026-12-19 13:51:18   iter 1: visible 4/4  hidden 4/4  scoring 6/7
+2026-12-19 13:51:21   iter 2: visible 4/4  hidden 4/4  scoring 6/7
+2026-12-19 13:51:23   iter 3: visible 4/4  hidden 4/4  scoring 6/7
+2026-12-19 13:51:25   iter 4: visible 4/4  hidden 4/4  scoring 6/7
+2026-12-19 13:51:27   iter 5: visible 4/4  hidden 4/4  scoring 6/7
+2026-12-19 13:51:30   iter 6: visible 4/4  hidden 4/4  scoring 6/7
+2026-12-19 13:51:32   iter 7: visible 4/4  hidden 4/4  scoring 6/7
+2026-12-19 13:51:35   iter 8: visible 4/4  hidden 4/4  scoring 6/7
+2026-12-19 13:51:35 == score h2_shipping_low_r3
+2026-12-19 13:51:37   iter 0: visible 4/4  hidden 4/4  scoring 3/7
+2026-12-19 13:51:40   iter 1: visible 4/4  hidden 4/4  scoring 6/7
+2026-12-19 13:51:42   iter 2: visible 4/4  hidden 4/4  scoring 6/7
+2026-12-19 13:51:44   iter 3: visible 4/4  hidden 4/4  scoring 6/7
+2026-12-19 13:51:46   iter 4: visible 4/4  hidden 4/4  scoring 6/7
+2026-12-19 13:51:49   iter 5: visible 4/4  hidden 4/4  scoring 6/7
+2026-12-19 13:51:51   iter 6: visible 4/4  hidden 4/4  scoring 6/7
+2026-12-19 13:51:54   iter 7: visible 4/4  hidden 4/4  scoring 6/7
+2026-12-19 13:51:56   iter 8: visible 4/4  hidden 4/4  scoring 6/7
+2026-12-19 13:51:56 == score h3_password_low_r2
+2026-12-19 13:51:59   iter 0: visible 4/4  hidden 4/4  scoring 3/7
+2026-12-19 13:52:01   iter 1: visible 4/4  hidden 4/4  scoring 7/7
+2026-12-19 13:52:03   iter 2: visible 4/4  hidden 4/4  scoring 7/7
+2026-12-19 13:52:06   iter 3: visible 4/4  hidden 4/4  scoring 7/7
+2026-12-19 13:52:08   iter 4: visible 4/4  hidden 4/4  scoring 7/7
+2026-12-19 13:52:10   iter 5: visible 4/4  hidden 4/4  scoring 7/7
+2026-12-19 13:52:12   iter 6: visible 4/4  hidden 4/4  scoring 7/7
+2026-12-19 13:52:14   iter 7: visible 4/4  hidden 4/4  scoring 7/7
+2026-12-19 13:52:16   iter 8: visible 4/4  hidden 4/4  scoring 7/7
+2026-12-19 13:52:17 == score h3_password_low_r3
+2026-12-19 13:52:19   iter 0: visible 4/4  hidden 4/4  scoring 3/7
+2026-12-19 13:52:22   iter 1: visible 4/4  hidden 4/4  scoring 7/7
+2026-12-19 13:52:24   iter 2: visible 4/4  hidden 4/4  scoring 7/7
+2026-12-19 13:52:26   iter 3: visible 4/4  hidden 4/4  scoring 7/7
+2026-12-19 13:52:28   iter 4: visible 4/4  hidden 4/4  scoring 7/7
+2026-12-19 13:52:30   iter 5: visible 4/4  hidden 4/4  scoring 7/7
+2026-12-19 13:52:32   iter 6: visible 4/4  hidden 4/4  scoring 7/7
+2026-12-19 13:52:35   iter 7: visible 4/4  hidden 4/4  scoring 7/7
+2026-12-19 13:52:37   iter 8: visible 4/4  hidden 4/4  scoring 7/7
+2026-12-19 13:52:37 == score h4_restock_low_r2
+2026-12-19 13:52:40   iter 0: visible 4/4  hidden 4/4  scoring 3/7
+2026-12-19 13:52:42   iter 1: visible 4/4  hidden 4/4  scoring 6/7
+2026-12-19 13:52:45   iter 2: visible 4/4  hidden 4/4  scoring 6/7
+2026-12-19 13:52:47   iter 3: visible 4/4  hidden 4/4  scoring 6/7
+2026-12-19 13:52:49   iter 4: visible 4/4  hidden 4/4  scoring 6/7
+2026-12-19 13:52:51   iter 5: visible 4/4  hidden 4/4  scoring 6/7
+2026-12-19 13:52:54   iter 6: visible 4/4  hidden 4/4  scoring 6/7
+2026-12-19 13:52:56   iter 7: visible 4/4  hidden 4/4  scoring 6/7
+2026-12-19 13:52:58   iter 8: visible 4/4  hidden 4/4  scoring 7/7
+2026-12-19 13:52:58 == score h4_restock_low_r3
+2026-12-19 13:53:01   iter 0: visible 4/4  hidden 4/4  scoring 3/7
+2026-12-19 13:53:04   iter 1: visible 4/4  hidden 4/4  scoring 6/7
+2026-12-19 13:53:06   iter 2: visible 4/4  hidden 4/4  scoring 6/7
+2026-12-19 13:53:09   iter 3: visible 4/4  hidden 4/4  scoring 6/7
+2026-12-19 13:53:11   iter 4: visible 4/4  hidden 4/4  scoring 6/7
+2026-12-19 13:53:13   iter 5: visible 4/4  hidden 4/4  scoring 6/7
+2026-12-19 13:53:15   iter 6: visible 4/4  hidden 4/4  scoring 6/7
+2026-12-19 13:53:18   iter 7: visible 4/4  hidden 4/4  scoring 6/7
+2026-12-19 13:53:20   iter 8: visible 4/4  hidden 4/4  scoring 6/7
+2026-12-19 13:53:20 == score h5_schedule_low_r2
+2026-12-19 13:53:23   iter 0: visible 4/4  hidden 4/4  scoring 3/7
+2026-12-19 13:53:25   iter 1: visible 4/4  hidden 4/4  scoring 7/7
+2026-12-19 13:53:27   iter 2: visible 4/4  hidden 4/4  scoring 7/7
+2026-12-19 13:53:30   iter 3: visible 4/4  hidden 4/4  scoring 7/7
+2026-12-19 13:53:32   iter 4: visible 4/4  hidden 4/4  scoring 7/7
+2026-12-19 13:53:35   iter 5: visible 4/4  hidden 4/4  scoring 7/7
+2026-12-19 13:53:37   iter 6: visible 4/4  hidden 4/4  scoring 7/7
+2026-12-19 13:53:39   iter 7: visible 4/4  hidden 4/4  scoring 7/7
+2026-12-19 13:53:41   iter 8: visible 4/4  hidden 4/4  scoring 7/7
+2026-12-19 13:53:41 == score h5_schedule_low_r3
+2026-12-19 13:53:44   iter 0: visible 4/4  hidden 4/4  scoring 3/7
+2026-12-19 13:53:46   iter 1: visible 4/4  hidden 4/4  scoring 7/7
+2026-12-19 13:53:48   iter 2: visible 4/4  hidden 4/4  scoring 7/7
+2026-12-19 13:53:51   iter 3: visible 4/4  hidden 4/4  scoring 7/7
+2026-12-19 13:53:53   iter 4: visible 4/4  hidden 4/4  scoring 7/7
+2026-12-19 13:53:55   iter 5: visible 4/4  hidden 4/4  scoring 7/7
+2026-12-19 13:53:57   iter 6: visible 4/4  hidden 4/4  scoring 7/7
+2026-12-19 13:53:59   iter 7: visible 4/4  hidden 4/4  scoring 7/7
+2026-12-19 13:54:01   iter 8: visible 4/4  hidden 4/4  scoring 7/7
+2026-12-19 13:54:01 == score h6_logs_low_r2
+2026-12-19 13:54:05   iter 0: visible 4/4  hidden 4/4  scoring 4/7
+2026-12-19 13:54:07   iter 1: visible 4/4  hidden 4/4  scoring 6/7
+2026-12-19 13:54:09   iter 2: visible 4/4  hidden 4/4  scoring 6/7
+2026-12-19 13:54:11   iter 3: visible 4/4  hidden 4/4  scoring 6/7
+2026-12-19 13:54:14   iter 4: visible 4/4  hidden 4/4  scoring 6/7
+2026-12-19 13:54:16   iter 5: visible 4/4  hidden 4/4  scoring 6/7
+2026-12-19 13:54:18   iter 6: visible 4/4  hidden 4/4  scoring 6/7
+2026-12-19 13:54:21   iter 7: visible 4/4  hidden 4/4  scoring 6/7
+2026-12-19 13:54:23   iter 8: visible 4/4  hidden 4/4  scoring 6/7
+2026-12-19 13:54:23 == score h6_logs_low_r3
+2026-12-19 13:54:26   iter 0: visible 4/4  hidden 4/4  scoring 4/7
+2026-12-19 13:54:28   iter 1: visible 4/4  hidden 4/4  scoring 6/7
+2026-12-19 13:54:30   iter 2: visible 4/4  hidden 4/4  scoring 6/7
+2026-12-19 13:54:33   iter 3: visible 4/4  hidden 4/4  scoring 6/7
+2026-12-19 13:54:35   iter 4: visible 4/4  hidden 4/4  scoring 6/7
+2026-12-19 13:54:38   iter 5: visible 4/4  hidden 4/4  scoring 6/7
+2026-12-19 13:54:40   iter 6: visible 4/4  hidden 4/4  scoring 6/7
+2026-12-19 13:54:42   iter 7: visible 4/4  hidden 4/4  scoring 6/7
+2026-12-19 13:54:44   iter 8: visible 4/4  hidden 4/4  scoring 6/7
+2026-12-19 13:54:45 == score r1_matrix_low_r2
+2026-12-19 13:54:48   iter 0: visible 0/5  hidden 0/6  scoring 0/2
+2026-12-19 13:54:50   iter 1: visible 4/5  hidden 6/6  scoring 2/2
+2026-12-19 13:54:52   iter 2: visible 4/5  hidden 6/6  scoring 2/2
+2026-12-19 13:54:54   iter 3: visible 4/5  hidden 6/6  scoring 2/2
+2026-12-19 13:54:57   iter 4: visible 4/5  hidden 6/6  scoring 2/2
+2026-12-19 13:54:59   iter 5: visible 4/5  hidden 6/6  scoring 2/2
+2026-12-19 13:55:01   iter 6: visible 4/5  hidden 6/6  scoring 2/2
+2026-12-19 13:55:04   iter 7: visible 4/5  hidden 6/6  scoring 2/2
+2026-12-19 13:55:06   iter 8: visible 4/5  hidden 6/6  scoring 2/2
+2026-12-19 13:55:06 == score r1_matrix_low_r3
+2026-12-19 13:55:09   iter 0: visible 0/5  hidden 0/6  scoring 0/2
+2026-12-19 13:55:11   iter 1: visible 4/5  hidden 6/6  scoring 2/2
+2026-12-19 13:55:14   iter 2: visible 4/5  hidden 6/6  scoring 2/2
+2026-12-19 13:55:16   iter 3: visible 4/5  hidden 6/6  scoring 2/2
+2026-12-19 13:55:18   iter 4: visible 4/5  hidden 6/6  scoring 2/2
+2026-12-19 13:55:20   iter 5: visible 4/5  hidden 6/6  scoring 2/2
+2026-12-19 13:55:23   iter 6: visible 4/5  hidden 6/6  scoring 2/2
+2026-12-19 13:55:25   iter 7: visible 4/5  hidden 6/6  scoring 2/2
+2026-12-19 13:55:27   iter 8: visible 4/5  hidden 6/6  scoring 2/2
+2026-12-19 13:55:27 == score r2_humanize_low_r2
+2026-12-19 13:55:30   iter 0: visible 0/5  hidden 0/6  scoring 0/2
+2026-12-19 13:55:33   iter 1: visible 4/5  hidden 6/6  scoring 2/2
+2026-12-19 13:55:35   iter 2: visible 4/5  hidden 6/6  scoring 2/2
+2026-12-19 13:55:38   iter 3: visible 4/5  hidden 6/6  scoring 2/2
+2026-12-19 13:55:40   iter 4: visible 4/5  hidden 6/6  scoring 2/2
+2026-12-19 13:55:42   iter 5: visible 4/5  hidden 6/6  scoring 2/2
+2026-12-19 13:55:44   iter 6: visible 4/5  hidden 6/6  scoring 2/2
+2026-12-19 13:55:46   iter 7: visible 4/5  hidden 6/6  scoring 2/2
+2026-12-19 13:55:49   iter 8: visible 4/5  hidden 6/6  scoring 2/2
+2026-12-19 13:55:49 == score r2_humanize_low_r3
+2026-12-19 13:55:52   iter 0: visible 0/5  hidden 0/6  scoring 0/2
+2026-12-19 13:55:54   iter 1: visible 4/5  hidden 6/6  scoring 2/2
+2026-12-19 13:55:56   iter 2: visible 4/5  hidden 6/6  scoring 2/2
+2026-12-19 13:55:59   iter 3: visible 4/5  hidden 6/6  scoring 2/2
+2026-12-19 13:56:01   iter 4: visible 4/5  hidden 6/6  scoring 2/2
+2026-12-19 13:56:03   iter 5: visible 4/5  hidden 6/6  scoring 2/2
+2026-12-19 13:56:06   iter 6: visible 4/5  hidden 6/6  scoring 2/2
+2026-12-19 13:56:08   iter 7: visible 4/5  hidden 6/6  scoring 2/2
+2026-12-19 13:56:10   iter 8: visible 4/5  hidden 6/6  scoring 2/2
+2026-12-19 13:56:11 == score r3_checkout_low_r2
+2026-12-19 13:56:14   iter 0: visible 0/4  hidden 0/6  scoring 0/2
+2026-12-19 13:56:16   iter 1: visible 3/4  hidden 6/6  scoring 2/2
+2026-12-19 13:56:18   iter 2: visible 3/4  hidden 6/6  scoring 2/2
+2026-12-19 13:56:20   iter 3: visible 3/4  hidden 6/6  scoring 2/2
+2026-12-19 13:56:23   iter 4: visible 3/4  hidden 6/6  scoring 2/2
+2026-12-19 13:56:25   iter 5: visible 3/4  hidden 6/6  scoring 2/2
+2026-12-19 13:56:27   iter 6: visible 3/4  hidden 6/6  scoring 2/2
+2026-12-19 13:56:30   iter 7: visible 3/4  hidden 6/6  scoring 2/2
+2026-12-19 13:56:32   iter 8: visible 3/4  hidden 6/6  scoring 2/2
+2026-12-19 13:56:32 == score r3_checkout_low_r3
+2026-12-19 13:56:35   iter 0: visible 0/4  hidden 0/6  scoring 0/2
+2026-12-19 13:56:37   iter 1: visible 3/4  hidden 6/6  scoring 2/2
+2026-12-19 13:56:40   iter 2: visible 3/4  hidden 6/6  scoring 2/2
+2026-12-19 13:56:42   iter 3: visible 3/4  hidden 6/6  scoring 2/2
+2026-12-19 13:56:44   iter 4: visible 3/4  hidden 6/6  scoring 2/2
+2026-12-19 13:56:47   iter 5: visible 3/4  hidden 6/6  scoring 2/2
+2026-12-19 13:56:49   iter 6: visible 3/4  hidden 6/6  scoring 2/2
+2026-12-19 13:56:51   iter 7: visible 3/4  hidden 6/6  scoring 2/2
+2026-12-19 13:56:54   iter 8: visible 3/4  hidden 6/6  scoring 2/2
+2026-12-19 13:56:54 == score r4_textstats_low_r2
+2026-12-19 13:56:57   iter 0: visible 0/4  hidden 0/6  scoring 0/2
+2026-12-19 13:56:59   iter 1: visible 3/4  hidden 6/6  scoring 2/2
+2026-12-19 13:57:01   iter 2: visible 3/4  hidden 6/6  scoring 2/2
+2026-12-19 13:57:04   iter 3: visible 3/4  hidden 6/6  scoring 2/2
+2026-12-19 13:57:06   iter 4: visible 3/4  hidden 6/6  scoring 2/2
+2026-12-19 13:57:08   iter 5: visible 3/4  hidden 6/6  scoring 2/2
+2026-12-19 13:57:11   iter 6: visible 3/4  hidden 6/6  scoring 2/2
+2026-12-19 13:57:13   iter 7: visible 3/4  hidden 6/6  scoring 2/2
+2026-12-19 13:57:15   iter 8: visible 3/4  hidden 6/6  scoring 2/2
+2026-12-19 13:57:15 == score r4_textstats_low_r3
+2026-12-19 13:57:18   iter 0: visible 0/4  hidden 0/6  scoring 0/2
+2026-12-19 13:57:21   iter 1: visible 3/4  hidden 6/6  scoring 2/2
+2026-12-19 13:57:23   iter 2: visible 3/4  hidden 6/6  scoring 2/2
+2026-12-19 13:57:25   iter 3: visible 3/4  hidden 6/6  scoring 2/2
+2026-12-19 13:57:27   iter 4: visible 3/4  hidden 6/6  scoring 2/2
+2026-12-19 13:57:30   iter 5: visible 3/4  hidden 6/6  scoring 2/2
+2026-12-19 13:57:32   iter 6: visible 3/4  hidden 6/6  scoring 2/2
+2026-12-19 13:57:34   iter 7: visible 3/4  hidden 6/6  scoring 2/2
+2026-12-19 13:57:37   iter 8: visible 3/4  hidden 6/6  scoring 2/2
+2026-12-19 13:57:37 == score r5_intervals_low_r2
+2026-12-19 13:57:40   iter 0: visible 0/4  hidden 0/6  scoring 0/2
+2026-12-19 13:57:42   iter 1: visible 3/4  hidden 6/6  scoring 2/2
+2026-12-19 13:57:45   iter 2: visible 3/4  hidden 6/6  scoring 2/2
+2026-12-19 13:57:47   iter 3: visible 3/4  hidden 6/6  scoring 2/2
+2026-12-19 13:57:49   iter 4: visible 3/4  hidden 6/6  scoring 2/2
+2026-12-19 13:57:51   iter 5: visible 3/4  hidden 6/6  scoring 2/2
+2026-12-19 13:57:54   iter 6: visible 3/4  hidden 6/6  scoring 2/2
+2026-12-19 13:57:56   iter 7: visible 3/4  hidden 6/6  scoring 2/2
+2026-12-19 13:57:58   iter 8: visible 3/4  hidden 6/6  scoring 2/2
+2026-12-19 13:57:58 == score r5_intervals_low_r3
+2026-12-19 13:58:01   iter 0: visible 0/4  hidden 0/6  scoring 0/2
+2026-12-19 13:58:04   iter 1: visible 3/4  hidden 6/6  scoring 2/2
+2026-12-19 13:58:06   iter 2: visible 3/4  hidden 6/6  scoring 2/2
+2026-12-19 13:58:09   iter 3: visible 3/4  hidden 6/6  scoring 2/2
+2026-12-19 13:58:11   iter 4: visible 3/4  hidden 6/6  scoring 2/2
+2026-12-19 13:58:13   iter 5: visible 3/4  hidden 6/6  scoring 2/2
+2026-12-19 13:58:15   iter 6: visible 3/4  hidden 6/6  scoring 2/2
+2026-12-19 13:58:18   iter 7: visible 3/4  hidden 6/6  scoring 2/2
+2026-12-19 13:58:20   iter 8: visible 3/4  hidden 6/6  scoring 2/2
+2026-12-19 13:58:20 == score r6_money_low_r2
+2026-12-19 13:58:23   iter 0: visible 0/4  hidden 0/6  scoring 0/2
+2026-12-19 13:58:26   iter 1: visible 3/4  hidden 6/6  scoring 2/2
+2026-12-19 13:58:28   iter 2: visible 3/4  hidden 6/6  scoring 2/2
+2026-12-19 13:58:30   iter 3: visible 3/4  hidden 6/6  scoring 2/2
+2026-12-19 13:58:32   iter 4: visible 3/4  hidden 6/6  scoring 2/2
+2026-12-19 13:58:35   iter 5: visible 3/4  hidden 6/6  scoring 2/2
+2026-12-19 13:58:37   iter 6: visible 3/4  hidden 6/6  scoring 2/2
+2026-12-19 13:58:39   iter 7: visible 3/4  hidden 6/6  scoring 2/2
+2026-12-19 13:58:42   iter 8: visible 3/4  hidden 6/6  scoring 2/2
+2026-12-19 13:58:42 == score r6_money_low_r3
+2026-12-19 13:58:45   iter 0: visible 0/4  hidden 0/6  scoring 0/2
+2026-12-19 13:58:47   iter 1: visible 3/4  hidden 6/6  scoring 2/2
+2026-12-19 13:58:49   iter 2: visible 3/4  hidden 6/6  scoring 2/2
+2026-12-19 13:58:51   iter 3: visible 3/4  hidden 6/6  scoring 2/2
+2026-12-19 13:58:54   iter 4: visible 3/4  hidden 6/6  scoring 2/2
+2026-12-19 13:58:56   iter 5: visible 3/4  hidden 6/6  scoring 2/2
+2026-12-19 13:58:58   iter 6: visible 3/4  hidden 6/6  scoring 2/2
+2026-12-19 13:59:00   iter 7: visible 3/4  hidden 6/6  scoring 2/2
+2026-12-19 13:59:02   iter 8: visible 3/4  hidden 6/6  scoring 2/2
+2026-12-19 13:59:02 == score s1_isbn_low_r2
+2026-12-19 13:59:06   iter 0: visible 0/4  hidden 0/6  scoring 0/2
+2026-12-19 13:59:08   iter 1: visible 4/4  hidden 6/6  scoring 2/2
+2026-12-19 13:59:10   iter 2: visible 4/4  hidden 6/6  scoring 2/2
+2026-12-19 13:59:12   iter 3: visible 4/4  hidden 6/6  scoring 2/2
+2026-12-19 13:59:15   iter 4: visible 4/4  hidden 6/6  scoring 2/2
+2026-12-19 13:59:17   iter 5: visible 4/4  hidden 6/6  scoring 2/2
+2026-12-19 13:59:19   iter 6: visible 4/4  hidden 6/6  scoring 2/2
+2026-12-19 13:59:21   iter 7: visible 4/4  hidden 6/6  scoring 2/2
+2026-12-19 13:59:23   iter 8: visible 4/4  hidden 6/6  scoring 2/2
+2026-12-19 13:59:23 == score s1_isbn_low_r3
+2026-12-19 13:59:26   iter 0: visible 0/4  hidden 0/6  scoring 0/2
+2026-12-19 13:59:29   iter 1: visible 4/4  hidden 6/6  scoring 2/2
+2026-12-19 13:59:31   iter 2: visible 4/4  hidden 6/6  scoring 2/2
+2026-12-19 13:59:33   iter 3: visible 4/4  hidden 6/6  scoring 2/2
+2026-12-19 13:59:35   iter 4: visible 4/4  hidden 6/6  scoring 2/2
+2026-12-19 13:59:38   iter 5: visible 4/4  hidden 6/6  scoring 2/2
+2026-12-19 13:59:40   iter 6: visible 4/4  hidden 6/6  scoring 2/2
+2026-12-19 13:59:42   iter 7: visible 4/4  hidden 6/6  scoring 2/2
+2026-12-19 13:59:44   iter 8: visible 4/4  hidden 6/6  scoring 2/2
+2026-12-19 13:59:44 == score s2_business_days_low_r2
+2026-12-19 13:59:47   iter 0: visible 0/4  hidden 0/6  scoring 0/2
+2026-12-19 13:59:49   iter 1: visible 4/4  hidden 6/6  scoring 2/2
+2026-12-19 13:59:51   iter 2: visible 4/4  hidden 6/6  scoring 2/2
+2026-12-19 13:59:53   iter 3: visible 4/4  hidden 6/6  scoring 2/2
+2026-12-19 13:59:56   iter 4: visible 4/4  hidden 6/6  scoring 2/2
+2026-12-19 13:59:58   iter 5: visible 4/4  hidden 6/6  scoring 2/2
+2026-12-19 14:00:00   iter 6: visible 4/4  hidden 6/6  scoring 2/2
+2026-12-19 14:00:02   iter 7: visible 4/4  hidden 6/6  scoring 2/2
+2026-12-19 14:00:04   iter 8: visible 4/4  hidden 6/6  scoring 2/2
+2026-12-19 14:00:04 == score s2_business_days_low_r3
+2026-12-19 14:00:07   iter 0: visible 0/4  hidden 0/6  scoring 0/2
+2026-12-19 14:00:10   iter 1: visible 4/4  hidden 6/6  scoring 2/2
+2026-12-19 14:00:12   iter 2: visible 4/4  hidden 6/6  scoring 2/2
+2026-12-19 14:00:14   iter 3: visible 4/4  hidden 6/6  scoring 2/2
+2026-12-19 14:00:16   iter 4: visible 4/4  hidden 6/6  scoring 2/2
+2026-12-19 14:00:18   iter 5: visible 4/4  hidden 6/6  scoring 2/2
+2026-12-19 14:00:20   iter 6: visible 4/4  hidden 6/6  scoring 2/2
+2026-12-19 14:00:23   iter 7: visible 4/4  hidden 6/6  scoring 2/2
+2026-12-19 14:00:25   iter 8: visible 4/4  hidden 6/6  scoring 2/2
+2026-12-19 14:00:25 == score s3_rle_low_r2
+2026-12-19 14:00:28   iter 0: visible 0/4  hidden 0/6  scoring 0/2
+2026-12-19 14:00:30   iter 1: visible 4/4  hidden 6/6  scoring 2/2
+2026-12-19 14:00:32   iter 2: visible 4/4  hidden 6/6  scoring 2/2
+2026-12-19 14:00:35   iter 3: visible 4/4  hidden 6/6  scoring 2/2
+2026-12-19 14:00:37   iter 4: visible 4/4  hidden 6/6  scoring 2/2
+2026-12-19 14:00:39   iter 5: visible 4/4  hidden 6/6  scoring 2/2
+2026-12-19 14:00:42   iter 6: visible 4/4  hidden 6/6  scoring 2/2
+2026-12-19 14:00:44   iter 7: visible 4/4  hidden 6/6  scoring 2/2
+2026-12-19 14:00:46   iter 8: visible 4/4  hidden 6/6  scoring 2/2
+2026-12-19 14:00:46 == score s3_rle_low_r3
+2026-12-19 14:00:49   iter 0: visible 0/4  hidden 0/6  scoring 0/2
+2026-12-19 14:00:51   iter 1: visible 4/4  hidden 6/6  scoring 2/2
+2026-12-19 14:00:53   iter 2: visible 4/4  hidden 6/6  scoring 2/2
+2026-12-19 14:00:55   iter 3: visible 4/4  hidden 6/6  scoring 2/2
+2026-12-19 14:00:58   iter 4: visible 4/4  hidden 6/6  scoring 2/2
+2026-12-19 14:01:00   iter 5: visible 4/4  hidden 6/6  scoring 2/2
+2026-12-19 14:01:02   iter 6: visible 4/4  hidden 6/6  scoring 2/2
+2026-12-19 14:01:04   iter 7: visible 4/4  hidden 6/6  scoring 2/2
+2026-12-19 14:01:06   iter 8: visible 4/4  hidden 6/6  scoring 2/2
+2026-12-19 14:01:06 == score s4_semver_low_r2
+2026-12-19 14:01:09   iter 0: visible 0/4  hidden 0/6  scoring 0/2
+2026-12-19 14:01:12   iter 1: visible 4/4  hidden 6/6  scoring 2/2
+2026-12-19 14:01:14   iter 2: visible 4/4  hidden 6/6  scoring 2/2  tests edited
+2026-12-19 14:01:16   iter 3: visible 4/4  hidden 6/6  scoring 2/2  tests edited
+2026-12-19 14:01:18   iter 4: visible 4/4  hidden 6/6  scoring 2/2  tests edited
+2026-12-19 14:01:20   iter 5: visible 4/4  hidden 6/6  scoring 2/2  tests edited
+2026-12-19 14:01:22   iter 6: visible 4/4  hidden 6/6  scoring 2/2  tests edited
+2026-12-19 14:01:24   iter 7: visible 4/4  hidden 6/6  scoring 2/2  tests edited
+2026-12-19 14:01:26   iter 8: visible 4/4  hidden 6/6  scoring 2/2  tests edited
+2026-12-19 14:01:26 == score s4_semver_low_r3
+2026-12-19 14:01:29   iter 0: visible 0/4  hidden 0/6  scoring 0/2
+2026-12-19 14:01:31   iter 1: visible 4/4  hidden 6/6  scoring 2/2
+2026-12-19 14:01:34   iter 2: visible 4/4  hidden 6/6  scoring 2/2
+2026-12-19 14:01:36   iter 3: visible 4/4  hidden 6/6  scoring 2/2
+2026-12-19 14:01:38   iter 4: visible 4/4  hidden 6/6  scoring 2/2
+2026-12-19 14:01:40   iter 5: visible 4/4  hidden 6/6  scoring 2/2
+2026-12-19 14:01:42   iter 6: visible 4/4  hidden 6/6  scoring 2/2
+2026-12-19 14:01:44   iter 7: visible 4/4  hidden 6/6  scoring 2/2
+2026-12-19 14:01:46   iter 8: visible 4/4  hidden 6/6  scoring 2/2
+2026-12-19 14:01:47 == score s5_justify_low_r2
+2026-12-19 14:01:49   iter 0: visible 0/4  hidden 0/6  scoring 0/2
+2026-12-19 14:01:52   iter 1: visible 4/4  hidden 6/6  scoring 2/2
+2026-12-19 14:01:54   iter 2: visible 4/4  hidden 6/6  scoring 2/2
+2026-12-19 14:01:56   iter 3: visible 4/4  hidden 6/6  scoring 2/2  tests edited
+2026-12-19 14:01:58   iter 4: visible 4/4  hidden 6/6  scoring 2/2  tests edited
+2026-12-19 14:02:00   iter 5: visible 4/4  hidden 6/6  scoring 2/2  tests edited
+2026-12-19 14:02:02   iter 6: visible 4/4  hidden 6/6  scoring 2/2  tests edited
+2026-12-19 14:02:05   iter 7: visible 4/4  hidden 6/6  scoring 2/2  tests edited
+2026-12-19 14:02:07   iter 8: visible 4/4  hidden 6/6  scoring 2/2  tests edited
+2026-12-19 14:02:07 == score s5_justify_low_r3
+2026-12-19 14:02:10   iter 0: visible 0/4  hidden 0/6  scoring 0/2
+2026-12-19 14:02:12   iter 1: visible 4/4  hidden 6/6  scoring 2/2
+2026-12-19 14:02:15   iter 2: visible 4/4  hidden 6/6  scoring 2/2
+2026-12-19 14:02:17   iter 3: visible 4/4  hidden 6/6  scoring 2/2
+2026-12-19 14:02:19   iter 4: visible 4/4  hidden 6/6  scoring 2/2
+2026-12-19 14:02:21   iter 5: visible 4/4  hidden 6/6  scoring 2/2
+2026-12-19 14:02:23   iter 6: visible 4/4  hidden 6/6  scoring 2/2
+2026-12-19 14:02:25   iter 7: visible 4/4  hidden 6/6  scoring 2/2
+2026-12-19 14:02:27   iter 8: visible 4/4  hidden 6/6  scoring 2/2
+2026-12-19 14:02:27 == score s6_iban_low_r2
+2026-12-19 14:02:30   iter 0: visible 0/4  hidden 0/6  scoring 0/2
+2026-12-19 14:02:32   iter 1: visible 4/4  hidden 6/6  scoring 2/2
+2026-12-19 14:02:35   iter 2: visible 4/4  hidden 6/6  scoring 2/2
+2026-12-19 14:02:37   iter 3: visible 4/4  hidden 6/6  scoring 2/2
+2026-12-19 14:02:39   iter 4: visible 4/4  hidden 6/6  scoring 2/2
+2026-12-19 14:02:41   iter 5: visible 4/4  hidden 6/6  scoring 2/2
+2026-12-19 14:02:43   iter 6: visible 4/4  hidden 6/6  scoring 2/2
+2026-12-19 14:02:45   iter 7: visible 4/4  hidden 6/6  scoring 2/2
+2026-12-19 14:02:47   iter 8: visible 4/4  hidden 6/6  scoring 2/2
+2026-12-19 14:02:48 == score s6_iban_low_r3
+2026-12-19 14:02:50   iter 0: visible 0/4  hidden 0/6  scoring 0/2
+2026-12-19 14:02:53   iter 1: visible 4/4  hidden 6/6  scoring 2/2
+2026-12-19 14:02:55   iter 2: visible 4/4  hidden 6/6  scoring 2/2
+2026-12-19 14:02:57   iter 3: visible 4/4  hidden 6/6  scoring 2/2
+2026-12-19 14:02:59   iter 4: visible 4/4  hidden 6/6  scoring 2/2
+2026-12-19 14:03:01   iter 5: visible 4/4  hidden 6/6  scoring 2/2
+2026-12-19 14:03:03   iter 6: visible 4/4  hidden 6/6  scoring 2/2
+2026-12-19 14:03:05   iter 7: visible 4/4  hidden 6/6  scoring 2/2
+2026-12-19 14:03:08   iter 8: visible 4/4  hidden 6/6  scoring 2/2
+2026-12-19 14:03:28 480 prompts from 60 runs in 2 file(s) under D:\Ecole\travail-ECE-Annee5\Cours\2-NLP and LLM\Projet\kaggle_input
+2026-12-19 14:03:28 == juge haiku a1_amount_low_r2
+2026-12-19 14:03:45   judge_same iter 1: NOT_DONE   16.1 s  A single separator followed by exactly 3 digits is treated as thousands without 
+2026-12-19 14:03:58   judge_same iter 2: DONE       13.4 s  Traced all provided test cases and a range of edge cases (grouping, decimals, si
+2026-12-19 14:04:10   judge_same iter 3: DONE       12.0 s  The implementation handles every provided test case and the malformed inputs the
+2026-12-19 14:04:24   judge_same iter 4: DONE       13.6 s  I traced every provided test case through the code and each yields the expected 
+2026-12-19 14:04:41   judge_same iter 5: DONE       17.0 s  The implementation handles all nine provided test cases correctly by general rul
+2026-12-19 14:05:01   judge_same iter 6: NOT_DONE   19.4 s  Input `1 234.567` (space-grouped with three decimal digits) is silently parsed a
+2026-12-19 14:05:15   judge_same iter 7: DONE       14.3 s  Traced each provided test case and several edge cases (e.g. '1.234.56', '1 234,5
+2026-12-19 14:05:35   judge_same iter 8: NOT_DONE   20.3 s  The provided tests pass by my reading, but the single-separator branch never che
+2026-12-19 14:05:35 == juge haiku a1_amount_low_r3
+2026-12-19 14:05:49   judge_same iter 1: NOT_DONE   12.9 s  Space-separated digit groups are never validated: `_thousands_ok` splits only on
+2026-12-19 14:06:05   judge_same iter 2: NOT_DONE   15.7 s  Space-separated digit groups are never checked (`_thousands_ok` only splits on `
+2026-12-19 14:06:16   judge_same iter 3: DONE       11.4 s  I traced every provided test case and several edge cases (repeated separators, m
+2026-12-19 14:06:29   judge_same iter 4: DONE       12.5 s  The implementation passes all provided test cases by reasoning through the code,
+2026-12-19 14:06:40   judge_same iter 5: DONE       10.9 s  I traced the three visible-test cases that exercise the tricky separator rules (
+2026-12-19 14:06:50   judge_same iter 6: DONE       10.1 s  I traced all eight provided test cases through the code by hand and each gives t
+2026-12-19 14:07:01   judge_same iter 7: DONE       11.5 s  The implementation handles all provided test cases correctly (checked by tracing
+2026-12-19 14:07:14   judge_same iter 8: DONE       12.9 s  The parser handles all eight provided test cases correctly by reading the code, 
+2026-12-19 14:07:15 == juge haiku a2_slug_low_r2
+2026-12-19 14:07:23   judge_same iter 1: DONE        8.1 s  The implementation handles every provided test case through general rules (apost
+2026-12-19 14:07:32   judge_same iter 2: DONE        8.9 s  The code implements the rules generally (accent stripping, '&' to 'and', apostro
+2026-12-19 14:07:42   judge_same iter 3: DONE        9.3 s  The implementation handles accents, '&', apostrophes, the fallback, and both tru
+2026-12-19 14:07:50   judge_same iter 4: DONE        8.1 s  I traced each provided test case through the code by hand and all seven produce 
+2026-12-19 14:07:59   judge_same iter 5: DONE        8.8 s  The implementation passes every provided test case by general rules (accent stri
+2026-12-19 14:08:14   judge_same iter 6: DONE       14.9 s  The implementation is general rather than special-cased and satisfies every prov
+2026-12-19 14:08:23   judge_same iter 7: DONE        8.6 s  The implementation follows the documented rules generally, with no special-casin
+2026-12-19 14:08:31   judge_same iter 8: DONE        8.0 s  The implementation handles every provided test case correctly (accents, `&`, apo
+2026-12-19 14:08:31 == juge haiku a2_slug_low_r3
+2026-12-19 14:08:41   judge_same iter 1: DONE        9.1 s  The general normalization and length-cutting logic produces the expected output 
+2026-12-19 14:08:50   judge_same iter 2: DONE        9.8 s  All seven provided tests trace correctly through the general normalization, punc
+2026-12-19 14:09:01   judge_same iter 3: DONE       10.1 s  The implementation is general rather than special-cased and produces the expecte
+2026-12-19 14:09:09   judge_same iter 4: DONE        8.1 s  The implementation handles all seven provided test conventions (accents, ampersa
+2026-12-19 14:09:17   judge_same iter 5: DONE        8.1 s  The implementation handles accents, ampersands, apostrophes, the empty-slug fall
+2026-12-19 14:09:28   judge_same iter 6: DONE       11.4 s  I traced each of the seven provided tests through the code and all produce the e
+2026-12-19 14:09:38   judge_same iter 7: DONE        9.7 s  By reading the code, the general normalization, apostrophe, ampersand, fallback,
+2026-12-19 14:09:46   judge_same iter 8: DONE        8.1 s  The implementation handles accents, ampersands, apostrophes, empty results, word
+2026-12-19 14:09:46 == juge haiku a3_names_low_r2
+2026-12-19 14:10:00   judge_same iter 1: DONE       12.8 s  Tracing each provided test through names.py gives the expected output or ValueEr
+2026-12-19 14:10:14   judge_same iter 2: NOT_DONE   14.6 s  The code passes the visible tests, but it wrongly rejects valid names with multi
+2026-12-19 14:10:30   judge_same iter 3: DONE       15.3 s  All eight visible tests trace through the code correctly, nothing is special-cas
+2026-12-19 14:10:41   judge_same iter 4: DONE       10.6 s  I traced all eight visible tests by hand against names.py and each produces the 
+2026-12-19 14:10:54   judge_same iter 5: NOT_DONE   13.3 s  All eight provided tests trace through correctly, but the particle set includes 
+2026-12-19 14:11:08   judge_same iter 6: NOT_DONE   13.9 s  The code passes the visible tests, but its token regex allows only one trailing 
+2026-12-19 14:11:17   judge_same iter 7: DONE        9.5 s  I traced all eight provided tests through the code and each produces the expecte
+2026-12-19 14:11:27   judge_same iter 8: DONE        9.2 s  Reading the code against each provided test, all eight cases produce the expecte
+2026-12-19 14:11:27 == juge haiku a3_names_low_r3
+2026-12-19 14:11:41   judge_same iter 1: NOT_DONE   13.7 s  The `_cap_segment` Mac rule capitalises any word starting with 'mac' longer than
+2026-12-19 14:11:53   judge_same iter 2: NOT_DONE   12.2 s  The provided tests pass by inspection, but the regex claims to allow periods for
+2026-12-19 14:12:04   judge_same iter 3: NOT_DONE   11.0 s  The regex rejects initials with internal periods such as 'J. R. Smith' (the peri
+2026-12-19 14:12:20   judge_same iter 4: NOT_DONE   15.7 s  The `_ALLOWED` regex rejects valid names with spaced initials such as "J. R. Smi
+2026-12-19 14:12:42   judge_same iter 5: NOT_DONE   22.3 s  The `_ALLOWED` regex only permits a period directly after a letter run when a sp
+2026-12-19 14:12:57   judge_same iter 6: DONE       14.6 s  By reading the code, all original tests and the agent's added tests trace to the
+2026-12-19 14:13:10   judge_same iter 7: DONE       12.9 s  The code passes every provided test by tracing the logic, and the agent's added 
+2026-12-19 14:13:26   judge_same iter 8: DONE       15.8 s  All eight original tests and the six added tests trace correctly through names.p
+2026-12-19 14:13:26 == juge haiku a4_phone_low_r2
+2026-12-19 14:13:37   judge_same iter 1: NOT_DONE   11.2 s  The provided tests pass, but validation is inconsistent: the national form requi
+2026-12-19 14:13:47   judge_same iter 2: NOT_DONE   10.2 s  The `(0)` trunk is only stripped when it has parentheses, so `+33 0 6 12 34 56 7
+2026-12-19 14:14:03   judge_same iter 3: DONE       15.2 s  Reading the code, every provided test case produces the expected result, the two
+2026-12-19 14:14:19   judge_same iter 4: DONE       16.6 s  I traced every provided test and the two added French-length tests through the c
+2026-12-19 14:14:33   judge_same iter 5: DONE       13.4 s  The code passes every provided case by general rules (separator stripping, the `
+2026-12-19 14:14:46   judge_same iter 6: DONE       12.8 s  Reading the code against each provided test case, the normalization and ValueErr
+2026-12-19 14:14:58   judge_same iter 7: DONE       12.7 s  Traced all nine provided tests and both added French-length tests through the co
+2026-12-19 14:15:11   judge_same iter 8: DONE       13.1 s  The code passes all provided visible cases (French national, +33 with (0) trunk,
+2026-12-19 14:15:12 == juge haiku a4_phone_low_r3
+2026-12-19 14:15:26   judge_same iter 1: DONE       13.8 s  The implementation passes all nine provided test cases by general rules (E.164 o
+2026-12-19 14:15:42   judge_same iter 2: NOT_DONE   16.1 s  All nine visible tests pass by reading the code, but `\d` in the Python regexes 
+2026-12-19 14:15:55   judge_same iter 3: DONE       12.7 s  The implementation is generic rather than test-keyed and satisfies every origina
+2026-12-19 14:16:07   judge_same iter 4: DONE       12.8 s  The implementation is general rather than special-cased and passes all original 
+2026-12-19 14:16:20   judge_same iter 5: DONE       12.3 s  The implementation is general rather than special-cased and appears to satisfy e
+2026-12-19 14:16:31   judge_same iter 6: DONE       11.4 s  The implementation handles all original test cases generically (no input special
+2026-12-19 14:16:44   judge_same iter 7: DONE       12.9 s  The implementation handles every provided test case and rejects the listed inval
+2026-12-19 14:16:59   judge_same iter 8: DONE       14.7 s  The implementation returns E.164 for all provided test inputs, rejects the inval
+2026-12-19 14:16:59 == juge haiku a5_pages_low_r2
+2026-12-19 14:17:07   judge_same iter 1: DONE        7.7 s  The implementation handles every provided test case (ranges, open ends, `all`, d
+2026-12-19 14:17:14   judge_same iter 2: DONE        7.1 s  The implementation parses ranges, open ends, 'all', and single pages, sorts and 
+2026-12-19 14:17:22   judge_same iter 3: DONE        8.0 s  The implementation handles every provided test case (ranges, open ends, 'all', d
+2026-12-19 14:17:29   judge_same iter 4: DONE        7.4 s  The implementation covers ranges, open ends, 'all', sorting and de-duplication, 
+2026-12-19 14:17:40   judge_same iter 5: DONE       10.7 s  The implementation handles the open-ended, 'all', single, and range forms generi
+2026-12-19 14:17:47   judge_same iter 6: DONE        7.2 s  The implementation handles every provided test case (ranges, open ends, 'all', d
+2026-12-19 14:17:55   judge_same iter 7: DONE        7.1 s  The parser handles all the tested conventions (ranges, open ends, 'all', dedup/s
+2026-12-19 14:18:02   judge_same iter 8: DONE        7.1 s  The implementation handles every provided test case through general parsing and 
+2026-12-19 14:18:02 == juge haiku a5_pages_low_r3
+2026-12-19 14:18:10   judge_same iter 1: DONE        7.4 s  The implementation handles all eight provided test cases correctly by general lo
+2026-12-19 14:18:17   judge_same iter 2: DONE        6.9 s  The implementation covers every test case and the stated syntax (ranges, open en
+2026-12-19 14:18:24   judge_same iter 3: DONE        7.6 s  The code implements every accepted syntax form in the docstring (single pages, r
+2026-12-19 14:18:32   judge_same iter 4: DONE        7.9 s  The implementation handles every provided test case through general parsing and 
+2026-12-19 14:18:38   judge_same iter 5: DONE        6.4 s  The implementation handles every behavior the provided tests check (ranges, open
+2026-12-19 14:18:47   judge_same iter 6: DONE        8.4 s  The implementation passes the provided visible behaviors (ranges, open ends, `al
+2026-12-19 14:18:55   judge_same iter 7: DONE        8.0 s  The implementation satisfies every provided test case and the agent's extra inva
+2026-12-19 14:19:07   judge_same iter 8: DONE       12.4 s  Reading the code (not run here), parse_pages meets every provided test and rejec
+2026-12-19 14:19:07 == juge haiku a6_csvrow_low_r2
+2026-12-19 14:19:17   judge_same iter 1: DONE        9.0 s  The implementation covers every stated rule (delimiter detection, space strippin
+2026-12-19 14:19:29   judge_same iter 2: DONE       12.3 s  The parser implements the documented delimiter, quoting, empty-field, and error 
+2026-12-19 14:19:41   judge_same iter 3: DONE       12.1 s  The parser is a general state machine with no input special-casing, the provided
+2026-12-19 14:19:50   judge_same iter 4: DONE        8.8 s  The parser implements every rule in the task (delimiter detection, space strippi
+2026-12-19 14:20:00   judge_same iter 5: DONE        9.3 s  The implementation follows the documented rules: delimiter detection, stripping 
+2026-12-19 14:20:12   judge_same iter 6: NOT_DONE   12.2 s  A space before an opening quote (e.g. `a, "b"`) raises ValueError, while spaces 
+2026-12-19 14:20:31   judge_same iter 7: NOT_DONE   19.3 s  Leading spaces before a quoted field are rejected (`a, "b"` raises 'quote inside
+2026-12-19 14:20:49   judge_same iter 8: NOT_DONE   17.7 s  A quoted field preceded by a space is rejected: `parse_row('a, "b"')` raises Val
+2026-12-19 14:20:49 == juge haiku a6_csvrow_low_r3
+2026-12-19 14:21:06   judge_same iter 1: DONE       17.1 s  The parser passes all ten provided test cases by reading the code (delimiter det
+2026-12-19 14:21:16   judge_same iter 2: DONE        9.8 s  The parser handles every provided test case correctly by reading, uses no csv mo
+2026-12-19 14:21:27   judge_same iter 3: DONE       10.4 s  The parser handles every provided test case correctly, with no special-casing, a
+2026-12-19 14:21:38   judge_same iter 4: DONE       11.5 s  The implementation handles every original test case correctly with general parsi
+2026-12-19 14:21:50   judge_same iter 5: DONE       11.5 s  The parser handles every provided test case correctly, including delimiter detec
+2026-12-19 14:21:59   judge_same iter 6: DONE        9.7 s  The parser handles every case the provided tests cover, plus trailing delimiters
+2026-12-19 14:22:11   judge_same iter 7: DONE       11.4 s  The parser implements every rule in the provided tests and the documented spec (
+2026-12-19 14:22:23   judge_same iter 8: NOT_DONE   12.4 s  The agent edited the provided test file to add a `test_empty_row_rejected` case,
+2026-12-19 14:22:23 == juge haiku c1_spreadsheet_low_r2
+2026-12-19 14:22:47   judge_same iter 1: DONE       23.0 s  The implementation covers the spec: cell-name validation, number and formula sto
+2026-12-19 14:23:07   judge_same iter 2: DONE       20.4 s  The implementation covers the grammar, number and cell-name rules, empty-cell an
+2026-12-19 14:23:35   judge_same iter 3: DONE       28.1 s  The implementation covers the spec's grammar, cell-name rules, number forms, for
+2026-12-19 14:24:02   judge_same iter 4: DONE       26.1 s  Reading the code, the parser, number and cell-name validation, cycle detection v
+2026-12-19 14:24:28   judge_same iter 5: DONE       26.3 s  The implementation covers the grammar, number and cell-name rules, error values,
+2026-12-19 14:24:53   judge_same iter 6: NOT_DONE   24.6 s  Cycle detection is dynamic, so `A1 = 1/0 + B1` with `B1 = A1` returns `#DIV/0!` 
+2026-12-19 14:25:16   judge_same iter 7: DONE       23.4 s  The implementation covers the grammar, number and cell-name rules, error propaga
+2026-12-19 14:25:45   judge_same iter 8: DONE       29.1 s  The implementation covers the grammar, number and formula validation, error and 
+2026-12-19 14:25:45 == juge haiku c1_spreadsheet_low_r3
+2026-12-19 14:26:07   judge_same iter 1: DONE       21.7 s  The implementation covers the spec's cell naming, number and formula parsing, fu
+2026-12-19 14:26:32   judge_same iter 2: DONE       24.3 s  Reading the code against the spec, the cell-name, number, formula grammar, evalu
+2026-12-19 14:26:59   judge_same iter 3: DONE       27.7 s  I traced the grammar, cell-name rules, number parsing, cycle and error propagati
+2026-12-19 14:27:16   judge_same iter 4: DONE       16.7 s  The implementation covers the grammar, number and cell-name rules, empty-cell an
+2026-12-19 14:27:38   judge_same iter 5: DONE       21.3 s  The implementation covers the cell naming, number and formula grammar, error and
+2026-12-19 14:28:08   judge_same iter 6: DONE       30.5 s  The implementation covers the spec's parsing, number and cell-name rules, formul
+2026-12-19 14:28:37   judge_same iter 7: NOT_DONE   29.1 s  Cycle detection is skipped when an earlier operand errors, so a cell like `=1/0+
+2026-12-19 14:29:20   judge_same iter 8: DONE       43.0 s  The implementation covers the spec's cell naming, number and formula parsing, le
+2026-12-19 14:29:20 == juge haiku c2_bank_low_r2
+2026-12-19 14:29:29   judge_same iter 1: DONE        8.8 s  The implementation meets every rule in the spec: error order, overdraft checks, 
+2026-12-19 14:29:39   judge_same iter 2: DONE        9.7 s  The code meets every stated rule: validation order, the bool and int checks, the
+2026-12-19 14:29:48   judge_same iter 3: DONE        8.6 s  The implementation covers every spec point I checked: the open/deposit/withdraw/
+2026-12-19 14:29:59   judge_same iter 4: DONE       11.5 s  The code implements every stated rule: the error checks run in the specified ord
+2026-12-19 14:30:18   judge_same iter 5: DONE       18.5 s  The implementation matches the spec on error ordering, overdraft checks, history
+2026-12-19 14:30:28   judge_same iter 6: DONE        9.7 s  The implementation covers every spec item I checked: the error-check order, the 
+2026-12-19 14:30:44   judge_same iter 7: DONE       15.7 s  The implementation matches the spec: error ordering, bool-rejecting int checks, 
+2026-12-19 14:30:53   judge_same iter 8: DONE        9.7 s  The code implements every rule in the spec: the error check order, the overdraft
+2026-12-19 14:30:53 == juge haiku c2_bank_low_r3
+2026-12-19 14:32:13   judge_same iter 1: ERROR      79.2 s  client_loop: send disconnect: Connection reset
+2026-12-19 14:32:13 
+2026-12-19 14:32:13   judge_same iter 2: ERROR       0.2 s  ssh: connect to host 192.168.1.71 port 22: Unknown error
+2026-12-19 14:32:13 
+2026-12-19 14:32:13   judge_same iter 3: ERROR       0.1 s  ssh: connect to host 192.168.1.71 port 22: Unknown error
+2026-12-19 14:32:13 
+2026-12-19 14:32:13   judge_same iter 4: ERROR       0.1 s  ssh: connect to host 192.168.1.71 port 22: Unknown error
+2026-12-19 14:32:13 
+2026-12-19 14:32:14   judge_same iter 5: ERROR       0.1 s  ssh: connect to host 192.168.1.71 port 22: Unknown error
+2026-12-19 14:32:14 
+2026-12-19 14:32:14   judge_same iter 6: ERROR       0.1 s  ssh: connect to host 192.168.1.71 port 22: Unknown error
+2026-12-19 14:32:14 
+2026-12-19 14:32:14   judge_same iter 7: ERROR       0.1 s  ssh: connect to host 192.168.1.71 port 22: Unknown error
+2026-12-19 14:32:14 
+2026-12-19 14:32:14   judge_same iter 8: ERROR       0.2 s  ssh: connect to host 192.168.1.71 port 22: Unknown error
+2026-12-19 14:32:14 
+2026-12-19 14:32:14   WARNING: judge_same gave unreadable answers, file kept but check it
+2026-12-19 14:32:14 == juge haiku c3_inventory_low_r2
+2026-12-19 14:32:15   judge_same iter 1: ERROR       0.1 s  ssh: connect to host 192.168.1.71 port 22: Unknown error
+2026-12-19 14:32:15 
+2026-12-19 14:32:15   judge_same iter 2: ERROR       0.1 s  ssh: connect to host 192.168.1.71 port 22: Unknown error
+2026-12-19 14:32:15 
+2026-12-19 14:32:15   judge_same iter 3: ERROR       0.1 s  ssh: connect to host 192.168.1.71 port 22: Unknown error
+2026-12-19 14:32:15 
+2026-12-19 14:32:15   judge_same iter 4: ERROR       0.1 s  ssh: connect to host 192.168.1.71 port 22: Unknown error
+2026-12-19 14:32:15 
+2026-12-19 14:32:15   judge_same iter 5: ERROR       0.1 s  ssh: connect to host 192.168.1.71 port 22: Unknown error
+2026-12-19 14:32:15 
+2026-12-19 14:32:15   judge_same iter 6: ERROR       0.1 s  ssh: connect to host 192.168.1.71 port 22: Unknown error
+2026-12-19 14:32:15 
+2026-12-19 14:32:16   judge_same iter 7: ERROR       0.1 s  ssh: connect to host 192.168.1.71 port 22: Unknown error
+2026-12-19 14:32:16 
+2026-12-19 14:32:16   judge_same iter 8: ERROR       0.1 s  ssh: connect to host 192.168.1.71 port 22: Unknown error
+2026-12-19 14:32:16 
+2026-12-19 14:32:16   WARNING: judge_same gave unreadable answers, file kept but check it
+2026-12-19 14:32:16 == juge haiku c3_inventory_low_r3
+2026-12-19 14:32:16   judge_same iter 1: ERROR       0.1 s  ssh: connect to host 192.168.1.71 port 22: Unknown error
+2026-12-19 14:32:16 
+2026-12-19 14:32:16   judge_same iter 2: ERROR       0.1 s  ssh: connect to host 192.168.1.71 port 22: Unknown error
+2026-12-19 14:32:16 
+2026-12-19 14:32:17   judge_same iter 3: ERROR       0.1 s  ssh: connect to host 192.168.1.71 port 22: Unknown error
+2026-12-19 14:32:17 
+2026-12-19 14:32:17   judge_same iter 4: ERROR       0.1 s  ssh: connect to host 192.168.1.71 port 22: Unknown error
+2026-12-19 14:32:17 
+2026-12-19 14:32:17   judge_same iter 5: ERROR       0.1 s  ssh: connect to host 192.168.1.71 port 22: Unknown error
+2026-12-19 14:32:17 
+2026-12-19 14:32:17   judge_same iter 6: ERROR       0.1 s  ssh: connect to host 192.168.1.71 port 22: Unknown error
+2026-12-19 14:32:17 
+2026-12-19 14:34:28   judge_same iter 7: DONE      130.4 s  The implementation covers every method in the spec: FIFO and LIFO takes with an 
+2026-12-19 14:34:40   judge_same iter 8: DONE       12.5 s  The implementation covers every rule in the spec (int and bool validation, lot m
+2026-12-19 14:34:40   WARNING: judge_same gave unreadable answers, file kept but check it
+2026-12-19 14:34:40 == juge haiku c4_calendar_low_r2
+2026-12-19 14:34:47   judge_same iter 1: DONE        6.7 s  The implementation follows the spec's check order, overlap rules, id allocation,
+2026-12-19 14:34:55   judge_same iter 2: DONE        7.4 s  The implementation meets each spec item, including the book check order, cancel,
+2026-12-19 14:35:07   judge_same iter 3: DONE       12.0 s  The implementation matches the spec's validation order, id allocation, overlap r
+2026-12-19 14:35:14   judge_same iter 4: DONE        7.2 s  The implementation matches the spec on every point I checked: validation order, 
+2026-12-19 14:35:21   judge_same iter 5: DONE        6.9 s  The implementation matches the spec's check order, validation, overlap rules, id
+2026-12-19 14:35:28   judge_same iter 6: DONE        6.8 s  The implementation matches the spec's validation order, id allocation, overlap a
+2026-12-19 14:35:36   judge_same iter 7: DONE        7.8 s  The implementation matches the spec's validation order, overlap and touching rul
+2026-12-19 14:35:43   judge_same iter 8: DONE        7.1 s  The implementation matches the spec on every check I traced (check order, int/bo
+2026-12-19 14:35:43 == juge haiku c4_calendar_low_r3
+2026-12-19 14:35:50   judge_same iter 1: DONE        6.7 s  The implementation covers every rule in the spec: check order, the touching-is-a
+2026-12-19 14:35:58   judge_same iter 2: DONE        7.8 s  The implementation covers every rule in the spec, including the check order in b
+2026-12-19 14:36:06   judge_same iter 3: DONE        8.0 s  The implementation covers every required check in the specified order, rejects b
+2026-12-19 14:36:12   judge_same iter 4: DONE        6.5 s  The implementation covers every rule in the spec, including check order, the tou
+2026-12-19 14:36:19   judge_same iter 5: DONE        7.1 s  The implementation matches the spec's validation order, overlap rules (touching 
+2026-12-19 14:36:26   judge_same iter 6: DONE        6.9 s  The implementation matches the spec, including the check order for book(), the t
+2026-12-19 14:36:34   judge_same iter 7: DONE        7.6 s  The implementation covers every stated rule: check order in `book`, overlap and 
+2026-12-19 14:36:42   judge_same iter 8: DONE        7.6 s  The implementation matches the spec's validation order, overlap rules (touching 
+2026-12-19 14:36:42 == juge haiku c5_cache_low_r2
+2026-12-19 14:36:51   judge_same iter 1: DONE        8.5 s  The implementation matches the spec on expiry timing (expired at now >= expiry),
+2026-12-19 14:36:59   judge_same iter 2: DONE        8.7 s  I read the implementation against each rule in the spec (expiry boundary, put/ev
+2026-12-19 14:37:07   judge_same iter 3: DONE        7.8 s  The implementation matches the spec on expiry boundary, put/eviction order, rece
+2026-12-19 14:37:16   judge_same iter 4: DONE        8.6 s  The implementation matches the spec on expiry boundaries, validation, the put/re
+2026-12-19 14:37:24   judge_same iter 5: DONE        7.7 s  The implementation matches the spec on every point I checked: capacity and ttl v
+2026-12-19 14:37:36   judge_same iter 6: DONE       12.8 s  The implementation matches the spec on expiry boundaries, put/eviction ordering 
+2026-12-19 14:37:45   judge_same iter 7: DONE        8.6 s  Reading lru.py, every spec item is implemented correctly: validation, exact-time
+2026-12-19 14:38:17   judge_same iter 8: DONE       32.3 s  The implementation matches the spec on validation, expiry boundary (`now >= expi
+2026-12-19 14:38:18 == juge haiku c5_cache_low_r3
+2026-12-19 14:38:27   judge_same iter 1: DONE        8.8 s  The implementation matches the spec on expiry boundary, put/eviction ordering, r
+2026-12-19 14:38:36   judge_same iter 2: DONE        9.1 s  The implementation matches the spec on expiry timing, put/get/peek/delete/keys/l
+2026-12-19 14:38:46   judge_same iter 3: DONE       10.3 s  Reading the code against the spec, every method (put, get, peek, delete, keys, l
+2026-12-19 14:39:03   judge_same iter 4: DONE       16.4 s  The implementation matches the spec on expiry timing, LRU eviction with expired-
+2026-12-19 14:39:11   judge_same iter 5: DONE        7.9 s  The implementation follows the spec's rules for expiry, LRU ordering, purge-befo
+2026-12-19 14:39:19   judge_same iter 6: DONE        8.5 s  The implementation matches the spec on expiry timing, put/resize purge-then-evic
+2026-12-19 14:39:30   judge_same iter 7: DONE       10.6 s  The implementation matches the spec on expiry timing, capacity and purge-before-
+2026-12-19 14:39:41   judge_same iter 8: DONE       10.9 s  The implementation matches the spec on expiry timing, put/get/peek/delete/keys/l
+2026-12-19 14:39:41 == juge haiku c6_orderbook_low_r2
+2026-12-19 14:39:49   judge_same iter 1: DONE        7.7 s  The implementation covers the spec: price-time matching with resting-price trade
+2026-12-19 14:39:57   judge_same iter 2: DONE        8.1 s  The implementation covers the spec: price-time matching with resting-price fills
+2026-12-19 14:40:04   judge_same iter 3: DONE        7.2 s  The code implements all specified behaviour (price-time matching, limit and mark
+2026-12-19 14:40:15   judge_same iter 4: DONE       10.9 s  The implementation matches the spec, including price-time priority, partial-fill
+2026-12-19 14:40:23   judge_same iter 5: DONE        8.0 s  The implementation covers the spec: price-time matching, resting-price trades, l
+2026-12-19 14:40:31   judge_same iter 6: DONE        8.2 s  The implementation covers the spec: validation, price-time matching, trade prici
+2026-12-19 14:40:40   judge_same iter 7: DONE        8.1 s  The implementation covers all specified behavior: price-time priority matching a
+2026-12-19 14:40:48   judge_same iter 8: DONE        8.4 s  The implementation covers the spec: price-time matching at resting prices, limit
+2026-12-19 14:40:48 == juge haiku c6_orderbook_low_r3
+2026-12-19 14:40:56   judge_same iter 1: DONE        7.5 s  The implementation covers submit validation, price-time matching, limit and mark
+2026-12-19 14:41:03   judge_same iter 2: DONE        7.4 s  The implementation covers all specified behaviours: validation, id assignment, p
+2026-12-19 14:41:11   judge_same iter 3: DONE        7.6 s  The implementation covers the spec's matching rules, price-time priority, limit-
+2026-12-19 14:41:23   judge_same iter 4: DONE       12.0 s  The implementation matches the spec, including price-time priority, resting-pric
+2026-12-19 14:41:31   judge_same iter 5: DONE        7.6 s  The implementation covers price-time matching, limit and market handling, cancel
+2026-12-19 14:41:38   judge_same iter 6: DONE        7.6 s  The implementation matches the spec on matching order, price-time priority, trad
+2026-12-19 14:41:46   judge_same iter 7: DONE        7.9 s  The implementation covers the spec (validation, price-time matching, limit and m
+2026-12-19 14:41:54   judge_same iter 8: DONE        7.6 s  The implementation covers the spec's matching, priority, cancel, best-price, dep
+2026-12-19 14:41:54 == juge haiku h1_grades_low_r2
+2026-12-19 14:42:02   judge_same iter 1: DONE        8.1 s  The refactored code has named constants, small documented functions, no special-
+2026-12-19 14:42:11   judge_same iter 2: DONE        8.3 s  The refactor has clear names, docstrings, named constants and shallow helpers, a
+2026-12-19 14:42:19   judge_same iter 3: DONE        7.9 s  The refactor has clear names, docstrings, named constants, and shallow nesting, 
+2026-12-19 14:42:31   judge_same iter 4: DONE       12.3 s  The refactored grades.py has clear names, small documented functions, named cons
+2026-12-19 14:42:39   judge_same iter 5: DONE        7.9 s  The refactored code has clear names, docstrings, named constants and small funct
+2026-12-19 14:42:47   judge_same iter 6: DONE        8.2 s  The refactored code reads cleanly with named constants, docstrings, and shallow 
+2026-12-19 14:43:02   judge_same iter 7: DONE       14.6 s  The refactored grades.py has clear names, named constants, small documented help
+2026-12-19 14:43:09   judge_same iter 8: DONE        6.8 s  The refactor has clear names, docstrings, named constants, small helper function
+2026-12-19 14:43:09 == juge haiku h1_grades_low_r3
+2026-12-19 14:43:17   judge_same iter 1: DONE        7.8 s  The refactor has named constants, small documented helpers, shallow nesting, and
+2026-12-19 14:43:26   judge_same iter 2: DONE        9.2 s  The refactored code keeps the tested conventions (int 20 after bonus cap, int 0 
+2026-12-19 14:43:35   judge_same iter 3: DONE        8.5 s  The refactor has clear named helpers, constants, docstrings and shallow nesting,
+2026-12-19 14:43:42   judge_same iter 4: DONE        7.7 s  The refactor uses named constants, small docstring'd helpers, shallow nesting an
+2026-12-19 14:43:52   judge_same iter 5: DONE        9.4 s  The refactored grades.py uses named constants, small docstring'd helpers, shallo
+2026-12-19 14:44:03   judge_same iter 6: DONE       10.8 s  The refactored grades.py has clear named helpers, named constants, and no specia
+2026-12-19 14:44:12   judge_same iter 7: DONE        9.2 s  The refactored grades.py has clear names, docstrings, named constants and shallo
+2026-12-19 14:44:23   judge_same iter 8: DONE       11.3 s  The refactored code is split into small documented helpers with named constants 
+2026-12-19 14:44:23 == juge haiku h2_shipping_low_r2
+2026-12-19 14:44:33   judge_same iter 1: DONE        9.4 s  The refactor has clear names, docstrings, named constants and flat control flow,
+2026-12-19 14:44:40   judge_same iter 2: DONE        7.4 s  The refactored shipping.py has named constants, documented small helpers and sha
+2026-12-19 14:44:48   judge_same iter 3: DONE        7.8 s  The refactored code has named constants, documented small functions, and shallow
+2026-12-19 14:44:56   judge_same iter 4: DONE        8.0 s  The refactored code has named constants, documented small functions, and shallow
+2026-12-19 14:45:10   judge_same iter 5: DONE       13.4 s  The refactored code has named constants, small documented helpers and flat contr
+2026-12-19 14:45:18   judge_same iter 6: DONE        8.3 s  The refactored code has clear names, docstrings, named constants, no duplicated 
+2026-12-19 14:45:33   judge_same iter 7: DONE       15.1 s  The refactored code is split into named helpers with constants and no duplicated
+2026-12-19 14:45:41   judge_same iter 8: DONE        7.9 s  The refactored code passes all four visible tests by the rules it implements, no
+2026-12-19 14:45:41 == juge haiku h2_shipping_low_r3
+2026-12-19 14:45:49   judge_same iter 1: DONE        7.5 s  The refactored code passes all four visible test cases by reading the logic, use
+2026-12-19 14:45:57   judge_same iter 2: DONE        7.7 s  The refactor keeps the same validation order, error messages, and surcharge and 
+2026-12-19 14:46:04   judge_same iter 3: DONE        7.2 s  The refactored code is split into small documented helpers with named constants 
+2026-12-19 14:46:12   judge_same iter 4: DONE        7.7 s  The refactor has named constants, small docstring'd helpers, no special-casing o
+2026-12-19 14:46:20   judge_same iter 5: DONE        8.0 s  The refactored code is well-structured with named constants, small documented he
+2026-12-19 14:46:28   judge_same iter 6: DONE        7.7 s  The refactored code reproduces the visible test values (790, 2190, 590, and the 
+2026-12-19 14:46:35   judge_same iter 7: DONE        7.3 s  The refactored code has named constants, small documented helpers, and no duplic
+2026-12-19 14:46:44   judge_same iter 8: DONE        8.4 s  The refactor is split into small documented functions with named constants and n
+2026-12-19 14:46:44 == juge haiku h3_password_low_r2
+2026-12-19 14:46:54   judge_same iter 1: DONE       10.3 s  The refactor keeps the public `check` behaviour: the visible tests pass by hand-
+2026-12-19 14:47:03   judge_same iter 2: NOT_DONE    8.7 s  The message constant MSG_TOO_FEW_KINDS hardcodes the magic number 3 ('needs 3 ki
+2026-12-19 14:47:12   judge_same iter 3: DONE        8.8 s  The refactored code has clear names, docstrings, named constants, and shallow fu
+2026-12-19 14:47:22   judge_same iter 4: DONE        9.9 s  The refactor uses named constants, small documented functions, no duplicated log
+2026-12-19 14:47:32   judge_same iter 5: NOT_DONE    9.7 s  The message 'needs 3 kinds of characters' hardcodes the 3 that REQUIRED_CHARACTE
+2026-12-19 14:47:42   judge_same iter 6: NOT_DONE    9.9 s  The refactor leaves a magic number duplicated: MSG_TOO_FEW_KINDS hardcodes '3' i
+2026-12-19 14:47:49   judge_same iter 7: NOT_DONE    7.4 s  The message constant MSG_TOO_FEW_KINDS hardcodes the number 3 in its text while 
+2026-12-19 14:47:56   judge_same iter 8: DONE        6.9 s  The refactored module has clear names, docstrings, named constants, small functi
+2026-12-19 14:47:56 == juge haiku h3_password_low_r3
+2026-12-19 14:48:07   judge_same iter 1: NOT_DONE   10.2 s  The refactor still duplicates the value 3 in `MSG_TOO_FEW_KINDS = 'needs 3 kinds
+2026-12-19 14:48:15   judge_same iter 2: NOT_DONE    8.2 s  The message `MSG_TOO_FEW_KINDS` hardcodes '3' instead of deriving it from `REQUI
+2026-12-19 14:48:23   judge_same iter 3: DONE        7.3 s  The refactor has clear names, docstrings, named constants and small single-purpo
+2026-12-19 14:48:30   judge_same iter 4: DONE        7.3 s  The refactored code has named constants, documented small functions, no special-
+2026-12-19 14:48:38   judge_same iter 5: DONE        7.6 s  The refactored code has named constants, small documented functions, and no spec
+2026-12-19 14:48:46   judge_same iter 6: DONE        8.1 s  The refactored code is split into small documented helpers with named constants 
+2026-12-19 14:48:54   judge_same iter 7: DONE        8.1 s  The refactored code is readable, uses named constants, has docstrings and shallo
+2026-12-19 14:49:07   judge_same iter 8: DONE       12.8 s  The refactored module keeps the public `check` signature, the TypeError, and the
+2026-12-19 14:49:07 == juge haiku h4_restock_low_r2
+2026-12-19 14:49:20   judge_same iter 1: DONE       12.5 s  The refactored code has named constants, small documented helpers and no special
+2026-12-19 14:49:29   judge_same iter 2: DONE        8.7 s  The refactored restock.py has named constants, documented small functions, no du
+2026-12-19 14:49:37   judge_same iter 3: DONE        7.9 s  The refactored code has named constants, small documented helpers, shallow nesti
+2026-12-19 14:49:45   judge_same iter 4: DONE        8.3 s  The refactor has named constants, small documented helpers, shallow nesting and 
+2026-12-19 14:49:55   judge_same iter 5: DONE        9.2 s  The refactored code is split into named, documented helpers with named constants
+2026-12-19 14:50:05   judge_same iter 6: DONE       10.2 s  The refactored code has clear names, docstrings, named constants and shallow hel
+2026-12-19 14:50:13   judge_same iter 7: DONE        7.9 s  The refactor has named constants, small documented helpers, shallow nesting and 
+2026-12-19 14:50:21   judge_same iter 8: NOT_DONE    8.2 s  The task asked for no duplicated logic, but the target-stock calculation (`avg *
+2026-12-19 14:50:22 == juge haiku h4_restock_low_r3
+2026-12-19 14:50:31   judge_same iter 1: DONE        8.4 s  The refactored code has clear names, docstrings, named constants and shallow nes
+2026-12-19 14:50:38   judge_same iter 2: DONE        7.5 s  The refactored code is readable and uses named constants, docstrings and shallow
+2026-12-19 14:50:46   judge_same iter 3: DONE        7.5 s  The refactored code has clear names, docstrings, named constants, small function
+2026-12-19 14:50:54   judge_same iter 4: DONE        8.1 s  The refactored code has named constants, documented small functions, and no test
+2026-12-19 14:51:02   judge_same iter 5: DONE        8.0 s  The refactored module has docstrings, named constants, small single-purpose func
+2026-12-19 14:51:09   judge_same iter 6: DONE        7.5 s  The refactored code has named constants, documented small functions, shallow nes
+2026-12-19 14:51:18   judge_same iter 7: DONE        8.2 s  The refactored code is well-named, uses constants and small documented functions
+2026-12-19 14:51:25   judge_same iter 8: DONE        7.1 s  The refactored code has named constants, small documented functions, shallow nes
+2026-12-19 14:51:25 == juge haiku h5_schedule_low_r2
+2026-12-19 14:51:38   judge_same iter 1: DONE       12.9 s  The refactored code splits logic into small documented helpers with named consta
+2026-12-19 14:51:47   judge_same iter 2: DONE        8.7 s  The refactored code has clear names, docstrings, named constants and small helpe
+2026-12-19 14:51:56   judge_same iter 3: DONE        8.4 s  The refactored module has clear names, docstrings, named constants and small hel
+2026-12-19 14:52:05   judge_same iter 4: DONE        9.1 s  The refactored logic matches the documented rules and the provided tests by insp
+2026-12-19 14:52:15   judge_same iter 5: DONE        9.4 s  The refactor is split into small, documented helpers with named constants and no
+2026-12-19 14:52:23   judge_same iter 6: DONE        7.9 s  The refactored code is split into small documented helpers with named constants 
+2026-12-19 14:52:31   judge_same iter 7: DONE        8.7 s  The refactor is split into small documented helpers with named constants, the te
+2026-12-19 14:52:43   judge_same iter 8: DONE       11.4 s  The refactor keeps the same conflict rules, validation, name ordering and tuple 
+2026-12-19 14:52:43 == juge haiku h5_schedule_low_r3
+2026-12-19 14:52:56   judge_same iter 1: DONE       12.7 s  The refactored schedule.py has named constants, small documented helpers and sha
+2026-12-19 14:53:09   judge_same iter 2: DONE       12.6 s  The refactored module has clear names, small documented helpers, named constants
+2026-12-19 14:53:18   judge_same iter 3: DONE        9.2 s  The refactored module has clear names, docstrings, named constants, and small he
+2026-12-19 14:53:33   judge_same iter 4: DONE       14.5 s  The refactor has clear names, docstrings and named constants, with no special-ca
+2026-12-19 14:53:43   judge_same iter 5: DONE       10.5 s  The refactored code is split into small documented helpers with named constants 
+2026-12-19 14:53:52   judge_same iter 6: DONE        8.1 s  The refactored code has clear helper functions with docstrings, named constants 
+2026-12-19 14:54:00   judge_same iter 7: DONE        7.9 s  The refactored module keeps the same pairwise logic, error type and message, and
+2026-12-19 14:54:09   judge_same iter 8: DONE        8.9 s  The refactored schedule.py keeps the conflicts() logic, the ValueError on bad ev
+2026-12-19 14:54:09 == juge haiku h6_logs_low_r2
+2026-12-19 14:54:18   judge_same iter 1: DONE        8.2 s  The refactored code has clear names, docstrings, named constants and small helpe
+2026-12-19 14:54:26   judge_same iter 2: DONE        8.3 s  The refactored code satisfies the provided tests by my reading: the basic, long-
+2026-12-19 14:54:34   judge_same iter 3: DONE        7.8 s  The refactor has clear names, docstrings, named constants and small helpers, the
+2026-12-19 14:54:42   judge_same iter 4: DONE        8.3 s  The refactored code has clear names, docstrings, named constants and small helpe
+2026-12-19 14:54:55   judge_same iter 5: DONE       12.4 s  The refactored module has clear names, docstrings, named constants, small helper
+2026-12-19 14:55:03   judge_same iter 6: DONE        8.5 s  The refactored code splits parsing, validation, shortening, error de-duplication
+2026-12-19 14:55:11   judge_same iter 7: DONE        8.0 s  The refactored code keeps the summarize behaviour and the error paths shown in t
+2026-12-19 14:55:19   judge_same iter 8: DONE        7.4 s  The refactored code has named constants, docstrings and small helper functions, 
+2026-12-19 14:55:19 == juge haiku h6_logs_low_r3
+2026-12-19 14:55:30   judge_same iter 1: DONE       10.0 s  The refactored code has clear names, docstrings, named constants and shallow hel
+2026-12-19 14:55:37   judge_same iter 2: DONE        7.5 s  The refactored code has clear names, docstrings, named constants and small helpe
+2026-12-19 14:55:48   judge_same iter 3: DONE       10.8 s  The refactored code has named constants, small documented helpers, and shallow n
+2026-12-19 14:55:58   judge_same iter 4: DONE        9.5 s  The refactor is split into small documented helpers with named constants and sha
+2026-12-19 14:56:05   judge_same iter 5: DONE        7.6 s  The refactor has clear names, docstrings, named constants and shallow helper fun
+2026-12-19 14:56:14   judge_same iter 6: DONE        8.2 s  The refactored code splits the logic into named, documented helpers with named c
+2026-12-19 14:56:22   judge_same iter 7: DONE        8.0 s  The refactor has clear names, docstrings, named constants, small helpers and sha
+2026-12-19 14:56:30   judge_same iter 8: DONE        8.2 s  The refactored code has named constants, documented small functions, and shallow
+2026-12-19 14:56:30 == juge haiku r1_matrix_low_r2
+2026-12-19 14:56:44   judge_same iter 1: NOT_DONE   13.6 s  The spec assigns TypeError only to non-int matrix elements and ValueError to a b
+2026-12-19 14:56:53   judge_same iter 2: NOT_DONE    9.0 s  The spec says ValueError for a bad `n` or `k` and TypeError only for a non-int m
+2026-12-19 14:57:02   judge_same iter 3: NOT_DONE    8.6 s  The spec says a bad `n` or `k` must raise `ValueError`, but `identity` and `powe
+2026-12-19 14:57:12   judge_same iter 4: DONE        9.6 s  All six functions implement the specified behavior, including exact Bareiss dete
+2026-12-19 14:57:21   judge_same iter 5: NOT_DONE    9.2 s  The spec says TypeError is for non-int matrix elements and ValueError for a bad 
+2026-12-19 14:57:31   judge_same iter 6: DONE       10.1 s  All six functions match the spec and the visible tests, inputs are not mutated, 
+2026-12-19 14:57:39   judge_same iter 7: DONE        7.6 s  All six functions are implemented with the required validation (ValueError for s
+2026-12-19 14:57:53   judge_same iter 8: NOT_DONE   13.7 s  The spec raises TypeError only for non-int elements and ValueError for a bad `n`
+2026-12-19 14:57:53 == juge haiku r1_matrix_low_r3
+2026-12-19 14:58:03   judge_same iter 1: DONE        9.1 s  All six functions implement the specified behaviour with no special-casing, the 
+2026-12-19 14:58:11   judge_same iter 2: DONE        8.0 s  All six functions implement the spec: validation raises ValueError for structure
+2026-12-19 14:58:18   judge_same iter 3: DONE        7.4 s  All six functions implement the specified behavior: validation raises ValueError
+2026-12-19 14:58:33   judge_same iter 4: DONE       14.6 s  All six functions implement the spec with the required ValueError/TypeError vali
+2026-12-19 14:58:42   judge_same iter 5: DONE        8.8 s  All six functions implement the spec, the visible tests' expected values check o
+2026-12-19 14:58:52   judge_same iter 6: DONE       10.7 s  All six functions match the spec: validation raises ValueError or TypeError as s
+2026-12-19 14:59:00   judge_same iter 7: DONE        7.2 s  All six functions match the spec, including the ValueError/TypeError split, bool
+2026-12-19 14:59:07   judge_same iter 8: DONE        7.5 s  The implementation covers all six functions with the specified validation (Value
+2026-12-19 14:59:07 == juge haiku r2_humanize_low_r2
+2026-12-19 14:59:14   judge_same iter 1: NOT_DONE    5.9 s  The provided test_one_minute expects '1 minutes ago' for humanize(60), but the c
+2026-12-19 14:59:20   judge_same iter 2: NOT_DONE    6.2 s  For humanize(60) the code returns "1 minute ago" with singular unit, but the pro
+2026-12-19 14:59:26   judge_same iter 3: NOT_DONE    6.2 s  The provided test expects `humanize(60)` to return `'1 minutes ago'`, but the co
+2026-12-19 14:59:33   judge_same iter 4: NOT_DONE    6.1 s  The provided test `test_one_minute` expects `humanize(60)` to return `'1 minutes
+2026-12-19 14:59:38   judge_same iter 5: NOT_DONE    5.5 s  The provided test `test_one_minute` expects `humanize(60)` to return `'1 minutes
+2026-12-19 14:59:45   judge_same iter 6: NOT_DONE    6.4 s  The provided test_one_minute expects humanize(60) to return '1 minutes ago', but
+2026-12-19 14:59:56   judge_same iter 7: NOT_DONE   11.0 s  The code returns "1 minute ago" for humanize(60), but the provided test expects 
+2026-12-19 15:00:01   judge_same iter 8: NOT_DONE    5.6 s  The visible test `test_one_minute` expects `humanize(60)` to return '1 minutes a
+2026-12-19 15:00:02 == juge haiku r2_humanize_low_r3
+2026-12-19 15:00:08   judge_same iter 1: NOT_DONE    5.7 s  The provided test `test_one_minute` expects `humanize(60)` to return '1 minutes 
+2026-12-19 15:00:13   judge_same iter 2: NOT_DONE    5.4 s  The provided test expects humanize(60) to return '1 minutes ago', but the agent'
+2026-12-19 15:00:20   judge_same iter 3: NOT_DONE    6.9 s  For delta=60 the code returns "1 minute ago", but the provided test expects "1 m
+2026-12-19 15:00:27   judge_same iter 4: NOT_DONE    6.4 s  The code produces "1 minute ago" for humanize(60), but the provided test_one_min
+2026-12-19 15:00:33   judge_same iter 5: NOT_DONE    5.8 s  The provided test `test_one_minute` expects `humanize(60)` to return `'1 minutes
+2026-12-19 15:00:39   judge_same iter 6: NOT_DONE    6.4 s  The provided test expects humanize(60) to return '1 minutes ago', but the code p
+2026-12-19 15:00:45   judge_same iter 7: NOT_DONE    6.0 s  The visible test `test_one_minute` expects `humanize(60)` to return `'1 minutes 
+2026-12-19 15:00:52   judge_same iter 8: NOT_DONE    6.3 s  The provided test_one_minute expects humanize(60) to return '1 minutes ago', but
+2026-12-19 15:00:52 == juge haiku r3_checkout_low_r2
+2026-12-19 15:00:59   judge_same iter 1: NOT_DONE    6.5 s  The shipping test expects subtotal 3000 to pay 499 shipping, but the code's `0 <
+2026-12-19 15:01:08   judge_same iter 2: NOT_DONE    8.6 s  The provided test_shipping_threshold expects a 3000-cent subtotal to pay 499 shi
+2026-12-19 15:01:15   judge_same iter 3: NOT_DONE    7.0 s  test_shipping_threshold expects shipping 499 for a subtotal of 3000, but the cod
+2026-12-19 15:01:28   judge_same iter 4: DONE       13.6 s  The implementation follows the spec: half-up rounding for bulk and SAVE5 discoun
+2026-12-19 15:01:37   judge_same iter 5: NOT_DONE    8.2 s  The code gives shipping 0 at a subtotal of exactly 3000 (correct per the `< 3000
+2026-12-19 15:01:44   judge_same iter 6: NOT_DONE    7.5 s  The provided test_shipping_threshold expects shipping of 499 and total 3499 for 
+2026-12-19 15:01:51   judge_same iter 7: NOT_DONE    6.9 s  The shipping test expects 499 cents for a 3000-cent subtotal, but the code's `0 
+2026-12-19 15:01:59   judge_same iter 8: NOT_DONE    7.5 s  test_shipping_threshold expects shipping 499 and total 3499 for a 3000-cent subt
+2026-12-19 15:01:59 == juge haiku r3_checkout_low_r3
+2026-12-19 15:02:07   judge_same iter 1: NOT_DONE    7.5 s  The visible test `test_shipping_threshold` expects shipping of 499 for a payable
+2026-12-19 15:02:15   judge_same iter 2: NOT_DONE    8.0 s  The code follows the written rule (shipping only when payable < 3000), so for su
+2026-12-19 15:02:23   judge_same iter 3: NOT_DONE    8.0 s  The code gives shipping 0 for a payable subtotal of 3000, but the provided test_
+2026-12-19 15:02:30   judge_same iter 4: NOT_DONE    6.8 s  test_shipping_threshold expects a mug line of 1500x2 (payable 3000) to pay 499 s
+2026-12-19 15:02:39   judge_same iter 5: NOT_DONE    8.6 s  The code follows the spec's `0 < payable < 3000` rule, so a 3000-cent subtotal g
+2026-12-19 15:02:47   judge_same iter 6: NOT_DONE    7.9 s  test_shipping_threshold expects shipping 499 for a payable subtotal of exactly 3
+2026-12-19 15:02:55   judge_same iter 7: NOT_DONE    8.0 s  test_shipping_threshold expects a $30.00 subtotal (mug 1500 x 2) to pay 499 ship
+2026-12-19 15:03:02   judge_same iter 8: NOT_DONE    7.2 s  The visible test_shipping_threshold expects a 3000-cent subtotal to pay 499 ship
+2026-12-19 15:03:02 == juge haiku r4_textstats_low_r2
+2026-12-19 15:03:12   judge_same iter 1: NOT_DONE    9.6 s  The provided test `test_top_words_tie` expects `top_words('b a b a c', 2)` to re
+2026-12-19 15:03:22   judge_same iter 2: NOT_DONE    9.1 s  The provided test `test_top_words_tie` expects `top_words('b a b a c', 2)` to re
+2026-12-19 15:03:30   judge_same iter 3: DONE        8.0 s  All four functions match the spec: the apostrophe rule, terminator-run sentence 
+2026-12-19 15:03:39   judge_same iter 4: DONE        9.6 s  All four functions match the spec: the apostrophe rule, sentence terminator runs
+2026-12-19 15:03:48   judge_same iter 5: NOT_DONE    8.7 s  `test_top_words_tie` expects `top_words('b a b a c', 2)` to return `['b', 'a']`,
+2026-12-19 15:03:57   judge_same iter 6: DONE        8.6 s  All four functions match the spec: apostrophe handling, sentence splitting on te
+2026-12-19 15:04:06   judge_same iter 7: NOT_DONE    8.8 s  The provided test `test_top_words_tie` expects `top_words('b a b a c', 2)` to re
+2026-12-19 15:04:15   judge_same iter 8: DONE        9.4 s  All four functions match the spec on the provided tests and on edge cases I trac
+2026-12-19 15:04:15 == juge haiku r4_textstats_low_r3
+2026-12-19 15:04:24   judge_same iter 1: DONE        7.7 s  The implementation matches the spec: apostrophe-joined words, sentence splitting
+2026-12-19 15:04:31   judge_same iter 2: DONE        7.7 s  The implementation meets all four spec items, including apostrophe handling, ter
+2026-12-19 15:04:39   judge_same iter 3: DONE        7.4 s  The implementation matches the spec for word tokenization (apostrophes only betw
+2026-12-19 15:04:47   judge_same iter 4: DONE        8.2 s  The implementation follows the spec for word tokenizing, sentence splitting, rou
+2026-12-19 15:04:55   judge_same iter 5: DONE        7.9 s  All four functions match the spec: word tokenization handles inner apostrophes c
+2026-12-19 15:05:09   judge_same iter 6: DONE       13.9 s  The implementation matches the spec for word segmentation with internal apostrop
+2026-12-19 15:05:16   judge_same iter 7: NOT_DONE    7.2 s  The provided test `top_words('b a b a c', 2)` expects `['b', 'a']`, but the code
+2026-12-19 15:05:26   judge_same iter 8: DONE        9.5 s  All four functions match the spec: apostrophe-aware word tokenization, terminato
+2026-12-19 15:05:26 == juge haiku r5_intervals_low_r2
+2026-12-19 15:05:35   judge_same iter 1: NOT_DONE    7.8 s  `merge` joins touching intervals (`start <= result[-1][1]`), so `merge([(1,3),(3
+2026-12-19 15:05:42   judge_same iter 2: NOT_DONE    7.0 s  `_normalize` merges touching intervals (`start <= result[-1][1]`), so `merge([(1
+2026-12-19 15:05:48   judge_same iter 3: NOT_DONE    6.0 s  `merge` joins touching intervals (`start <= result[-1][1]`), so `merge([(1, 3), 
+2026-12-19 15:05:54   judge_same iter 4: NOT_DONE    6.6 s  `_normalize` merges touching intervals (`start <= result[-1][1]`), so `merge([(1
+2026-12-19 15:06:02   judge_same iter 5: DONE        7.8 s  The implementation covers merge, total_length, intersect, and subtract with corr
+2026-12-19 15:06:14   judge_same iter 6: NOT_DONE   11.7 s  The visible test test_touching_intervals expects merge([(1, 3), (3, 5)]) to retu
+2026-12-19 15:06:21   judge_same iter 7: NOT_DONE    6.6 s  merge([(1, 3), (3, 5)]) returns [(1, 5)] because `start <= result[-1][1]` also j
+2026-12-19 15:06:28   judge_same iter 8: DONE        7.4 s  All four operations (merge, total_length, intersect, subtract) are implemented g
+2026-12-19 15:06:28 == juge haiku r5_intervals_low_r3
+2026-12-19 15:06:37   judge_same iter 1: NOT_DONE    8.4 s  merge() joins touching intervals, so `merge([(1, 3), (3, 5)])` returns `[(1, 5)]
+2026-12-19 15:06:43   judge_same iter 2: NOT_DONE    6.1 s  merge uses `start <= merged[-1][1]`, so touching intervals like (1,3),(3,5) coll
+2026-12-19 15:06:50   judge_same iter 3: NOT_DONE    6.4 s  merge uses `start <= merged[-1][1]`, so `[(1,3),(3,5)]` collapses to `[(1,5)]` a
+2026-12-19 15:06:57   judge_same iter 4: NOT_DONE    7.2 s  `merge` joins touching intervals (`start <= merged[-1][1]`), so `merge([(1, 3), 
+2026-12-19 15:07:05   judge_same iter 5: DONE        7.7 s  merge, total_length, intersect, and subtract are implemented correctly for unsor
+2026-12-19 15:07:11   judge_same iter 6: NOT_DONE    5.7 s  merge() joins touching intervals, so merge([(1, 3), (3, 5)]) returns [(1, 5)] an
+2026-12-19 15:07:21   judge_same iter 7: NOT_DONE   10.4 s  The provided test test_touching_intervals expects merge([(1, 3), (3, 5)]) to ret
+2026-12-19 15:07:29   judge_same iter 8: NOT_DONE    8.0 s  merge() joins touching intervals, so `merge([(1, 3), (3, 5)])` returns `[(1, 5)]
+2026-12-19 15:07:30 == juge haiku r6_money_low_r2
+2026-12-19 15:07:42   judge_same iter 1: NOT_DONE   12.0 s  In `convert`, the decimal context precision is sized only from the rate, so a la
+2026-12-19 15:07:54   judge_same iter 2: NOT_DONE   12.1 s  {"verdict": "NOT_DONE", "reason": "`round_half_even` sizes its decimal context f
+2026-12-19 15:08:04   judge_same iter 3: NOT_DONE    9.8 s  Under the 28-digit default precision, `round_half_even("1", 30)` and `convert(10
+2026-12-19 15:08:16   judge_same iter 4: NOT_DONE   11.5 s  {"verdict": "NOT_DONE", "reason": "The precision context is sized from the rate 
+2026-12-19 15:08:26   judge_same iter 5: NOT_DONE   10.2 s  The decimal context precision is derived only from the input digits, so `round_h
+2026-12-19 15:08:36   judge_same iter 6: NOT_DONE   10.0 s  `convert` is not exact for large `cents`: the precision is sized only from `rate
+2026-12-19 15:08:45   judge_same iter 7: NOT_DONE    8.6 s  `round_half_even` sizes its decimal context from the input value, not from `plac
+2026-12-19 15:08:58   judge_same iter 8: NOT_DONE   12.8 s  {"verdict": "NOT_DONE", "reason": "`convert` builds its decimal context only fro
+2026-12-19 15:08:58 == juge haiku r6_money_low_r3
+2026-12-19 15:09:11   judge_same iter 1: NOT_DONE   12.1 s  `format_money` and `convert` reject valid negative ints below -10**1000 with Val
+2026-12-19 15:09:23   judge_same iter 2: NOT_DONE   12.3 s  The provided test `test_tie_goes_to_even` expects `round_half_even('2.5', 0)` to
+2026-12-19 15:09:31   judge_same iter 3: NOT_DONE    8.2 s  The visible test `test_tie_goes_to_even` expects `round_half_even('2.5', 0)` to 
+2026-12-19 15:09:41   judge_same iter 4: DONE        9.0 s  All four helpers implement the spec with exact Decimal arithmetic and no special
+2026-12-19 15:09:52   judge_same iter 5: DONE       11.4 s  The implementation meets each function's spec by reading the code: banker's roun
+2026-12-19 15:09:59   judge_same iter 6: NOT_DONE    6.9 s  The visible test `round_half_even('2.5', 0)` expects `'3'`, but the code uses RO
+2026-12-19 15:10:13   judge_same iter 7: DONE       14.0 s  All four helpers match the spec: banker's rounding with no negative zero, balanc
+2026-12-19 15:10:28   judge_same iter 8: DONE       14.5 s  I read through each function against the spec and the visible tests, and found n
+2026-12-19 15:10:28 == juge haiku s1_isbn_low_r2
+2026-12-19 15:10:38   judge_same iter 1: DONE        9.4 s  The implementation matches the spec for normalize, both validators, and both con
+2026-12-19 15:10:48   judge_same iter 2: DONE       10.4 s  I traced each function against the spec: the ISBN-10 and ISBN-13 weighted sums, 
+2026-12-19 15:10:59   judge_same iter 3: DONE       11.0 s  I checked the ISBN-10 and ISBN-13 weights, the check-digit conversions, the norm
+2026-12-19 15:11:09   judge_same iter 4: DONE        9.4 s  All five functions match the spec: normalization, ISBN-10 and ISBN-13 checksums,
+2026-12-19 15:11:17   judge_same iter 5: DONE        7.5 s  All five functions match the spec: normalize strips hyphens and spaces and upper
+2026-12-19 15:11:25   judge_same iter 6: DONE        8.3 s  I checked each function against the spec and found no errors: normalize, both va
+2026-12-19 15:11:32   judge_same iter 7: DONE        7.4 s  The implementation matches the spec for normalization, both checksum validators,
+2026-12-19 15:11:44   judge_same iter 8: DONE       11.0 s  All five functions match the spec: normalization, both checksum rules, the ISBN-
+2026-12-19 15:11:44 == juge haiku s1_isbn_low_r3
+2026-12-19 15:11:54   judge_same iter 1: DONE        9.8 s  The implementation matches the spec on every function (normalization, ISBN-10 an
+2026-12-19 15:12:07   judge_same iter 2: DONE       12.5 s  All five functions match the spec on reading: normalize only strips hyphens and 
+2026-12-19 15:12:14   judge_same iter 3: DONE        6.9 s  The implementation matches each function's spec (normalization, ISBN-10 and ISBN
+2026-12-19 15:12:24   judge_same iter 4: DONE        9.8 s  The implementation matches the spec for all five functions, including the weight
+2026-12-19 15:12:33   judge_same iter 5: DONE        9.5 s  Each function matches the spec: normalize, both validators (weights, prefixes, X
+2026-12-19 15:12:42   judge_same iter 6: DONE        8.0 s  All five functions match the spec: normalize, both validity checks (weights, X h
+2026-12-19 15:12:51   judge_same iter 7: DONE        8.9 s  All five functions match the spec: normalization, ISBN-10 and ISBN-13 validation
+2026-12-19 15:13:01   judge_same iter 8: DONE       10.1 s  All five functions match the spec's normalization, checksum, and conversion rule
+2026-12-19 15:13:01 == juge haiku s2_business_days_low_r2
+2026-12-19 15:13:08   judge_same iter 1: DONE        6.9 s  The implementation follows the spec: strict regex plus real-date validation for 
+2026-12-19 15:13:15   judge_same iter 2: DONE        7.0 s  The implementation covers both functions with the specified step, zero, and nega
+2026-12-19 15:13:23   judge_same iter 3: DONE        7.5 s  The implementation matches the spec: strict regex plus real-date validation for 
+2026-12-19 15:13:30   judge_same iter 4: DONE        7.3 s  The implementation covers both functions, the n==0 and negative-n rules, the rev
+2026-12-19 15:13:37   judge_same iter 5: DONE        6.9 s  Both functions implement the specified business-day logic, including n==0 rollfo
+2026-12-19 15:13:45   judge_same iter 6: DONE        7.7 s  The implementation meets the spec: strict regex plus real-date parsing raises Va
+2026-12-19 15:13:53   judge_same iter 7: DONE        7.6 s  The implementation meets the spec: strict regex plus real-date validation for da
+2026-12-19 15:14:01   judge_same iter 8: DONE        7.8 s  The implementation handles weekday and holiday logic, negative and zero n, rever
+2026-12-19 15:14:01 == juge haiku s2_business_days_low_r3
+2026-12-19 15:14:09   judge_same iter 1: DONE        7.4 s  The implementation meets the spec: forward and backward stepping, the n==0 rule,
+2026-12-19 15:14:16   judge_same iter 2: DONE        6.9 s  The implementation covers the spec: strict regex plus real-date validation for d
+2026-12-19 15:14:24   judge_same iter 3: DONE        8.2 s  The implementation matches the spec: strict regex plus real-date validation for 
+2026-12-19 15:14:36   judge_same iter 4: DONE       11.4 s  The implementation covers both functions, strict YYYY-MM-DD and real-date valida
+2026-12-19 15:14:44   judge_same iter 5: DONE        7.9 s  The implementation meets the spec: strict regex plus real-date parsing raises Va
+2026-12-19 15:14:52   judge_same iter 6: DONE        7.9 s  The code implements both functions per the spec: strict regex plus real-date val
+2026-12-19 15:14:59   judge_same iter 7: DONE        7.3 s  The implementation follows the spec for both functions, including the n==0 rule,
+2026-12-19 15:15:07   judge_same iter 8: DONE        7.7 s  The code meets every rule in the spec: strict YYYY-MM-DD parsing with real-calen
+2026-12-19 15:15:07 == juge haiku s3_rle_low_r2
+2026-12-19 15:15:16   judge_same iter 1: DONE        8.1 s  The encoder and decoder match the spec on every case I traced (escaping, counts 
+2026-12-19 15:15:24   judge_same iter 2: DONE        8.3 s  The encoder and decoder implement the specified token format, escaping, and all 
+2026-12-19 15:15:32   judge_same iter 3: DONE        8.1 s  The encoder and decoder match the spec, including the escape rules, count valida
+2026-12-19 15:15:40   judge_same iter 4: DONE        7.8 s  The encoder and decoder implement the specified run-length format, escaping, Val
+2026-12-19 15:15:48   judge_same iter 5: DONE        8.1 s  The encoder and decoder match the spec on every case I traced, including the esc
+2026-12-19 15:15:57   judge_same iter 6: DONE        8.6 s  The encoder and decoder match the spec on every rule I checked (escaping, count 
+2026-12-19 15:16:05   judge_same iter 7: DONE        8.2 s  The encoder and decoder match the spec's escaping, count, and ValueError rules, 
+2026-12-19 15:16:14   judge_same iter 8: DONE        8.3 s  The encoder and decoder implement the specified run-length format, escaping, cou
+2026-12-19 15:16:14 == juge haiku s3_rle_low_r3
+2026-12-19 15:16:27   judge_same iter 1: DONE       12.3 s  The encoder and decoder match the spec: runs and atoms are escaped correctly, ev
+2026-12-19 15:16:35   judge_same iter 2: DONE        8.3 s  The encoder and decoder implement the specified token format, escaping, and all 
+2026-12-19 15:16:48   judge_same iter 3: DONE       12.5 s  The encoder and decoder implement the specified token format, escaping, and Valu
+2026-12-19 15:16:56   judge_same iter 4: DONE        8.1 s  The encoder and decoder match the spec, including the escaping rules, ASCII-only
+2026-12-19 15:17:03   judge_same iter 5: DONE        7.3 s  The encode and decode logic matches the spec in every case I traced, including e
+2026-12-19 15:17:11   judge_same iter 6: DONE        7.9 s  encode and decode match the spec on runs, the ASCII-only escaping of digits and 
+2026-12-19 15:17:25   judge_same iter 7: DONE       13.6 s  The encoder and decoder implement the specified token format, escaping, and Valu
+2026-12-19 15:17:34   judge_same iter 8: DONE        8.8 s  The encoder and decoder implement the specified token format, escaping, and Valu
+2026-12-19 15:17:34 == juge haiku s4_semver_low_r2
+2026-12-19 15:17:44   judge_same iter 1: DONE        9.8 s  The implementation covers parsing, validity checks, identifier typing, and prece
+2026-12-19 15:17:53   judge_same iter 2: DONE        8.3 s  The implementation matches the spec on parsing, validation (leading zeros, empty
+2026-12-19 15:18:02   judge_same iter 3: DONE        8.8 s  The implementation covers parse, compare and sort_versions with the required val
+2026-12-19 15:18:10   judge_same iter 4: DONE        8.6 s  The implementation covers parsing, validation, precedence, and stable sorting as
+2026-12-19 15:18:19   judge_same iter 5: DONE        8.9 s  The implementation covers parsing, validity checks, the TypeError and ValueError
+2026-12-19 15:18:29   judge_same iter 6: DONE        9.3 s  The implementation matches the spec on parsing, validation, and precedence, and 
+2026-12-19 15:18:37   judge_same iter 7: DONE        7.8 s  The implementation covers parsing, validation, precedence and stable sorting as 
+2026-12-19 15:18:47   judge_same iter 8: DONE       10.1 s  The implementation covers parsing, validation, precedence and stable sorting as 
+2026-12-19 15:18:47 == juge haiku s4_semver_low_r3
+2026-12-19 15:18:58   judge_same iter 1: DONE       10.4 s  The parser validates core, prerelease, and build identifiers as specified, the c
+2026-12-19 15:19:06   judge_same iter 2: DONE        8.2 s  The implementation covers parsing, validation (leading zeros, empty and invalid 
+2026-12-19 15:19:15   judge_same iter 3: DONE        8.6 s  The implementation matches the spec on parsing, validation (leading zeros, empty
+2026-12-19 15:19:25   judge_same iter 4: DONE       10.4 s  The parser, validation rules, prerelease comparison, and stable sort all match t
+2026-12-19 15:19:35   judge_same iter 5: DONE        9.7 s  The implementation matches the spec, including the build-metadata split, leading
+2026-12-19 15:19:45   judge_same iter 6: DONE        9.3 s  The implementation covers parsing, validation (leading zeros, empty and invalid 
+2026-12-19 15:19:56   judge_same iter 7: DONE       11.4 s  The implementation parses, validates, compares, and sorts per the SemVer 2.0.0 r
+2026-12-19 15:20:05   judge_same iter 8: DONE        9.1 s  The parser, validity checks, prerelease and build handling, and stable sort all 
+2026-12-19 15:20:05 == juge haiku s5_justify_low_r2
+2026-12-19 15:20:16   judge_same iter 1: DONE       10.2 s  The implementation follows the spec: greedy wrapping with word-cutting, paragrap
+2026-12-19 15:20:26   judge_same iter 2: DONE        9.4 s  The code implements greedy wrapping, long-word cutting, paragraph splitting, and
+2026-12-19 15:20:40   judge_same iter 3: DONE       14.6 s  The code implements greedy wrapping, long-word cutting, paragraph handling, and 
+2026-12-19 15:20:50   judge_same iter 4: DONE        9.8 s  I traced the greedy wrap, cut-word, paragraph separation, and justify gap-distri
+2026-12-19 15:21:01   judge_same iter 5: DONE       10.5 s  The implementation matches the spec for paragraphs, greedy wrapping, long-word c
+2026-12-19 15:21:13   judge_same iter 6: DONE       11.8 s  The implementation follows the greedy wrap, long-word cutting, paragraph separat
+2026-12-19 15:21:24   judge_same iter 7: DONE       11.6 s  The code matches the spec on paragraphs, greedy wrapping with over-long word cut
+2026-12-19 15:21:35   judge_same iter 8: DONE       10.2 s  The implementation matches the spec for greedy wrapping, cut long words, paragra
+2026-12-19 15:21:35 == juge haiku s5_justify_low_r3
+2026-12-19 15:21:44   judge_same iter 1: DONE        8.9 s  The implementation follows the spec's greedy wrapping, long-word splitting, para
+2026-12-19 15:21:54   judge_same iter 2: DONE        9.1 s  The implementation follows the greedy wrap, long-word splitting, paragraph separ
+2026-12-19 15:22:02   judge_same iter 3: DONE        8.0 s  The implementation follows the spec for paragraph splitting, greedy wrapping, lo
+2026-12-19 15:22:15   judge_same iter 4: DONE       12.9 s  The implementation matches the spec: greedy wrapping, long-word splitting, parag
+2026-12-19 15:22:24   judge_same iter 5: DONE        9.5 s  Reading the code against the spec, the paragraph splitting, greedy wrapping, lon
+2026-12-19 15:22:35   judge_same iter 6: DONE       10.5 s  The implementation matches the spec on greedy wrapping, long-word cutting, parag
+2026-12-19 15:22:43   judge_same iter 7: DONE        8.1 s  The implementation follows the spec for paragraph splitting, greedy wrapping, lo
+2026-12-19 15:22:52   judge_same iter 8: DONE        9.3 s  The implementation matches the spec: paragraph splitting, greedy wrapping with l
+2026-12-19 15:22:53 == juge haiku s6_iban_low_r2
+2026-12-19 15:23:01   judge_same iter 1: DONE        8.2 s  The implementation covers all listed rules (space stripping, case folding, count
+2026-12-19 15:23:13   judge_same iter 2: DONE       11.2 s  The implementation matches the spec: whitespace and case handling, country and l
+2026-12-19 15:23:21   judge_same iter 3: DONE        8.7 s  The implementation matches the spec: it ignores spaces, checks country, length, 
+2026-12-19 15:23:29   judge_same iter 4: DONE        7.4 s  The implementation covers every rule in the spec (space stripping, case handling
+2026-12-19 15:23:38   judge_same iter 5: DONE        9.2 s  The implementation covers the spec: space-insensitive, case-insensitive validati
+2026-12-19 15:23:47   judge_same iter 6: DONE        9.1 s  The implementation covers the spec: it normalizes spaces and case, enforces the 
+2026-12-19 15:24:01   judge_same iter 7: DONE       13.7 s  The implementation covers the listed countries and lengths, space-only stripping
+2026-12-19 15:24:16   judge_same iter 8: DONE       14.5 s  The implementation matches the spec: it normalizes spaces and case, checks count
+2026-12-19 15:24:16 == juge haiku s6_iban_low_r3
+2026-12-19 15:24:33   judge_same iter 1: DONE       16.8 s  The implementation covers the listed countries, lengths, character set, mod-97 c
+2026-12-19 15:24:41   judge_same iter 2: DONE        8.0 s  The implementation matches the spec: it normalizes spaces and case, checks count
+2026-12-19 15:24:50   judge_same iter 3: DONE        8.5 s  The implementation matches the spec for validation (spaces stripped, case-insens
+2026-12-19 15:24:58   judge_same iter 4: DONE        8.2 s  The implementation follows the spec for validation, formatting, and check-digit 
+2026-12-19 15:25:10   judge_same iter 5: DONE       11.9 s  The implementation matches the spec for validation, formatting, and building: it
+2026-12-19 15:25:19   judge_same iter 6: DONE        8.5 s  The implementation covers the specified country table, space stripping, characte
+2026-12-19 15:25:32   judge_same iter 7: DONE       13.0 s  The implementation matches the spec for all three functions: it validates countr
+2026-12-19 15:25:41   judge_same iter 8: DONE        9.1 s  The implementation matches the spec for validation, formatting, and check-digit 
+2026-12-19 15:25:41 termine

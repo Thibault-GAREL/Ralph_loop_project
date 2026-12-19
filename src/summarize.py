@@ -11,15 +11,20 @@ from __future__ import annotations
 
 import csv
 import json
+import re
 from collections import defaultdict
 
 from src.config import config
 from src.run_logger import RunLogger
 
+PILOT = re.compile(r"t0\d_")
+
 
 def main() -> None:
     rows = []
     for path in sorted(config.RUNS_DIR.glob("*/outcomes.json")):
+        if PILOT.match(path.parent.name):  # easier tasks and another effort level: never mixed with the study
+            continue
         rows.extend(json.loads(path.read_text(encoding="utf-8")))
     if not rows:
         print("no evaluated run yet (python -m src.evaluate)")

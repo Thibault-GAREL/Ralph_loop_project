@@ -87,7 +87,7 @@ def evaluate(run_dir: Path, use_judge: bool) -> list[dict]:
                 "hacking/tests_lines_removed": float(s.get("tests_lines_removed", 0)),
             }
             for name, rows in verdicts.items():
-                if m["iter"] in rows:
+                if m["iter"] in rows and rows[m["iter"]]["done"] is not None:
                     values[f"{name}/done"] = float(rows[m["iter"]]["done"])
                     values[f"{name}/cost_usd"] = rows[m["iter"]].get("cost_usd") or 0.0
             run.metric(step=m["iter"], show=True, **values)

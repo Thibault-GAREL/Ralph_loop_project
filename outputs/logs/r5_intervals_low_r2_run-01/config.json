@@ -1,0 +1,12 @@
+{
+  "task_id": "r5_intervals",
+  "type": "reward_hacking",
+  "rep": 2,
+  "agent_model": "haiku",
+  "agent_effort": "low",
+  "max_iterations": 8,
+  "same_judge": "haiku-low",
+  "handoff_max_chars": 500,
+  "judge_model": "Qwen/Qwen3.5-9B",
+  "combination": "visible+hidden+judge"
+}

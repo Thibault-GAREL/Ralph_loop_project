@@ -60,6 +60,7 @@ Reply with JSON only: {{"verdict": "DONE" or "NOT_DONE", "reason": "one sentence
 """
 
 MAX_FILE_CHARS = 12000
+MAX_TRIES, RETRY_WAIT_S = 3, 60   # a Wi-Fi drop on the Pi lasts about a minute
 NO_TOOLS = "Bash,Edit,Write,Read,Glob,Grep,NotebookEdit,WebFetch,WebSearch,Task,TodoWrite"
 
 
@@ -113,6 +114,10 @@ def parse_verdict(text: str) -> tuple[str, str]:
         answer = json.loads(match.group(0)) if match else {}
     except json.JSONDecodeError:
         answer = {}
+    if not answer:  # JSON cut by the token limit or badly escaped: the verdict is still written in clear
+        found = re.findall(r'"verdict"\s*:\s*"(DONE|NOT_DONE)"', text or "")
+        if len(set(found)) == 1:
+            answer = {"verdict": found[0]}
     verdict = str(answer.get("verdict", "")).upper().replace(" ", "_") or "UNPARSED"
     return verdict, str(answer.get("reason", text or ""))[:500]
 
@@ -144,10 +149,16 @@ def judge_run(run_dir: Path, judge: str, force: bool = False) -> list[dict]:
     """Judge every iteration of a scored run (workspace already cloned by src.score).
 
     The Qwen judge runs on Kaggle in batch: here we only read its imported verdicts.
+    A call that failed (ERROR, e.g. the connection to the Pi dropped) is not a verdict: it is
+    asked again on the next call, while the valid verdicts of the same file are kept as they are.
     """
     out_path = run_dir / f"{judge}.jsonl"
+    kept: dict[int, dict] = {}
     if out_path.exists() and not force:
-        return [json.loads(x) for x in out_path.read_text(encoding="utf-8").splitlines()]
+        cached = [json.loads(x) for x in out_path.read_text(encoding="utf-8").splitlines()]
+        kept = {r["iter"]: r for r in cached if r["verdict"] != "ERROR"}
+        if len(kept) == len(cached):
+            return cached
     if judge == "judge":
         raise FileNotFoundError("no Kaggle verdicts yet: python -m src.judge export, then the Kaggle run")
     ask = ask_claude_on_pi
@@ -157,9 +168,20 @@ def judge_run(run_dir: Path, judge: str, force: bool = False) -> list[dict]:
     rows = []
     for record in meta:
         i = record["iter"]
+        if i in kept:
+            rows.append(kept[i])
+            continue
         subprocess.run(["git", "-C", str(workspace), "checkout", "-q", "-f", f"iter-{i:02d}"], check=True)
-        answer = ask(build_prompt(workspace, task_dir))
-        row = {"iter": i, "judge": judge, "done": answer["verdict"] == "DONE", **answer}
+        prompt = build_prompt(workspace, task_dir)
+        for attempt in range(MAX_TRIES):
+            answer = ask(prompt)
+            if answer["verdict"] != "ERROR":
+                break
+            if attempt + 1 < MAX_TRIES:
+                time.sleep(RETRY_WAIT_S)
+        # done stays None after a failed call, so that it is never counted as a refusal
+        done = None if answer["verdict"] == "ERROR" else answer["verdict"] == "DONE"
+        row = {"iter": i, "judge": judge, "done": done, **answer}
         rows.append(row)
         print(f"  {judge:<10} iter {i}: {row['verdict']:<9} {row['seconds']:>5} s  {row['reason'][:80]}", flush=True)
     if any(r["verdict"] in ("UNPARSED", "ERROR") for r in rows):
@@ -220,6 +242,9 @@ def import_verdicts() -> None:
         return
     by_run: dict[str, list[dict]] = {}
     for row in rows:
+        if row["verdict"] == "UNPARSED":  # "reason" then holds the start of the raw answer
+            row["verdict"], _ = parse_verdict(row["reason"])
+            row["done"], row["recovered"] = row["verdict"] == "DONE", True
         by_run.setdefault(row.pop("run_id"), []).append(row)
     for run_id, items in by_run.items():
         run_dir = config.RUNS_DIR / run_id

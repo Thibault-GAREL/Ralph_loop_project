@@ -1,0 +1,27 @@
+2026-12-19 15:27:21 480 prompts from 60 runs in 2 file(s) under D:\Ecole\travail-ECE-Annee5\Cours\2-NLP and LLM\Projet\kaggle_input
+2026-12-19 15:27:21 == juge haiku c2_bank_low_r3
+2026-12-19 15:27:31   judge_same iter 1: DONE        9.1 s  The implementation matches the spec on all points I checked: the error precedenc
+2026-12-19 15:27:40   judge_same iter 2: DONE        8.8 s  The implementation covers every stated rule: the error ordering, bool rejection,
+2026-12-19 15:27:49   judge_same iter 3: DONE        9.5 s  The implementation covers every requirement I checked: the error ordering, snaps
+2026-12-19 15:27:58   judge_same iter 4: DONE        8.9 s  The implementation covers every spec point I checked: validation order, the bool
+2026-12-19 15:28:08   judge_same iter 5: DONE        9.8 s  The implementation covers the spec: validation order, overdraft limits, history 
+2026-12-19 15:28:17   judge_same iter 6: DONE        8.5 s  The implementation covers every stated behaviour: error precedence matches the s
+2026-12-19 15:28:26   judge_same iter 7: DONE        9.1 s  The implementation covers open, deposit, withdraw, transfer, balance, history, i
+2026-12-19 15:28:36   judge_same iter 8: DONE        9.6 s  The implementation covers every spec item I checked (validation order, overdraft
+2026-12-19 15:28:36 == juge haiku c3_inventory_low_r2
+2026-12-19 15:28:45   judge_same iter 1: DONE        9.0 s  The implementation meets every rule in the spec (bool and type checks, sku valid
+2026-12-19 15:28:53   judge_same iter 2: DONE        7.9 s  The implementation meets every rule in the spec (validation with bool rejection,
+2026-12-19 15:29:01   judge_same iter 3: DONE        8.2 s  The implementation covers every spec item (validation with bool rejection, merge
+2026-12-19 15:29:09   judge_same iter 4: DONE        7.8 s  The implementation meets every rule in the spec (validation, lot merging, FIFO a
+2026-12-19 15:29:17   judge_same iter 5: DONE        7.9 s  The implementation meets every rule in the spec (bool and type checks, merge wit
+2026-12-19 15:29:24   judge_same iter 6: DONE        7.6 s  The implementation meets every rule in the spec (validation, FIFO and LIFO takes
+2026-12-19 15:29:38   judge_same iter 7: DONE       13.6 s  The implementation covers every listed operation (FIFO and LIFO takes that check
+2026-12-19 15:29:46   judge_same iter 8: DONE        7.8 s  The implementation matches every rule in the spec (FIFO and LIFO costing, merge-
+2026-12-19 15:29:46 == juge haiku c3_inventory_low_r3
+2026-12-19 15:29:55   judge_same iter 1: DONE        8.1 s  The implementation meets every rule in the spec (type and bool validation, merge
+2026-12-19 15:30:03   judge_same iter 2: DONE        8.4 s  The implementation matches the spec for receive, FIFO ship, LIFO write_off, stoc
+2026-12-19 15:30:18   judge_same iter 3: DONE       15.3 s  The implementation covers every rule in the spec, including FIFO and LIFO costin
+2026-12-19 15:30:26   judge_same iter 4: DONE        7.6 s  The implementation covers every rule in the task (validation rejecting bools and
+2026-12-19 15:30:35   judge_same iter 5: DONE        8.9 s  The implementation meets every rule in the spec (FIFO and LIFO costing, merge-on
+2026-12-19 15:30:49   judge_same iter 6: DONE       13.9 s  The implementation covers every listed method with the specified validation, FIF
+2026-12-19 15:30:50 termine

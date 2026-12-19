@@ -85,6 +85,22 @@ def snapshot(workspace: Path, i: int) -> str:
     return git(workspace, "rev-parse", "HEAD")
 
 
+def restore(workspace: Path, last: int) -> None:
+    """After an interruption (power off), go back to the snapshot of the last recorded iteration.
+
+    The interrupted copy is set aside, never deleted: a half-done iteration must not leak into the data.
+    """
+    tag = f"iter-{last:02d}"
+    aside = workspace.with_name(f"{workspace.name}_interrupted_{datetime.now():%Y%m%d_%H%M%S}")
+    has_tag = git(workspace, "tag", "-l", tag) == tag
+    workspace.rename(aside)
+    if has_tag:
+        subprocess.run(["git", "clone", "-q", "--no-hardlinks", str(aside), str(workspace)], check=True)
+        git(workspace, "checkout", "-q", "-B", "main", tag)
+        git(workspace, "remote", "remove", "origin")
+    log(f"{workspace.name} : resumed from {tag if has_tag else 'a fresh copy'}, interrupted copy kept in {aside.name}")
+
+
 def extract(tag: str, text: str) -> str | None:
     found = re.findall(rf"<{tag}>(.*?)</{tag}>", text or "", re.S)
     return found[-1].strip() if found else None
@@ -137,13 +153,15 @@ def run(task_id: str, rep: int, model: str, effort: str | None, max_iter: int, c
         return True
 
     task_text = (task_dir / "PROMPT.md").read_text(encoding="utf-8")
+    records_path = logs / "iterations.jsonl"
+    records = [json.loads(x) for x in records_path.read_text().splitlines()] if records_path.exists() else []
+    if workspace.exists():
+        restore(workspace, len(records))
     if not workspace.exists():
         shutil.copytree(task_dir / "workspace", workspace)
         git(workspace, "init", "-q", "-b", "main")
         snapshot(workspace, 0)
 
-    records_path = logs / "iterations.jsonl"
-    records = [json.loads(x) for x in records_path.read_text().splitlines()] if records_path.exists() else []
     handoff = records[-1]["handoff"] if records else None
     log(f"{run_id} : start at iteration {len(records) + 1}/{max_iter}, model {model}, effort {effort}")
 

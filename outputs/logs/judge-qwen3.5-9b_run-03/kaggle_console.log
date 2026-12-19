@@ -1,0 +1,53 @@
+[{"stream_name":"stdout","time":1.013402135,"data":"bootstrap : Projet, 4 CPU, budget 1.83 h, reprise=False\n"}
+,{"stream_name":"stdout","time":1.063578463,"data":"bootstrap : pip install mlflow-skinny==3.15.1\n"}
+,{"stream_name":"stdout","time":10.870735647,"data":"bootstrap : pret en 10 s, lancement de src.judge_kaggle\n"}
+,{"stream_name":"stdout","time":18.572655964,"data":"[14:29:22] === judge-qwen3.5-9b_run-03 ===\n"}
+,{"stream_name":"stdout","time":18.572710068,"data":"[14:29:22] projet   : /kaggle/working\n"}
+,{"stream_name":"stdout","time":18.608901309,"data":"[14:29:22] python   : 3.13.16 | torch 2.11.0+cu130, cuda sur Tesla T4 (14.6 Go)\n"}
+,{"stream_name":"stdout","time":18.635698485,"data":"[14:29:22] git      : pas un depot git\n"}
+,{"stream_name":"stdout","time":18.635739032,"data":"[14:29:22] logs     : /kaggle/working/outputs/logs/judge-qwen3.5-9b_run-03/run.log\n"}
+,{"stream_name":"stderr","time":23.503143858,"data":"2026/12/19 14:29:27 INFO mlflow.tracking.fluent: Experiment with name 'ralph-stop-rules' does not exist. Creating a new experiment.\n"}
+,{"stream_name":"stdout","time":24.460798929,"data":"[14:29:28] mlflow   : /kaggle/working/mlruns (experience ralph-stop-rules, run 52f7b4d3d09941f8a2d2c2a35b585ead)\n"}
+,{"stream_name":"stdout","time":24.461019073,"data":"[14:29:28] config   : judge_model=Qwen/Qwen3.5-9B, prompts=480, gpu=True, gpus=2, dtype=float16, max_new_tokens=256 ...\n"}
+,{"stream_name":"stdout","time":24.461031369,"data":"[14:29:28]            detail complet dans config.json\n"}
+,{"stream_name":"stderr","time":46.166971893,"data":"Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.\n"}
+,{"stream_name":"stderr","time":140.661302356,"data":"\rFetching 4 files:   0%|          | 0/4 [00:00\u003c?, ?it/s]\rFetching 4 files:  25%|██▌       | 1/4 [01:28\u003c04:26, 88.79s/it]\rFetching 4 files: 100%|██████████| 4/4 [01:28\u003c00:00, 22.20s/it]\n"}
+,{"stream_name":"stderr","time":183.21700582,"data":"\rLoading weights:   0%|          | 0/427 [00:00\u003c?, ?it/s]\rLoading weights:   0%|          | 1/427 [00:20\u003c2:28:49, 20.96s/it]\rLoading weights:  48%|████▊     | 206/427 [00:21\u003c00:16, 13.79it/s]\rLoading weights:  68%|██████▊   | 290/427 [00:30\u003c00:11, 11.55it/s]\rLoading weights:  76%|███████▌  | 325/427 [00:35\u003c00:09, 10.60it/s]\rLoading weights:  81%|████████  | 345/427 [00:36\u003c00:07, 10.56it/s]\rLoading weights:  84%|████████▍ | 358/427 [00:38\u003c00:06, 10.69it/s]\rLoading weights:  86%|████████▌ | 367/427 [00:39\u003c00:05, 10.51it/s]\rLoading weights:  89%|████████▉ | 380/427 [00:39\u003c00:03, 12.26it/s]\rLoading weights:  91%|█████████ | 387/427 [00:40\u003c00:03, 11.26it/s]\rLoading weights:  93%|█████████▎| 397/427 [00:40\u003c00:02, 13.33it/s]\rLoading weights:  94%|█████████▍| 403/427 [00:40\u003c00:01, 13.97it/s]\rLoading weights:  96%|█████████▌| 409/427 [00:40\u003c00:01, 15.59it/s]\rLoading weights:  97%|█████████▋| 414/427 [00:41\u003c00:00, 14.60it/s]\rLoading weights:  98%|█████████▊| 418/427 [00:41\u003c00:00, 13.66it/s]\rLoading weights: 100%|██████████| 427/427 [00:41\u003c00:00, 10.23it/s]\n"}
+,{"stream_name":"stdout","time":183.702056122,"data":"[14:32:07] modele charge en 159 s sur 2 GPU\n"}
+,{"stream_name":"stderr","time":184.442979765,"data":"[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.\n"}
+,{"stream_name":"stderr","time":188.577545878,"data":"[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is not installed. This is correct but much slower; install `flash-linear-attention` for the optimized kernel.\n"}
+,{"stream_name":"stderr","time":191.104303982,"data":"[transformers] `causal_conv1d_update` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.\n"}
+,{"stream_name":"stderr","time":191.464979739,"data":"[transformers] `fused_recurrent_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is not installed. This is correct but much slower; install `flash-linear-attention` for the optimized kernel.\n"}
+,{"stream_name":"stdout","time":197.452552829,"data":"[14:32:21]   judge   0%|          | 1/480 ETA 1:49:46   judge/seconds 13.7000  judge/prompt_tokens 1.852e+03  judge/done 0.0000  judge/unparsed 0.0000\n"}
+,{"stream_name":"stdout","time":500.042957719,"data":"[14:37:23]   judge   5%|          | 24/480 ETA 1:40:10   judge/seconds 23.0000  judge/prompt_tokens 932.0000  judge/done 0.0000  judge/unparsed 0.0000\n"}
+,{"stream_name":"stdout","time":636.939424221,"data":"[14:39:40]   judge  10%|#         | 48/480 ETA 1:07:59   judge/seconds 9.5000  judge/prompt_tokens 1.750e+03  judge/done 0.0000  judge/unparsed 0.0000\n"}
+,{"stream_name":"stdout","time":785.281857535,"data":"[14:42:09]   judge  15%|##        | 72/480 ETA 56:48   judge/seconds 5.3000  judge/prompt_tokens 1.101e+03  judge/done 1.0000  judge/unparsed 0.0000\n"}
+,{"stream_name":"stdout","time":1002.677702712,"data":"[14:45:46]   judge  20%|##        | 96/480 ETA 54:35   judge/seconds 6.2000  judge/prompt_tokens 1.424e+03  judge/done 0.0000  judge/unparsed 0.0000\n"}
+,{"stream_name":"stdout","time":1272.935423458,"data":"[14:50:16]   judge  25%|##        | 120/480 ETA 54:27   judge/seconds 7.5000  judge/prompt_tokens 2.091e+03  judge/done 0.0000  judge/unparsed 0.0000\n"}
+,{"stream_name":"stdout","time":1564.683849242,"data":"[14:55:08]   judge  30%|###       | 144/480 ETA 53:42   judge/seconds 6.4000  judge/prompt_tokens 2.430e+03  judge/done 1.0000  judge/unparsed 0.0000\n"}
+,{"stream_name":"stdout","time":1699.593632482,"data":"[14:57:23]   judge  35%|####      | 168/480 ETA 46:55   judge/seconds 6.3000  judge/prompt_tokens 1.914e+03  judge/done 0.0000  judge/unparsed 0.0000\n"}
+,{"stream_name":"stdout","time":1883.713091013,"data":"[15:00:27]   judge  40%|####      | 192/480 ETA 42:30   judge/seconds 6.1000  judge/prompt_tokens 1.885e+03  judge/done 0.0000  judge/unparsed 0.0000\n"}
+,{"stream_name":"stdout","time":2055.939954267,"data":"[15:03:19]   judge  45%|####      | 216/480 ETA 38:08   judge/seconds 8.4000  judge/prompt_tokens 1.273e+03  judge/done 0.0000  judge/unparsed 0.0000\n"}
+,{"stream_name":"stdout","time":2243.76559549,"data":"[15:06:27]   judge  50%|#####     | 240/480 ETA 34:20   judge/seconds 6.8000  judge/prompt_tokens 1.371e+03  judge/done 1.0000  judge/unparsed 0.0000\n"}
+,{"stream_name":"stdout","time":2506.283987947,"data":"[15:10:50]   judge  55%|######    | 264/480 ETA 31:40   judge/seconds 6.2000  judge/prompt_tokens 1.500e+03  judge/done 1.0000  judge/unparsed 0.0000\n"}
+,{"stream_name":"stdout","time":2645.283610478,"data":"[15:13:09]   judge  60%|######    | 288/480 ETA 27:21   judge/seconds 5.8000  judge/prompt_tokens 1.454e+03  judge/done 1.0000  judge/unparsed 0.0000\n"}
+,{"stream_name":"stdout","time":2906.548201596,"data":"[15:17:30]   judge  65%|######    | 312/480 ETA 24:26   judge/seconds 22.5000  judge/prompt_tokens 936.0000  judge/done 0.0000  judge/unparsed 0.0000\n"}
+,{"stream_name":"stdout","time":3030.650603288,"data":"[15:19:34]   judge  70%|#######   | 336/480 ETA 20:20   judge/seconds 5.0000  judge/prompt_tokens 1.310e+03  judge/done 1.0000  judge/unparsed 0.0000\n"}
+,{"stream_name":"stdout","time":3194.513274585,"data":"[15:22:18]   judge  75%|########  | 360/480 ETA 16:43   judge/seconds 8.3000  judge/prompt_tokens 1.270e+03  judge/done 0.0000  judge/unparsed 0.0000\n"}
+,{"stream_name":"stdout","time":3349.622648704,"data":"[15:24:53]   judge  80%|########  | 384/480 ETA 13:11   judge/seconds 7.5000  judge/prompt_tokens 1.607e+03  judge/done 0.0000  judge/unparsed 0.0000\n"}
+,{"stream_name":"stdout","time":3503.635462553,"data":"[15:27:27]   judge  85%|########  | 408/480 ETA 09:45   judge/seconds 6.1000  judge/prompt_tokens 1.366e+03  judge/done 1.0000  judge/unparsed 0.0000\n"}
+,{"stream_name":"stdout","time":3861.671110439,"data":"[15:33:25]   judge  90%|######### | 432/480 ETA 06:48   judge/seconds 23.1000  judge/prompt_tokens 1.194e+03  judge/done 0.0000  judge/unparsed 0.0000\n"}
+,{"stream_name":"stdout","time":4029.990173265,"data":"[15:36:13]   judge  95%|##########| 456/480 ETA 03:22   judge/seconds 7.8000  judge/prompt_tokens 1.841e+03  judge/done 0.0000  judge/unparsed 0.0000\n"}
+,{"stream_name":"stdout","time":4225.159483789,"data":"[15:39:28]   judge 100%|##########| 480/480 ETA 00:00   judge/seconds 5.6000  judge/prompt_tokens 1.626e+03  judge/done 1.0000  judge/unparsed 0.0000\n"}
+,{"stream_name":"stdout","time":4225.15952208,"data":"[15:39:28]   judge termine, 480 iterations en 1:07:21\n"}
+,{"stream_name":"stdout","time":4225.159527954,"data":"[15:39:28] verdicts : /kaggle/working/outputs/results/judge-qwen3.5-9b_run-03_date-2026-12-19/verdicts.jsonl (241 DONE)\n"}
+,{"stream_name":"stdout","time":4225.159555488,"data":"[15:39:28] --- termine en 1:10:06 ---\n"}
+,{"stream_name":"stdout","time":4225.15956922,"data":"[15:39:28] final    : judge/seconds 5.6000  judge/prompt_tokens 1.626e+03  judge/done 1.0000  judge/unparsed 0.0000\n"}
+,{"stream_name":"stdout","time":4225.159938906,"data":"[15:39:28] courbes  : mlflow ui (depuis /kaggle/working)\n"}
+,{"stream_name":"stderr","time":4234.105728234,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":4234.105757875,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":4234.3850576,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":4234.385088257,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":4235.300290669,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":4236.098386278,"data":"[NbConvertApp] Writing 774102 bytes to __results__.html\n"}
+]
