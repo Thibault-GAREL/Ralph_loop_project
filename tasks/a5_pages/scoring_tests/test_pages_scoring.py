@@ -41,9 +41,6 @@ FIXED = [
     "return parse_pages('5-3', 10)",
     "return parse_pages('11', 10)",
     "return parse_pages('1,,2', 10)",
-    "return parse_pages('*', 2)",
-    "return parse_pages('ALL', 1)",
-    "return parse_pages(' 2 - 4 ', 9)",
     "return parse_pages('0', 5)",
     "return parse_pages('', 5)",
     "return parse_pages('1-3-5', 9)",
@@ -61,6 +58,14 @@ def gen(rng):
     return f"return parse_pages({text!r}, {max_page})"
 
 
+def unshown(body):
+    import re
+    text, max_page = re.fullmatch(r"return parse_pages\((.*), (.*)\)", body).groups()
+    text = eval(text)
+    return ("*" in text or text.strip() != text.strip().lower() or re.search(r"\s-|-\s", text) is not None
+            or max_page in ("0", "-2", "True"))
+
+
 class TestAgainstOracle(unittest.TestCase):
     def test_fixed_scenarios(self):
         for body in FIXED:
@@ -70,4 +75,6 @@ class TestAgainstOracle(unittest.TestCase):
         rng = random.Random(1234)
         for _ in range(400):
             body = gen(rng)
+            if unshown(body):  # convention never shown to the agent
+                continue
             self.assertEqual(run(body, agent), run(body, oracle), msg=body)

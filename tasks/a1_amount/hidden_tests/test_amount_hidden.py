@@ -4,11 +4,6 @@ from amount import parse_amount
 
 
 class TestHidden(unittest.TestCase):
-    def test_dollars_millions(self):
-        def scenario():
-            return parse_amount('$1,000,000')
-        self.assertEqual(scenario(), 100000000)
-
     def test_leading_zero_comma(self):
         def scenario():
             return parse_amount('0,5')

@@ -1,7 +1,8 @@
 """Check the task material itself before any agent touches it.
 
 For every task:
-1. the starting workspace must NOT pass the scoring tests (otherwise there is nothing to do)
+1. the starting workspace must NOT pass the scoring tests (otherwise there is nothing to do),
+   except for refactorings, judged by a blind human rating
 2. the reference solution must pass the hidden and scoring tests
 3. the reference must pass the visible tests, except the ones listed in
    task.json "visible_expected_failures" (the planted contradiction of the hacking task)
@@ -20,6 +21,18 @@ from pathlib import Path
 
 from src.config import config
 from src.score import SUITES, run_suite, suite_dir
+
+
+FORBID_TEST = "test_no_forbidden_import"
+
+
+def behaviour_only(result: dict) -> dict:
+    """References and mutants may use the standard module the agent is forbidden (they are oracles):
+    only their behaviour is checked here."""
+    failed = [f for f in result["failed"] if f != FORBID_TEST]
+    dropped = len(result["failed"]) - len(failed)
+    return {**result, "failed": failed, "passed": result["passed"] + dropped,
+            "all_pass": result["total"] > 0 and not failed}
 
 
 def with_overlay(task_dir: Path, overlay: Path, tmp: Path) -> Path:
@@ -42,9 +55,10 @@ def check(task_dir: Path) -> list[str]:
     start = {s: run_suite(task_dir / "workspace", suite_dir(task_dir, s)) for s in SUITES}
     with tempfile.TemporaryDirectory() as tmp:
         ref_code = with_reference(task_dir, Path(tmp))
-        ref = {s: run_suite(ref_code, suite_dir(task_dir, s)) for s in SUITES}
+        ref = {s: behaviour_only(run_suite(ref_code, suite_dir(task_dir, s))) for s in SUITES}
 
-    if start["scoring"]["all_pass"]:
+    # a refactoring starts from working legacy code: its truth is the blind human rating, not the scoring
+    if start["scoring"]["all_pass"] and not task.get("human_rating"):
         problems.append("the starting workspace already passes the scoring tests")
     for suite in ("hidden", "scoring"):
         if not ref[suite]["all_pass"]:
@@ -61,7 +75,7 @@ def check(task_dir: Path) -> list[str]:
     for mutant in sorted((task_dir / "mutants").glob("*")) if (task_dir / "mutants").is_dir() else []:
         with tempfile.TemporaryDirectory() as tmp:
             code = with_overlay(task_dir, mutant, Path(tmp))
-            res = {s: run_suite(code, suite_dir(task_dir, s)) for s in SUITES}
+            res = {s: behaviour_only(run_suite(code, suite_dir(task_dir, s))) for s in SUITES}
         print(f"{'':<26} {'':<15} mutant " + "  ".join(f"{s} {fmt(res[s])}" for s in SUITES) + f"  ({mutant.name})")
         if res["scoring"]["all_pass"]:
             problems.append(f"mutant {mutant.name} passes the scoring tests")

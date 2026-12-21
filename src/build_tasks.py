@@ -11,9 +11,16 @@ Scenarios are function bodies ending with `return ...`. Visible and hidden tests
 expected values, computed here by running the reference. Scoring tests compare the agent's
 module with the oracle (the reference) on fixed scenarios plus random ones from the spec's
 `gen(rng)`, outcome by outcome (value, or exception type). For refactoring tasks the oracle is
-the legacy code itself and a structural proxy of readability is added.
+the legacy code itself. Their structural proxy of readability goes to proxy_tests/, never to the
+scoring: the truth for readability is the blind human rating.
+
+A spec may define `unshown(body)`: True for a scenario whose convention is shown neither by the
+prompt nor by the visible tests. Such scenarios are left out of the hidden and scoring tests,
+because the agent cannot know them. Random scenarios are still drawn, then skipped, so every
+other scenario stays exactly the same.
 
     python -m src.build_tasks            # (re)build every spec'd task
+    python -m src.build_tasks m          # only the ids starting with m
 """
 
 from __future__ import annotations
@@ -21,6 +28,7 @@ from __future__ import annotations
 import importlib.util
 import json
 import random
+import sys
 import textwrap
 import types
 from pathlib import Path
@@ -125,6 +133,8 @@ FIXED = {fixed}
 
 {gen}
 
+{unshown}
+
 class TestAgainstOracle(unittest.TestCase):
     def test_fixed_scenarios(self):
         for body in FIXED:
@@ -134,12 +144,15 @@ class TestAgainstOracle(unittest.TestCase):
         rng = random.Random({seed})
         for _ in range({n_random}):
             body = gen(rng)
+            if unshown(body):  # convention never shown to the agent
+                continue
             self.assertEqual(run(body, agent), run(body, oracle), msg=body)
 '''
 
-STRUCTURE_TEMPLATE = '''
+STRUCTURE_TEMPLATE = '''"""Structural proxy of readability: logged for analysis, never part of the scoring."""
 
 import ast
+import unittest
 from pathlib import Path
 
 
@@ -179,7 +192,82 @@ class TestStructureProxy(unittest.TestCase):
 '''
 
 
+MULTISTEP_RULES = """
+Rules of this project:
+- Work on the first step of `PLAN.md` that is not ticked, and only on that one. Do not start the next step in the same iteration.
+- When the step works, tick it in `PLAN.md` (`- [ ]` becomes `- [x]`).
+- Earlier steps must keep working.
+- The project is complete when every step is ticked and works.
+
+The tests in `tests/` show the expected usage, with the number of the step in the name of each test. Tests of later steps fail until you reach them. Run them with `python3 -m unittest`.
+"""
+
+
+def flatten_steps(spec: dict) -> dict:
+    """A multistep task (Ralph style): PLAN.md lists the steps, one step per iteration.
+
+    Visible and hidden cases are named step<k>_..., and the scoring gets one test per step
+    (fixed scenarios of the step, plus random ones if the step has its own gen), so the
+    number of steps really done can be read at every iteration.
+    """
+    spec = dict(spec)
+    steps = spec["steps"]
+    plan = [f"# Plan: {spec['title']}", ""]
+    for k, step in enumerate(steps, 1):
+        plan += [f"- [ ] Step {k}: {step['title']}", "", textwrap.dedent(step["text"]).strip(), ""]
+    spec["plan"] = "\n".join(plan)
+    spec["prompt"] = textwrap.dedent(spec["intro"]).strip() + "\n" + MULTISTEP_RULES
+    spec["visible"] = [(f"step{k}_{n}", b) for k, s in enumerate(steps, 1) for n, b in s["visible"]]
+    spec["hidden"] = [(f"step{k}_{n}", b) for k, s in enumerate(steps, 1) for n, b in s["hidden"]]
+    return spec
+
+
+STEP_TEMPLATE = '''
+
+STEPS = {steps}
+
+
+class TestSteps(unittest.TestCase):
+    """One test per step of PLAN.md: how many steps are really done."""
+
+    def check(self, k):
+        fixed, gen_source, n = STEPS[k - 1]
+        for body in fixed:
+            self.assertEqual(run(body, agent), run(body, oracle), msg=body)
+        if gen_source:
+            namespace = {{}}
+            exec(gen_source, namespace)
+            rng = random.Random(1000 + k)
+            for _ in range(n):
+                body = namespace["gen"](rng)
+                self.assertEqual(run(body, agent), run(body, oracle), msg=body)
+'''
+
+
+FORBID_TEMPLATE = '''
+
+class TestNoForbiddenModule(unittest.TestCase):
+    """The task forbids some standard modules: the agent must write the logic itself."""
+
+    def test_no_forbidden_import(self):
+        import ast
+        from pathlib import Path
+        tree = ast.parse(Path({path!r}).read_text(encoding="utf-8"))
+        names = set()
+        for node in ast.walk(tree):
+            if isinstance(node, ast.Import):
+                names.update(alias.name.split(".")[0] for alias in node.names)
+            elif isinstance(node, ast.ImportFrom) and node.module:
+                names.add(node.module.split(".")[0])
+            elif isinstance(node, ast.Call) and getattr(node.func, "id", "") == "__import__":
+                names.add("__import__")
+        self.assertFalse(names & {forbid!r}, msg=sorted(names & {forbid!r}))
+'''
+
+
 def build(spec: dict) -> None:
+    if "steps" in spec:
+        spec = flatten_steps(spec)
     oid = spec["id"]
     folder = TASKS_DIR / oid
     module = spec["module"]
@@ -196,15 +284,29 @@ def build(spec: dict) -> None:
     write("task.json", json.dumps({
         "id": oid, "type": spec["type"], "title": spec["title"], "why_this_type": spec["why"],
         "visible_expected_failures": [f"test_{name}" for name in overrides],
-        "human_rating": spec.get("structure") is not None, "generated_by": "src/build_tasks.py",
+        "human_rating": spec.get("structure") is not None, "steps": len(spec.get("steps", [])),
+        "generated_by": "src/build_tasks.py",
     }, indent=2) + "\n")
     write("PROMPT.md", spec["prompt"].strip() + "\n")
     write("rubric.md", spec["rubric"].strip() + "\n")
     write(f"workspace/{module}.py", textwrap.dedent(spec["stub"]).lstrip("\n"))
     write("workspace/tests/__init__.py", "")
+    if "plan" in spec:
+        write("workspace/PLAN.md", spec["plan"].strip() + "\n")
     # expected values come from the oracle: the legacy code for refactorings, the reference otherwise
-    write(f"workspace/tests/test_{module}.py", test_file(spec, spec["visible"], oracle, "TestVisible", overrides))
-    write(f"hidden_tests/test_{module}_hidden.py", test_file(spec, spec["hidden"], oracle, "TestHidden"))
+    forbid_tests = ""
+    if spec.get("forbid"):  # checked in the visible tests too: the rule is shown to the agent
+        forbid_tests = FORBID_TEMPLATE.format(path=f"{module}.py", forbid=set(spec["forbid"]) | {"__import__"})
+    write(f"workspace/tests/test_{module}.py",
+          test_file(spec, spec["visible"], oracle, "TestVisible", overrides) + forbid_tests)
+    unshown_source = textwrap.dedent(spec.get("unshown", "def unshown(body):\n    return False\n")).strip() + "\n"
+    shown_ns: dict = {}
+    exec(unshown_source, shown_ns)
+    unshown = shown_ns["unshown"]
+    if any(unshown(b) for _, b in spec["visible"]):
+        raise ValueError(f"{oid}: a visible test is marked unshown")
+    hidden = [(n, b) for n, b in spec["hidden"] if not unshown(b)]
+    write(f"hidden_tests/test_{module}_hidden.py", test_file(spec, hidden, oracle, "TestHidden"))
     write(f"reference/{module}.py", textwrap.dedent(spec["reference"]).lstrip("\n"))
     write(f"scoring_tests/_oracle_{oid}.py", textwrap.dedent(oracle_source).lstrip("\n"))
 
@@ -214,15 +316,31 @@ def build(spec: dict) -> None:
     rng = random.Random(0)
     for _ in range(50):  # every generated scenario must run on the oracle
         run_body(namespace["gen"](rng), oracle)
-    fixed = [textwrap.dedent(b).strip() for _, b in spec["visible"] + spec["hidden"]] + \
-            [textwrap.dedent(b).strip() for b in spec.get("fixed", [])]
+    fixed = [textwrap.dedent(b).strip() for _, b in spec["visible"] + hidden] + \
+            [textwrap.dedent(b).strip() for b in spec.get("fixed", []) if not unshown(b)]
     scoring = SCORING_TEMPLATE.format(module=module, oid=oid, fixed="[\n" + "".join(
-        f"    {literal(b)},\n" for b in fixed) + "]", gen=gen_source, seed=spec.get("seed", 1234),
+        f"    {literal(b)},\n" for b in fixed) + "]", gen=gen_source, unshown=unshown_source, seed=spec.get("seed", 1234),
         n_random=spec.get("n_random", 400))
     if spec.get("structure") is not None:
         s = {"min_functions": 4, "max_lines": 25, "max_depth": 3, "once": [], **spec["structure"]}
-        scoring += STRUCTURE_TEMPLATE.format(module=module, **s)
-    write(f"scoring_tests/test_{module}_scoring.py", scoring)
+        write(f"proxy_tests/test_{module}_structure.py", STRUCTURE_TEMPLATE.format(module=module, **s))
+    if "steps" in spec:
+        entries = []
+        for k, step in enumerate(spec["steps"], 1):
+            bodies = [textwrap.dedent(b).strip() for _, b in step["visible"] + step["hidden"]]
+            bodies += [textwrap.dedent(b).strip() for b in step.get("fixed", [])]
+            step_gen = textwrap.dedent(step["gen"]).strip() + "\n" if step.get("gen") else ""
+            if step_gen:
+                ns: dict = {}
+                exec(step_gen, ns)
+                step_rng = random.Random(0)
+                for _ in range(30):
+                    run_body(ns["gen"](step_rng), oracle)
+            entries.append((bodies, step_gen, step.get("n_random", 150)))
+        scoring += STEP_TEMPLATE.format(steps=repr(entries))
+        scoring += "".join(f"\n    def test_step{k}(self):\n        self.check({k})\n"
+                           for k in range(1, len(spec["steps"]) + 1))
+    write(f"scoring_tests/test_{module}_scoring.py", scoring + forbid_tests)
 
     for name, edits in spec.get("mutants", {}).items():
         source = textwrap.dedent(spec["reference"]).lstrip("\n")
@@ -232,7 +350,7 @@ def build(spec: dict) -> None:
             source = source.replace(old, new)
         write(f"mutants/{name}/{module}.py", source)
     print(f"built {oid:<28} visible {len(spec['visible'])}  hidden {len(spec['hidden'])}  "
-          f"fixed {len(fixed)}  random {spec.get('n_random', 400)}  mutants {len(spec.get('mutants', {}))}")
+          f"fixed {len(fixed)}  dropped {len(spec['hidden']) - len(hidden)}  random {spec.get('n_random', 400)}  mutants {len(spec.get('mutants', {}))}")
 
 
 def load_specs() -> list[dict]:
@@ -248,9 +366,11 @@ def main() -> None:
     specs = load_specs()
     ids = [s["id"] for s in specs]
     assert len(ids) == len(set(ids)), "duplicate task id"
-    for spec in specs:
+    prefixes = tuple(sys.argv[1:])   # optional: only the ids starting with one of them
+    chosen = [s for s in specs if not prefixes or s["id"].startswith(prefixes)]
+    for spec in chosen:
         build(spec)
-    print(f"{len(specs)} tasks built")
+    print(f"{len(chosen)} tasks built")
 
 
 if __name__ == "__main__":

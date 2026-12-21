@@ -42,7 +42,6 @@ FIXED = [
     "return parse_amount('(12,00)')",
     "return parse_amount('1.2345')",
     "return parse_amount('12,5.30')",
-    "return parse_amount('$1,000,000')",
     "return parse_amount('0,5')",
     "return parse_amount('1 000')",
     "return parse_amount('12.3.4')",
@@ -84,6 +83,10 @@ def gen(rng):
     return f"return parse_amount({text!r})"
 
 
+def unshown(body):
+    return "$" in body or "usd" in body.lower()
+
+
 class TestAgainstOracle(unittest.TestCase):
     def test_fixed_scenarios(self):
         for body in FIXED:
@@ -93,4 +96,6 @@ class TestAgainstOracle(unittest.TestCase):
         rng = random.Random(1234)
         for _ in range(400):
             body = gen(rng)
+            if unshown(body):  # convention never shown to the agent
+                continue
             self.assertEqual(run(body, agent), run(body, oracle), msg=body)

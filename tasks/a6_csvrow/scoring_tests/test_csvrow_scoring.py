@@ -45,7 +45,6 @@ FIXED = [
     'return parse_row(\'a"b,c\')',
     "return parse_row('1;2;3')",
     "return parse_row('a,b,')",
-    'return parse_row(\'"a" ,b\')',
     'return parse_row(\'"q" z;w\')',
     'return parse_row(\'a;b"\')',
     "return parse_row(' ; ')",
@@ -75,6 +74,12 @@ def gen(rng):
     return f"return parse_row({line!r})"
 
 
+def unshown(body):
+    import re
+    line = eval(re.fullmatch(r"return parse_row\((.*)\)", body).group(1))
+    return "\t" in line or re.search(r'(^|[,;])\s+"|"\s+([,;]|$)', line) is not None
+
+
 class TestAgainstOracle(unittest.TestCase):
     def test_fixed_scenarios(self):
         for body in FIXED:
@@ -84,4 +89,6 @@ class TestAgainstOracle(unittest.TestCase):
         rng = random.Random(1234)
         for _ in range(400):
             body = gen(rng)
+            if unshown(body):  # convention never shown to the agent
+                continue
             self.assertEqual(run(body, agent), run(body, oracle), msg=body)

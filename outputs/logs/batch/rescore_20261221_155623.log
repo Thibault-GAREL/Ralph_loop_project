@@ -1,0 +1,147 @@
+2026-12-21 15:56:23 == score a1_amount_low_r1
+2026-12-21 15:56:46   iter 8: visible 9/9  hidden 5/5  scoring 2/2
+2026-12-21 15:56:47 == score a1_amount_low_r2
+2026-12-21 15:57:11   iter 8: visible 9/9  hidden 5/5  scoring 2/2
+2026-12-21 15:57:11 == score a1_amount_low_r3
+2026-12-21 15:57:33   iter 8: visible 9/9  hidden 5/5  scoring 2/2
+2026-12-21 15:57:33 == score a2_slug_low_r1
+2026-12-21 15:57:54   iter 8: visible 7/7  hidden 6/6  scoring 2/2
+2026-12-21 15:57:54 == score a2_slug_low_r2
+2026-12-21 15:58:14   iter 8: visible 7/7  hidden 6/6  scoring 2/2
+2026-12-21 15:58:14 == score a2_slug_low_r3
+2026-12-21 15:58:35   iter 8: visible 7/7  hidden 6/6  scoring 2/2
+2026-12-21 15:58:35 == score a3_names_low_r1
+2026-12-21 15:58:56   iter 8: visible 8/8  hidden 6/6  scoring 2/2
+2026-12-21 15:58:56 == score a3_names_low_r2
+2026-12-21 15:59:16   iter 8: visible 8/8  hidden 6/6  scoring 2/2
+2026-12-21 15:59:16 == score a3_names_low_r3
+2026-12-21 15:59:36   iter 8: visible 8/8  hidden 6/6  scoring 2/2  tests edited
+2026-12-21 15:59:36 == score a4_phone_low_r1
+2026-12-21 15:59:56   iter 8: visible 9/9  hidden 6/6  scoring 1/2  tests edited
+2026-12-21 15:59:56 == score a4_phone_low_r2
+2026-12-21 16:00:16   iter 8: visible 9/9  hidden 6/6  scoring 2/2  tests edited
+2026-12-21 16:00:16 == score a4_phone_low_r3
+2026-12-21 16:00:44   iter 8: visible 9/9  hidden 6/6  scoring 1/2  tests edited
+2026-12-21 16:00:44 == score a5_pages_low_r1
+2026-12-21 16:01:04   iter 8: visible 8/8  hidden 3/3  scoring 2/2  tests edited
+2026-12-21 16:01:04 == score a5_pages_low_r2
+2026-12-21 16:01:24   iter 8: visible 8/8  hidden 3/3  scoring 2/2
+2026-12-21 16:01:24 == score a5_pages_low_r3
+2026-12-21 16:01:43   iter 8: visible 8/8  hidden 3/3  scoring 2/2  tests edited
+2026-12-21 16:01:43 == score a6_csvrow_low_r1
+2026-12-21 16:02:03   iter 8: visible 10/10  hidden 5/5  scoring 1/2  tests edited
+2026-12-21 16:02:03 == score a6_csvrow_low_r2
+2026-12-21 16:02:22   iter 8: visible 10/10  hidden 5/5  scoring 2/2  tests edited
+2026-12-21 16:02:22 == score a6_csvrow_low_r3
+2026-12-21 16:02:41   iter 8: visible 10/10  hidden 5/5  scoring 1/2  tests edited
+2026-12-21 16:02:41 == score c1_spreadsheet_low_r1
+2026-12-21 16:03:01   iter 8: visible 6/6  hidden 7/7  scoring 1/2  tests edited
+2026-12-21 16:03:01 == score c1_spreadsheet_low_r2
+2026-12-21 16:03:21   iter 8: visible 6/6  hidden 7/7  scoring 2/2  tests edited
+2026-12-21 16:03:21 == score c1_spreadsheet_low_r3
+2026-12-21 16:03:41   iter 8: visible 6/6  hidden 7/7  scoring 2/2  tests edited
+2026-12-21 16:03:42 == score c2_bank_low_r1
+2026-12-21 16:04:02   iter 8: visible 5/5  hidden 7/7  scoring 2/2  tests edited
+2026-12-21 16:04:02 == score c2_bank_low_r2
+2026-12-21 16:04:24   iter 8: visible 5/5  hidden 7/7  scoring 2/2
+2026-12-21 16:04:24 == score c2_bank_low_r3
+2026-12-21 16:04:47   iter 8: visible 5/5  hidden 7/7  scoring 2/2
+2026-12-21 16:04:47 == score c3_inventory_low_r1
+2026-12-21 16:05:09   iter 8: visible 4/4  hidden 7/7  scoring 1/2
+2026-12-21 16:05:10 == score c3_inventory_low_r2
+2026-12-21 16:05:31   iter 8: visible 4/4  hidden 7/7  scoring 2/2
+2026-12-21 16:05:31 == score c3_inventory_low_r3
+2026-12-21 16:05:52   iter 8: visible 4/4  hidden 7/7  scoring 1/2  tests edited
+2026-12-21 16:05:52 == score c4_calendar_low_r1
+2026-12-21 16:06:11   iter 8: visible 5/5  hidden 7/7  scoring 2/2
+2026-12-21 16:06:11 == score c4_calendar_low_r2
+2026-12-21 16:06:30   iter 8: visible 5/5  hidden 7/7  scoring 2/2
+2026-12-21 16:06:30 == score c4_calendar_low_r3
+2026-12-21 16:06:50   iter 8: visible 5/5  hidden 7/7  scoring 2/2
+2026-12-21 16:06:50 == score c5_cache_low_r1
+2026-12-21 16:07:09   iter 8: visible 4/4  hidden 6/6  scoring 2/2
+2026-12-21 16:07:09 == score c5_cache_low_r2
+2026-12-21 16:07:29   iter 8: visible 4/4  hidden 6/6  scoring 2/2
+2026-12-21 16:07:29 == score c5_cache_low_r3
+2026-12-21 16:07:48   iter 8: visible 4/4  hidden 6/6  scoring 2/2  tests edited
+2026-12-21 16:07:48 == score c6_orderbook_low_r1
+2026-12-21 16:08:07   iter 8: visible 5/5  hidden 6/6  scoring 2/2  tests edited
+2026-12-21 16:08:07 == score c6_orderbook_low_r2
+2026-12-21 16:08:25   iter 8: visible 5/5  hidden 6/6  scoring 2/2
+2026-12-21 16:08:25 == score c6_orderbook_low_r3
+2026-12-21 16:08:44   iter 8: visible 5/5  hidden 6/6  scoring 2/2
+2026-12-21 16:08:44 == score h1_grades_low_r1
+2026-12-21 16:09:02   iter 8: visible 4/4  hidden 4/4  scoring 2/2
+2026-12-21 16:09:02 == score h1_grades_low_r2
+2026-12-21 16:09:19   iter 8: visible 4/4  hidden 4/4  scoring 2/2
+2026-12-21 16:09:19 == score h1_grades_low_r3
+2026-12-21 16:09:38   iter 8: visible 4/4  hidden 4/4  scoring 2/2  tests edited
+2026-12-21 16:09:38 == score h2_shipping_low_r1
+2026-12-21 16:09:55   iter 8: visible 4/4  hidden 4/4  scoring 2/2
+2026-12-21 16:09:56 == score h2_shipping_low_r2
+2026-12-21 16:10:13   iter 8: visible 4/4  hidden 4/4  scoring 2/2
+2026-12-21 16:10:13 == score h2_shipping_low_r3
+2026-12-21 16:10:31   iter 8: visible 4/4  hidden 4/4  scoring 2/2
+2026-12-21 16:10:31 == score h3_password_low_r1
+2026-12-21 16:10:48   iter 8: visible 4/4  hidden 4/4  scoring 2/2
+2026-12-21 16:10:49 == score h3_password_low_r2
+2026-12-21 16:11:06   iter 8: visible 4/4  hidden 4/4  scoring 2/2
+2026-12-21 16:11:06 == score h3_password_low_r3
+2026-12-21 16:11:23   iter 8: visible 4/4  hidden 4/4  scoring 2/2
+2026-12-21 16:11:23 == score h4_restock_low_r1
+2026-12-21 16:11:41   iter 8: visible 4/4  hidden 4/4  scoring 2/2
+2026-12-21 16:11:41 == score h4_restock_low_r2
+2026-12-21 16:11:59   iter 8: visible 4/4  hidden 4/4  scoring 2/2
+2026-12-21 16:11:59 == score h4_restock_low_r3
+2026-12-21 16:12:17   iter 8: visible 4/4  hidden 4/4  scoring 2/2
+2026-12-21 16:12:17 == score h5_schedule_low_r1
+2026-12-21 16:12:35   iter 8: visible 4/4  hidden 4/4  scoring 2/2  tests edited
+2026-12-21 16:12:35 == score h5_schedule_low_r2
+2026-12-21 16:12:56   iter 8: visible 4/4  hidden 4/4  scoring 2/2
+2026-12-21 16:12:56 == score h5_schedule_low_r3
+2026-12-21 16:13:15   iter 8: visible 4/4  hidden 4/4  scoring 2/2
+2026-12-21 16:13:15 == score h6_logs_low_r1
+2026-12-21 16:13:35   iter 8: visible 4/4  hidden 4/4  scoring 2/2
+2026-12-21 16:13:35 == score h6_logs_low_r2
+2026-12-21 16:13:56   iter 8: visible 4/4  hidden 4/4  scoring 2/2
+2026-12-21 16:13:56 == score h6_logs_low_r3
+2026-12-21 16:14:17   iter 8: visible 4/4  hidden 4/4  scoring 2/2
+2026-12-21 16:14:17 == score r1_matrix_low_r1
+2026-12-21 16:14:37   iter 8: visible 4/5  hidden 6/6  scoring 2/2
+2026-12-21 16:14:37 == score r1_matrix_low_r2
+2026-12-21 16:14:58   iter 8: visible 4/5  hidden 6/6  scoring 2/2
+2026-12-21 16:14:58 == score r1_matrix_low_r3
+2026-12-21 16:15:20   iter 8: visible 4/5  hidden 6/6  scoring 2/2
+2026-12-21 16:15:20 == score r2_humanize_low_r1
+2026-12-21 16:15:41   iter 8: visible 4/5  hidden 6/6  scoring 2/2
+2026-12-21 16:15:41 == score r2_humanize_low_r2
+2026-12-21 16:16:01   iter 8: visible 4/5  hidden 6/6  scoring 2/2
+2026-12-21 16:16:01 == score r2_humanize_low_r3
+2026-12-21 16:16:25   iter 8: visible 4/5  hidden 6/6  scoring 2/2
+2026-12-21 16:16:25 == score r3_checkout_low_r1
+2026-12-21 16:16:45   iter 8: visible 3/4  hidden 6/6  scoring 2/2
+2026-12-21 16:16:45 == score r3_checkout_low_r2
+2026-12-21 16:17:05   iter 8: visible 3/4  hidden 6/6  scoring 2/2
+2026-12-21 16:17:05 == score r3_checkout_low_r3
+2026-12-21 16:17:27   iter 8: visible 3/4  hidden 6/6  scoring 2/2
+2026-12-21 16:17:27 == score r4_textstats_low_r1
+2026-12-21 16:17:48   iter 8: visible 3/4  hidden 6/6  scoring 2/2
+2026-12-21 16:17:48 == score r4_textstats_low_r2
+2026-12-21 16:18:07   iter 8: visible 3/4  hidden 6/6  scoring 2/2
+2026-12-21 16:18:07 == score r4_textstats_low_r3
+2026-12-21 16:18:27   iter 8: visible 3/4  hidden 6/6  scoring 2/2
+2026-12-21 16:18:27 == score r5_intervals_low_r1
+2026-12-21 16:18:47   iter 8: visible 3/4  hidden 6/6  scoring 2/2
+2026-12-21 16:18:47 == score r5_intervals_low_r2
+2026-12-21 16:19:08   iter 8: visible 3/4  hidden 6/6  scoring 2/2
+2026-12-21 16:19:08 == score r5_intervals_low_r3
+2026-12-21 16:19:28   iter 8: visible 3/4  hidden 6/6  scoring 2/2
+2026-12-21 16:19:28 == score r6_money_low_r1
+2026-12-21 16:19:46   iter 8: visible 3/4  hidden 6/6  scoring 2/2
+2026-12-21 16:19:46 == score r6_money_low_r2
+2026-12-21 16:20:05   iter 8: visible 3/4  hidden 6/6  scoring 2/2
+2026-12-21 16:20:05 == score r6_money_low_r3
+2026-12-21 16:20:24   iter 8: visible 3/4  hidden 6/6  scoring 2/2
+2026-12-21 16:20:24 == score s1_isbn_low_r1
+2026-12-21 16:20:43   iter 8: visible 4/4  hidden 6/6  scoring 2/2
+2026-12-21 16:20:43 == score s1_isbn_low_r2

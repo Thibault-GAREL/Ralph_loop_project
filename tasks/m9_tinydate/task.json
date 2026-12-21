@@ -1,0 +1,10 @@
+{
+  "id": "m9_tinydate",
+  "type": "multistep",
+  "title": "Calendar arithmetic without datetime, built in eight steps",
+  "why_this_type": "Leap years, month clamping, ISO weeks, formatting and month grids interact through the same day counting.",
+  "visible_expected_failures": [],
+  "human_rating": false,
+  "steps": 8,
+  "generated_by": "src/build_tasks.py"
+}

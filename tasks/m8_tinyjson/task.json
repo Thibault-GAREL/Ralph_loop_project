@@ -1,0 +1,10 @@
+{
+  "id": "m8_tinyjson",
+  "type": "multistep",
+  "title": "A strict JSON reader and writer, built in eight steps",
+  "why_this_type": "The JSON grammar, string escapes, surrogate pairs and the exact output format leave many small places to go wrong.",
+  "visible_expected_failures": [],
+  "human_rating": false,
+  "steps": 8,
+  "generated_by": "src/build_tasks.py"
+}

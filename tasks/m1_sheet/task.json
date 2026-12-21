@@ -1,0 +1,10 @@
+{
+  "id": "m1_sheet",
+  "type": "multistep",
+  "title": "Mini spreadsheet, built in six steps",
+  "why_this_type": "Same spreadsheet as c1_spreadsheet, but built step by step: each step adds a rule that the earlier code must keep.",
+  "visible_expected_failures": [],
+  "human_rating": false,
+  "steps": 6,
+  "generated_by": "src/build_tasks.py"
+}

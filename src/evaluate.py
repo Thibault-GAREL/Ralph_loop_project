@@ -8,6 +8,7 @@ For each run folder in outputs/runs/ (pulled from the Pi by scripts/pi_pull.sh):
 
     python -m src.evaluate                 # every run not evaluated yet
     python -m src.evaluate --all           # everything again (scores and judge are cached)
+    python -m src.evaluate --all --only a c h r s   # only the one-shot runs
 """
 
 from __future__ import annotations
@@ -107,9 +108,11 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--all", action="store_true")
     parser.add_argument("--no-judge", action="store_true")
+    parser.add_argument("--only", nargs="*", default=[], help="only the run ids starting with these prefixes")
     args = parser.parse_args()
     runs = sorted(p for p in config.RUNS_DIR.iterdir() if (p / "DONE").exists())
-    todo = [r for r in runs if args.all or not (r / "outcomes.json").exists()]
+    todo = [r for r in runs if (args.all or not (r / "outcomes.json").exists())
+            and (not args.only or r.name.startswith(tuple(args.only)))]
     print(f"{len(todo)} run(s) to evaluate out of {len(runs)} finished")
     for run_dir in todo:
         evaluate(run_dir, use_judge=not args.no_judge)

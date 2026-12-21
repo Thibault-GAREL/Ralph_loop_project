@@ -59,6 +59,10 @@ def gen(rng):
     return f"return {rng.choice(['wrap', 'justify'])}({text!r}, {width})"
 
 
+def unshown(body):
+    return False
+
+
 class TestAgainstOracle(unittest.TestCase):
     def test_fixed_scenarios(self):
         for body in FIXED:
@@ -68,4 +72,6 @@ class TestAgainstOracle(unittest.TestCase):
         rng = random.Random(1234)
         for _ in range(400):
             body = gen(rng)
+            if unshown(body):  # convention never shown to the agent
+                continue
             self.assertEqual(run(body, agent), run(body, oracle), msg=body)

@@ -1,0 +1,10 @@
+{
+  "id": "m5_cache",
+  "type": "multistep",
+  "title": "LRU cache with expiry and statistics, built in five steps",
+  "why_this_type": "Same rules as c5_cache, built step by step: each step adds a rule that the earlier code must keep.",
+  "visible_expected_failures": [],
+  "human_rating": false,
+  "steps": 5,
+  "generated_by": "src/build_tasks.py"
+}

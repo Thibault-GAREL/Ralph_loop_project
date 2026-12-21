@@ -14,11 +14,6 @@ class TestHidden(unittest.TestCase):
             return parse_row('a,b,')
         self.assertEqual(scenario(), ['a', 'b', None])
 
-    def test_space_after_quote(self):
-        def scenario():
-            return parse_row('"a" ,b')
-        self.assertEqual(scenario(), ['a', 'b'])
-
     def test_text_after_quote_semicolon(self):
         def scenario():
             return parse_row('"q" z;w')

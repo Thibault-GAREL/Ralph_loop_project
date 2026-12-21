@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 380" width="760" height="380" preserveAspectRatio="xMidYMid meet">
+  <title>Ralph loop with a stopping rule</title>
+  <defs><marker id="ah007179" markerWidth="6" markerHeight="5" refX="5.2" refY="2.5" orient="auto"><polygon points="0 0, 6 2.5, 0 5" fill="#007179"/></marker><marker id="ah07426B" markerWidth="6" markerHeight="5" refX="5.2" refY="2.5" orient="auto"><polygon points="0 0, 6 2.5, 0 5" fill="#07426B"/></marker></defs>
+  <rect width="760" height="380" fill="#FFFFFF"/>
+  <rect x="20" y="40" width="170" height="90" rx="12" fill="#FFFFFF" stroke="#007179" stroke-width="2"/>
+  <text x="105" y="78" font-family="Arial, Helvetica, sans-serif" font-size="20" fill="#007179" text-anchor="middle" font-weight="bold">Task</text>
+  <text x="105" y="106" font-family="Arial, Helvetica, sans-serif" font-size="15" fill="#64748B" text-anchor="middle">PROMPT.md</text>
+  <rect x="280" y="40" width="200" height="90" rx="12" fill="#FFFFFF" stroke="#007179" stroke-width="2"/>
+  <text x="380" y="78" font-family="Arial, Helvetica, sans-serif" font-size="20" fill="#007179" text-anchor="middle" font-weight="bold">Fresh agent call</text>
+  <text x="380" y="106" font-family="Arial, Helvetica, sans-serif" font-size="15" fill="#64748B" text-anchor="middle">Haiku, new context</text>
+  <rect x="570" y="40" width="170" height="90" rx="12" fill="#FFFFFF" stroke="#007179" stroke-width="2"/>
+  <text x="655" y="78" font-family="Arial, Helvetica, sans-serif" font-size="20" fill="#007179" text-anchor="middle" font-weight="bold">Files</text>
+  <text x="655" y="106" font-family="Arial, Helvetica, sans-serif" font-size="15" fill="#64748B" text-anchor="middle">git snapshot</text>
+  <rect x="280" y="230" width="200" height="90" rx="12" fill="#E6EEF4" stroke="#07426B" stroke-width="2"/>
+  <text x="380" y="268" font-family="Arial, Helvetica, sans-serif" font-size="20" fill="#07426B" text-anchor="middle" font-weight="bold">Stopping rule</text>
+  <text x="380" y="296" font-family="Arial, Helvetica, sans-serif" font-size="15" fill="#64748B" text-anchor="middle">stop or go on?</text>
+  <rect x="570" y="230" width="170" height="90" rx="12" fill="#FFFFFF" stroke="#007179" stroke-width="2"/>
+  <text x="655" y="268" font-family="Arial, Helvetica, sans-serif" font-size="20" fill="#007179" text-anchor="middle" font-weight="bold">Delivered code</text>
+  <text x="655" y="296" font-family="Arial, Helvetica, sans-serif" font-size="15" fill="#64748B" text-anchor="middle">the loop ends</text>
+  <path d="M 190,85 L 277,85" fill="none" stroke="#007179" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#ah007179)"/>
+  <path d="M 480,85 L 567,85" fill="none" stroke="#007179" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#ah007179)"/>
+  <path d="M 380,130 L 380,227" fill="none" stroke="#07426B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#ah07426B)"/>
+  <path d="M 480,275 L 567,275" fill="none" stroke="#07426B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#ah07426B)"/>
+  <text x="525" y="262" font-family="Arial, Helvetica, sans-serif" font-size="15" fill="#07426B" text-anchor="middle" font-weight="bold">stop</text>
+  <path d="M 280,275 L 164,275 Q 150,275 150,261 L 150,174 Q 150,160 164,160 L 286.5,160 Q 300,160 300,146.5 L 300,133" fill="none" stroke="#007179" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 5" marker-end="url(#ah007179)"/>
+  <text x="142" y="205" font-family="Arial, Helvetica, sans-serif" font-size="15" fill="#007179" text-anchor="end" font-weight="bold">go on</text>
+  <rect x="160" y="168" width="206.52" height="26" rx="13" fill="#007179"/>
+  <text x="263.26" y="186.04" font-family="Arial, Helvetica, sans-serif" font-size="14" fill="#FFFFFF" text-anchor="middle" font-weight="bold">handoff ≤ 500 characters</text>
+</svg>

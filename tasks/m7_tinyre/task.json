@@ -1,0 +1,10 @@
+{
+  "id": "m7_tinyre",
+  "type": "multistep",
+  "title": "A small regular expression engine, built in eight steps",
+  "why_this_type": "A backtracking matcher with classes, groups, counts, search priority and strict validation: hard to get fully right.",
+  "visible_expected_failures": [],
+  "human_rating": false,
+  "steps": 8,
+  "generated_by": "src/build_tasks.py"
+}
