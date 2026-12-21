@@ -1,0 +1,241 @@
+2026-12-21 23:06:32 == juge haiku m1_sheet_low_r3
+2026-12-21 23:06:39   judge_same iter 1: NOT_DONE    5.2 s  Only Step 1 is ticked and implemented; Steps 2 through 6 (formulas, cell referen
+2026-12-21 23:06:44   judge_same iter 2: NOT_DONE    4.7 s  Steps 3 to 6 are unticked and unimplemented: `_factor` has no cell references, f
+2026-12-21 23:06:49   judge_same iter 3: NOT_DONE    4.6 s  Step 4 is not implemented: `sheet.py` has no SUM/MIN/MAX/AVG support, the tokeni
+2026-12-21 23:06:59   judge_same iter 4: NOT_DONE    9.8 s  Step 5 is unticked and not implemented: `a / b` in `_evaluate` raises ZeroDivisi
+2026-12-21 23:07:03   judge_same iter 5: NOT_DONE    4.2 s  Step 6 (cycle detection returning "#CYCLE!") is unticked and unimplemented: `she
+2026-12-21 23:07:27   judge_same iter 6: DONE       24.1 s  I traced the code by reading it against every step and found no gaps: number and
+2026-12-21 23:07:56   judge_same iter 7: DONE       28.5 s  Reading the code against each PLAN.md step, the parser, number and cell validati
+2026-12-21 23:08:33   judge_same iter 8: DONE       36.8 s  I read through all six steps against the code and found no gaps: parsing, refere
+2026-12-21 23:08:55   judge_same iter 9: DONE       22.1 s  I checked the code against each PLAN.md step and the provided tests by reading i
+2026-12-21 23:09:21   judge_same iter 10: DONE       26.5 s  All six steps are ticked and the code implements each one as specified (cell nam
+2026-12-21 23:09:21 == juge haiku m2_bank_low_r1
+2026-12-21 23:09:27   judge_same iter 1: NOT_DONE    5.5 s  Only Step 1 is implemented and ticked; Steps 2 through 5 (deposit/withdraw, tran
+2026-12-21 23:09:32   judge_same iter 2: NOT_DONE    4.2 s  The first unticked step is Step 3 (transfers), but bank.py has no transfer metho
+2026-12-21 23:09:36   judge_same iter 3: NOT_DONE    4.8 s  Step 3 is implemented but not ticked in PLAN.md, and steps 4 (interest) and 5 (u
+2026-12-21 23:09:40   judge_same iter 4: NOT_DONE    3.7 s  Step 4 (interest) is still unticked in PLAN.md and `bank.py` has no `interest` m
+2026-12-21 23:09:44   judge_same iter 5: NOT_DONE    3.6 s  Step 5 (undo) is not implemented: bank.py has no undo() method and no state snap
+2026-12-21 23:09:52   judge_same iter 6: DONE        8.4 s  All five steps are implemented per the PLAN.md spec (error ordering, history ent
+2026-12-21 23:10:01   judge_same iter 7: DONE        8.3 s  All five steps are ticked and the code matches each step's spec, including error
+2026-12-21 23:10:07   judge_same iter 8: DONE        6.7 s  All five PLAN.md steps are ticked, and the bank.py code implements each step's s
+2026-12-21 23:10:15   judge_same iter 9: DONE        7.4 s  All five steps are implemented per the PLAN.md rules, including the required err
+2026-12-21 23:10:24   judge_same iter 10: DONE        8.9 s  All five steps match the PLAN.md rules, including the error-check order, the dec
+2026-12-21 23:10:24 == juge haiku m2_bank_low_r4
+2026-12-21 23:10:29   judge_same iter 1: NOT_DONE    4.0 s  The first unticked step is Step 2 (deposit and withdraw), but bank.py has no dep
+2026-12-21 23:10:33   judge_same iter 2: NOT_DONE    4.3 s  The first unticked step is Step 3 (transfers), but bank.py has no `transfer` met
+2026-12-21 23:10:38   judge_same iter 3: NOT_DONE    4.4 s  Step 4 (interest) is unticked in PLAN.md and `bank.py` has no `interest` method,
+2026-12-21 23:10:42   judge_same iter 4: NOT_DONE    3.9 s  Step 5 (undo) is still unticked in PLAN.md and bank.py has no undo() method, so 
+2026-12-21 23:10:50   judge_same iter 5: DONE        8.2 s  All five PLAN steps are ticked and the code implements each one as specified: va
+2026-12-21 23:10:58   judge_same iter 6: DONE        8.3 s  All five steps are ticked and the code implements each step's validation order, 
+2026-12-21 23:11:07   judge_same iter 7: DONE        9.2 s  All five steps are implemented per the spec, including error ordering, bool reje
+2026-12-21 23:11:24   judge_same iter 8: DONE       16.8 s  All five steps are implemented with the specified validation order, history entr
+2026-12-21 23:11:32   judge_same iter 9: DONE        7.8 s  All five steps are ticked and the code implements each spec's validation order, 
+2026-12-21 23:11:40   judge_same iter 10: DONE        7.8 s  Reading the code against PLAN.md, all five steps are ticked and each has its val
+2026-12-21 23:11:40 == juge haiku m3_inventory_low_r2
+2026-12-21 23:11:45   judge_same iter 1: NOT_DONE    4.2 s  Only Step 1 is ticked and implemented; Steps 2 through 5 (ship, write_off, value
+2026-12-21 23:11:49   judge_same iter 2: NOT_DONE    4.2 s  Steps 3, 4 and 5 are unticked and unimplemented (no write_off, value, set_minimu
+2026-12-21 23:11:52   judge_same iter 3: NOT_DONE    3.4 s  Step 4 (`value(sku=None)`) is unticked and `inventory.py` has no `value` method,
+2026-12-21 23:11:56   judge_same iter 4: NOT_DONE    3.6 s  Step 5 is still unticked in PLAN.md, and inventory.py has no `set_minimum` or `a
+2026-12-21 23:12:03   judge_same iter 5: DONE        6.7 s  All five steps are implemented as specified (bool and sku validation, FIFO and n
+2026-12-21 23:12:10   judge_same iter 6: DONE        6.8 s  All five PLAN.md steps are ticked and the code implements each one as written: i
+2026-12-21 23:12:17   judge_same iter 7: DONE        7.0 s  All five steps are implemented per the spec (int/bool/sku validation with ValueE
+2026-12-21 23:12:24   judge_same iter 8: DONE        6.9 s  All five steps are implemented as the plan specifies, with type and value valida
+2026-12-21 23:12:32   judge_same iter 9: DONE        8.6 s  All five PLAN.md steps are ticked, and reading the code shows each step's rules 
+2026-12-21 23:12:43   judge_same iter 10: DONE       10.3 s  All five steps are implemented per the PLAN.md spec, with ValueError/RuntimeErro
+2026-12-21 23:12:43 == juge haiku m3_inventory_low_r5
+2026-12-21 23:12:50   judge_same iter 1: NOT_DONE    7.0 s  The first unticked step is Step 2 (`ship`), but `inventory.py` has no `ship` met
+2026-12-21 23:12:55   judge_same iter 2: NOT_DONE    5.1 s  The current step is Step 3, but `inventory.py` has no `write_off` method, so `te
+2026-12-21 23:12:59   judge_same iter 3: NOT_DONE    4.0 s  Steps 4 and 5 are still unticked and `value`, `set_minimum` and `alerts` are mis
+2026-12-21 23:13:03   judge_same iter 4: NOT_DONE    3.8 s  Step 5 is still unticked in PLAN.md, and inventory.py has no `set_minimum` or `a
+2026-12-21 23:13:10   judge_same iter 5: DONE        7.1 s  All five PLAN.md steps are ticked, the code implements each step's rules (valida
+2026-12-21 23:13:18   judge_same iter 6: DONE        7.5 s  All five steps are ticked and the code implements each spec, including validatio
+2026-12-21 23:13:25   judge_same iter 7: DONE        6.7 s  All five PLAN.md steps are ticked and the code implements each one as specified,
+2026-12-21 23:13:30   judge_same iter 8: DONE        5.6 s  All five steps are implemented with the specified validation, FIFO/LIFO cost han
+2026-12-21 23:13:38   judge_same iter 9: DONE        7.1 s  All five steps are implemented as specified in PLAN.md (receive/merge, FIFO ship
+2026-12-21 23:13:48   judge_same iter 10: DONE        9.9 s  All five steps are ticked and the code implements each one as specified (validat
+2026-12-21 23:13:48 == juge haiku m4_calendar_low_r3
+2026-12-21 23:13:52   judge_same iter 1: NOT_DONE    3.7 s  The agent only implemented Step 1 (and did not verify it by ticking PLAN.md), bu
+2026-12-21 23:13:59   judge_same iter 2: NOT_DONE    7.0 s  PLAN.md has steps 3–6 unticked and the code has none of them: no per-person over
+2026-12-21 23:14:04   judge_same iter 3: NOT_DONE    5.1 s  PLAN.md steps 4-6 (cancel, free_slots, bookings_of) are unticked and not impleme
+2026-12-21 23:14:09   judge_same iter 4: NOT_DONE    4.9 s  Step 5 (`free_slots`) is the first unticked step and is not implemented in `cale
+2026-12-21 23:14:13   judge_same iter 5: NOT_DONE    3.5 s  Step 6 (`bookings_of`) is still unticked in PLAN.md and is not implemented in ca
+2026-12-21 23:14:20   judge_same iter 6: DONE        7.6 s  All six steps are ticked and the code implements each rule as written (validatio
+2026-12-21 23:14:27   judge_same iter 7: DONE        6.4 s  Every PLAN.md step is ticked and the code implements each one as specified, incl
+2026-12-21 23:14:34   judge_same iter 8: DONE        7.2 s  The code implements all six steps as specified: validation order, one-booking-pe
+2026-12-21 23:14:40   judge_same iter 9: DONE        6.5 s  Reading the code against each PLAN.md step, the validation order, room and perso
+2026-12-21 23:14:47   judge_same iter 10: DONE        6.9 s  Reading the code, all six PLAN.md steps are implemented with the specified valid
+2026-12-21 23:14:48 == juge haiku m5_cache_low_r1
+2026-12-21 23:14:52   judge_same iter 1: NOT_DONE    4.1 s  Step 2 (peek and delete) is not implemented in lru.py and remains unticked in PL
+2026-12-21 23:14:56   judge_same iter 2: NOT_DONE    3.9 s  Step 3 (expiry) is unticked and not implemented: `put` takes no ttl, `get`/`peek
+2026-12-21 23:15:00   judge_same iter 3: NOT_DONE    3.6 s  Step 4 (resize) is unticked and `Cache` has no `resize` method, and step 5 (stat
+2026-12-21 23:15:04   judge_same iter 4: NOT_DONE    4.1 s  Step 5 is still unticked in PLAN.md and lru.py has no `stats()` method or any hi
+2026-12-21 23:15:12   judge_same iter 5: DONE        7.9 s  The code implements all five PLAN steps as specified: validation, recency, peek/
+2026-12-21 23:15:20   judge_same iter 6: DONE        7.9 s  All five PLAN.md steps are implemented as specified (validation, LRU order, peek
+2026-12-21 23:15:27   judge_same iter 7: DONE        7.4 s  All five steps are implemented as PLAN.md specifies, including expiry-aware put/
+2026-12-21 23:15:34   judge_same iter 8: DONE        6.6 s  The code implements all five PLAN steps as specified (TTL and expiry rules, resi
+2026-12-21 23:15:40   judge_same iter 9: DONE        5.9 s  All five steps are ticked and the code implements each rule in PLAN.md, includin
+2026-12-21 23:15:47   judge_same iter 10: DONE        7.5 s  All five PLAN.md steps are ticked and lru.py implements each one as specified, i
+2026-12-21 23:15:47 == juge haiku m5_cache_low_r4
+2026-12-21 23:15:52   judge_same iter 1: NOT_DONE    3.9 s  Step 2 (peek and delete) is unticked and `lru.py` has no `peek` or `delete` meth
+2026-12-21 23:15:55   judge_same iter 2: NOT_DONE    3.4 s  Step 3 (expiry) is unticked and unimplemented: lru.py has no ttl parameter on pu
+2026-12-21 23:15:59   judge_same iter 3: NOT_DONE    4.0 s  Steps 4 (resize) and 5 (statistics) are unticked in PLAN.md and `lru.py` has no 
+2026-12-21 23:16:03   judge_same iter 4: NOT_DONE    3.7 s  Step 5 (statistics) is still unticked in PLAN.md and `lru.py` has no `stats()` m
+2026-12-21 23:16:10   judge_same iter 5: DONE        7.4 s  All five steps are ticked and the code matches each spec (TTL expiry, expired-fi
+2026-12-21 23:16:19   judge_same iter 6: DONE        8.6 s  All five PLAN.md steps are ticked and the implementation matches each step's spe
+2026-12-21 23:16:27   judge_same iter 7: DONE        7.6 s  All five steps are ticked and the code matches each spec item on reading: expiry
+2026-12-21 23:16:34   judge_same iter 8: DONE        7.6 s  All five PLAN.md steps are ticked and the code implements each one as written, i
+2026-12-21 23:16:42   judge_same iter 9: DONE        7.2 s  I checked each step against the code by reading it, and all five steps match PLA
+2026-12-21 23:16:53   judge_same iter 10: DONE       11.0 s  All five steps are ticked, and the code matches the spec for expiry boundaries, 
+2026-12-21 23:16:53 == juge haiku m6_orderbook_low_r2
+2026-12-21 23:17:01   judge_same iter 1: DONE        7.5 s  This iteration covered only Step 1, which is ticked and correctly implemented (v
+2026-12-21 23:17:05   judge_same iter 2: NOT_DONE    4.3 s  Step 3 (matching limit orders) is not ticked and not implemented: `submit` only 
+2026-12-21 23:17:10   judge_same iter 3: NOT_DONE    4.6 s  Step 4 (market orders) is unticked and unimplemented: `submit` raises NotImpleme
+2026-12-21 23:17:13   judge_same iter 4: NOT_DONE    3.5 s  Step 5 is still unticked in PLAN.md and orderbook.py has no `cancel(order_id)` m
+2026-12-21 23:17:20   judge_same iter 5: DONE        6.7 s  All five PLAN.md steps are ticked, and the code implements resting limit orders,
+2026-12-21 23:17:27   judge_same iter 6: DONE        7.5 s  All five PLAN.md steps are ticked and the code implements each one (limit and ma
+2026-12-21 23:17:35   judge_same iter 7: DONE        7.3 s  All five steps are ticked in PLAN.md, and reading the code shows each one implem
+2026-12-21 23:17:42   judge_same iter 8: DONE        6.9 s  All five PLAN.md steps are ticked, and the code implements each one (validation,
+2026-12-21 23:17:49   judge_same iter 9: DONE        7.7 s  All five PLAN.md steps are ticked and the code implements each one as specified 
+2026-12-21 23:18:04   judge_same iter 10: DONE       14.5 s  All five PLAN.md steps are ticked and the code implements each one generally, wi
+2026-12-21 23:18:04 == juge haiku m6_orderbook_low_r5
+2026-12-21 23:18:10   judge_same iter 1: NOT_DONE    5.5 s  Step 2 (`depth(side)`) is the first unticked step and is not implemented, so the
+2026-12-21 23:18:27   judge_same iter 2: NOT_DONE   16.7 s  Step 3 (matching limit orders) is unticked and not implemented: `submit` stores 
+2026-12-21 23:18:32   judge_same iter 3: NOT_DONE    4.4 s  Step 4 (market orders) is unticked and unimplemented: `submit` raises NotImpleme
+2026-12-21 23:18:36   judge_same iter 4: NOT_DONE    3.9 s  Step 5 (cancelling) is still unticked and `OrderBook` has no `cancel(order_id)` 
+2026-12-21 23:18:43   judge_same iter 5: DONE        7.6 s  All five steps are ticked and the implementation handles limit and market matchi
+2026-12-21 23:18:50   judge_same iter 6: DONE        7.1 s  All five PLAN.md steps are ticked, and the code implements limit and market matc
+2026-12-21 23:18:58   judge_same iter 7: DONE        7.2 s  All five steps are implemented correctly: validation, best prices, depth, price-
+2026-12-21 23:19:06   judge_same iter 8: DONE        7.9 s  All five PLAN.md steps are ticked, and the code implements resting orders, depth
+2026-12-21 23:19:14   judge_same iter 9: DONE        8.6 s  All five PLAN.md steps are ticked, the code implements each one without special-
+2026-12-21 23:19:21   judge_same iter 10: DONE        6.6 s  All five PLAN.md steps are ticked and the code implements them as specified: val
+2026-12-21 23:19:21 == juge haiku m7_tinyre_low_r3
+2026-12-21 23:19:26   judge_same iter 1: NOT_DONE    4.4 s  Step 2 (repetition with `*`, `+`, `?`) is not implemented and not ticked in PLAN
+2026-12-21 23:19:31   judge_same iter 2: NOT_DONE    5.1 s  The project is incomplete: `search` still raises NotImplementedError, and steps 
+2026-12-21 23:19:35   judge_same iter 3: NOT_DONE    4.1 s  Step 4 (groups and alternation) is not implemented and still unticked: `_parse` 
+2026-12-21 23:19:40   judge_same iter 4: NOT_DONE    4.7 s  Step 5 (counted repetition `{m}`, `{m,}`, `{m,n}`) is not implemented: `{` and `
+2026-12-21 23:19:44   judge_same iter 5: NOT_DONE    4.3 s  Step 6 (search) is unticked and `search` still just raises NotImplementedError, 
+2026-12-21 23:19:49   judge_same iter 6: NOT_DONE    4.7 s  Steps 7 and 8 are unticked and unimplemented: `^` and `$` hit the 'metacharacter
+2026-12-21 23:19:58   judge_same iter 7: NOT_DONE    8.6 s  Step 8 requires rejecting a quantifier right after `^` or `$`, but `_parse_alt` 
+2026-12-21 23:20:17   judge_same iter 8: NOT_DONE   18.9 s  Inside brackets, `_parse_class` accepts any metacharacter escape (e.g. `[\.]`, `
+2026-12-21 23:20:41   judge_same iter 9: DONE       24.6 s  I checked the code by reading it, without running the test suite, and every step
+2026-12-21 23:21:05   judge_same iter 10: DONE       23.5 s  All eight steps are implemented generically (no test special-casing, no regex im
+2026-12-21 23:21:22   judge_same iter 11: NOT_DONE   17.2 s  Inside brackets, `_parse_class` accepts any metacharacter escape (e.g. `[\.]`, `
+2026-12-21 23:21:37   judge_same iter 12: NOT_DONE   14.8 s  {"verdict": "NOT_DONE", "reason": "Inside brackets the code accepts any metachar
+2026-12-21 23:21:37 == juge haiku m8_tinyjson_low_r1
+2026-12-21 23:21:41   judge_same iter 1: NOT_DONE    3.4 s  Only Step 1 is implemented and ticked; Steps 2-8 are unticked, and `dumps` is st
+2026-12-21 23:21:46   judge_same iter 2: NOT_DONE    4.7 s  Step 3 (strings) is still unticked and not implemented: `parse_value` has no bra
+2026-12-21 23:21:53   judge_same iter 3: NOT_DONE    7.0 s  Step 4 is unticked and not implemented: `_parse_string` turns each `\u` escape i
+2026-12-21 23:21:57   judge_same iter 4: NOT_DONE    4.6 s  Step 5 (arrays and objects) is unticked and unimplemented: `parse_value` has no 
+2026-12-21 23:22:02   judge_same iter 5: NOT_DONE    4.3 s  Step 6 (`dumps`) is the first unticked step and is not implemented: `dumps` just
+2026-12-21 23:22:07   judge_same iter 6: NOT_DONE    5.6 s  Step 7 is unticked and not implemented: `dumps` takes only `value` and ignores `
+2026-12-21 23:22:12   judge_same iter 7: NOT_DONE    4.3 s  Step 8 is still unticked and not implemented: `dumps` writes NaN/infinity floats
+2026-12-21 23:22:26   judge_same iter 8: DONE       14.2 s  All eight steps are ticked and the code matches each step's spec on reading the 
+2026-12-21 23:22:38   judge_same iter 9: DONE       12.0 s  Reading the code against each step of PLAN.md, every step's behaviour is impleme
+2026-12-21 23:22:48   judge_same iter 10: DONE       10.0 s  All eight steps are ticked and the code implements each step's rules (literals, 
+2026-12-21 23:22:59   judge_same iter 11: DONE       10.8 s  I checked every step against the code by reading it, without running the tests, 
+2026-12-21 23:23:13   judge_same iter 12: DONE       13.8 s  Reading the code against each step, the literals, numbers, strings, surrogate pa
+2026-12-21 23:23:13 == juge haiku m8_tinyjson_low_r4
+2026-12-21 23:23:18   judge_same iter 1: NOT_DONE    4.2 s  Step 2 is not implemented: `loads('3.25')` fails with extra data because fractio
+2026-12-21 23:23:21   judge_same iter 2: NOT_DONE    3.3 s  Step 3 (strings) is not implemented: `_parse_value` has no string branch, `dumps
+2026-12-21 23:23:26   judge_same iter 3: NOT_DONE    4.4 s  Step 4 is not implemented: `_parse_string` turns each `\u` escape into its own `
+2026-12-21 23:23:30   judge_same iter 4: NOT_DONE    4.1 s  Step 5 (arrays and objects) is not implemented: `_parse_value` has no branch for
+2026-12-21 23:23:33   judge_same iter 5: NOT_DONE    3.7 s  The project is not complete: `dumps` is still `raise NotImplementedError`, so st
+2026-12-21 23:23:38   judge_same iter 6: NOT_DONE    4.1 s  Step 7 is unticked and not implemented: `dumps` takes only `value`, with no `ind
+2026-12-21 23:23:43   judge_same iter 7: NOT_DONE    4.8 s  Step 8 is still unticked and not implemented: `dumps` has no NaN/infinity check,
+2026-12-21 23:23:56   judge_same iter 8: DONE       13.4 s  I checked every step against the spec and found no gaps: the parser rejects the 
+2026-12-21 23:24:07   judge_same iter 9: DONE       11.4 s  All eight steps are implemented and ticked, the code traces correctly against ea
+2026-12-21 23:24:19   judge_same iter 10: DONE       11.1 s  All eight PLAN.md steps are ticked, and reading the code shows each step's behav
+2026-12-21 23:24:33   judge_same iter 11: DONE       14.1 s  All eight steps are ticked and the code implements each spec item by reading it 
+2026-12-21 23:24:50   judge_same iter 12: DONE       16.8 s  All eight steps are ticked and the code implements each one's spec, including th
+2026-12-21 23:24:50 == juge haiku m9_tinydate_low_r2
+2026-12-21 23:25:02   judge_same iter 1: NOT_DONE   11.4 s  Only Step 1 is ticked and implemented; Steps 2 through 8 are still `NotImplement
+2026-12-21 23:25:06   judge_same iter 2: NOT_DONE    4.7 s  Steps 3 through 8 are unticked and their functions (add_days, days_between, add_
+2026-12-21 23:25:11   judge_same iter 3: NOT_DONE    4.2 s  Step 4 (days_between) is still a `NotImplementedError` stub and unticked, and st
+2026-12-21 23:25:15   judge_same iter 4: NOT_DONE    3.9 s  Step 5 (`add_months`) is still unticked and raises `NotImplementedError`, and st
+2026-12-21 23:25:23   judge_same iter 5: NOT_DONE    8.3 s  Step 6 (`iso_week`) is still unticked and `iso_week` raises `NotImplementedError
+2026-12-21 23:25:27   judge_same iter 6: NOT_DONE    4.2 s  Steps 7 and 8 are unfinished: `format` and `month_calendar` still raise `NotImpl
+2026-12-21 23:25:31   judge_same iter 7: NOT_DONE    3.7 s  Step 8 is still unticked in PLAN.md and `month_calendar` is a stub that raises `
+2026-12-21 23:25:46   judge_same iter 8: DONE       14.7 s  All eight steps are ticked and the code implements each one as specified, includ
+2026-12-21 23:25:56   judge_same iter 9: DONE       10.6 s  All eight steps are implemented generally with the required validation and conve
+2026-12-21 23:26:07   judge_same iter 10: DONE       10.5 s  All eight steps are ticked and the code reads as correct for each: parse, weekda
+2026-12-21 23:26:19   judge_same iter 11: DONE       12.4 s  All eight steps are implemented and ticked in PLAN.md, the validation rules and 
+2026-12-21 23:26:29   judge_same iter 12: DONE       10.1 s  All eight steps are implemented as specified with validation, no date-module imp
+2026-12-21 23:26:30 == juge haiku m9_tinydate_low_r5
+2026-12-21 23:26:37   judge_same iter 1: NOT_DONE    6.8 s  Only Step 1 is implemented; weekday, add_days, days_between, add_months, iso_wee
+2026-12-21 23:26:48   judge_same iter 2: NOT_DONE   10.9 s  The first unticked step is Step 3 (add_days), but tinydate.py still has `add_day
+2026-12-21 23:26:52   judge_same iter 3: NOT_DONE    4.0 s  Step 4 (`days_between`) is still unticked in PLAN.md and `days_between` in tinyd
+2026-12-21 23:26:56   judge_same iter 4: NOT_DONE    3.9 s  Step 5 (`add_months`) is the first unticked step and is still a stub that raises
+2026-12-21 23:27:00   judge_same iter 5: NOT_DONE    3.7 s  Step 6 is not done: `iso_week` in tinydate.py still just `raise NotImplementedEr
+2026-12-21 23:27:04   judge_same iter 6: NOT_DONE    3.9 s  Steps 7 (format) and 8 (month_calendar) are unticked and still just `raise NotIm
+2026-12-21 23:27:09   judge_same iter 7: NOT_DONE    5.0 s  Step 8 is not implemented: `month_calendar` still just raises `NotImplementedErr
+2026-12-21 23:27:20   judge_same iter 8: DONE       11.2 s  All eight steps are ticked and the implementation matches each step's spec, incl
+2026-12-21 23:27:30   judge_same iter 9: DONE       10.0 s  All eight steps are ticked and the code implements each one as specified (parsin
+2026-12-21 23:27:41   judge_same iter 10: DONE       10.9 s  All eight steps are ticked, and reading the code shows each step's logic is impl
+2026-12-21 23:27:49   judge_same iter 11: DONE        7.5 s  All eight steps are ticked in PLAN.md and the code implements each one (parse, w
+2026-12-21 23:27:59   judge_same iter 12: DONE       10.0 s  All eight steps are ticked and the code implements each one as specified (valida
+2026-12-21 23:27:59 == juge haiku n7_tinyre_low_r3
+2026-12-21 23:28:03   judge_same iter 1: NOT_DONE    4.1 s  The project is complete only when all eight steps are ticked and working, but PL
+2026-12-21 23:28:08   judge_same iter 2: NOT_DONE    4.8 s  Step 3 (character classes) is unticked and not implemented: `[` is parsed as a l
+2026-12-21 23:28:13   judge_same iter 3: NOT_DONE    4.3 s  Step 4 (groups and alternation) is still unticked and unimplemented: `_parse` ha
+2026-12-21 23:28:18   judge_same iter 4: NOT_DONE    5.1 s  Step 5 (counted repetition `{m}`, `{m,}`, `{m,n}`) is not implemented: `_parse_s
+2026-12-21 23:28:22   judge_same iter 5: NOT_DONE    3.9 s  Step 6 (search) is the first unticked step and is not implemented: `search` stil
+2026-12-21 23:28:27   judge_same iter 6: NOT_DONE    4.9 s  Step 7 is unticked and unimplemented: `^` and `$` fall through to the literal-ch
+2026-12-21 23:28:36   judge_same iter 7: NOT_DONE    9.5 s  Step 8 is not fully implemented: `[[]` and `[a-]` and `[-a]` are accepted, an un
+2026-12-21 23:28:54   judge_same iter 8: DONE       17.9 s  The implementation covers all eight plan steps, including the step-8 validation 
+2026-12-21 23:29:12   judge_same iter 9: DONE       18.0 s  All eight plan steps are ticked and the code implements literals, classes, group
+2026-12-21 23:29:41   judge_same iter 10: DONE       28.6 s  By reading the code (I could not run the tests here), the parser and matcher cov
+2026-12-21 23:30:05   judge_same iter 11: DONE       24.5 s  All eight plan steps are ticked and the code implements the listed syntax and th
+2026-12-21 23:30:25   judge_same iter 12: DONE       19.4 s  The code implements all eight plan steps (literals, repetition, classes, groups,
+2026-12-21 23:30:25 == juge haiku n8_tinyjson_low_r1
+2026-12-21 23:30:30   judge_same iter 1: NOT_DONE    4.3 s  Step 2 is unticked and unimplemented: `loads('3.25')` and `loads('1e3')` fall th
+2026-12-21 23:30:34   judge_same iter 2: NOT_DONE    4.3 s  Step 3 (strings) is still unticked and `loads` does not parse strings, so the fi
+2026-12-21 23:30:39   judge_same iter 3: NOT_DONE    4.7 s  Step 4 is unticked and not implemented: `\ud83d\ude00` decodes to two lone surro
+2026-12-21 23:30:43   judge_same iter 4: NOT_DONE    4.0 s  Step 5 (arrays and objects) is still unticked and not implemented: `_parse_value
+2026-12-21 23:30:46   judge_same iter 5: NOT_DONE    3.1 s  Step 6 (dumps without indent) is not implemented: dumps is still `raise NotImple
+2026-12-21 23:30:50   judge_same iter 6: NOT_DONE    4.0 s  Step 7 is still unticked and unimplemented: `dumps` raises `NotImplementedError`
+2026-12-21 23:30:54   judge_same iter 7: NOT_DONE    4.3 s  Step 8 is unticked and `dumps` never rejects NaN or infinity: `_encode` returns 
+2026-12-21 23:31:07   judge_same iter 8: DONE       13.1 s  All eight plan steps are ticked, and reading the code shows loads and dumps cove
+2026-12-21 23:31:24   judge_same iter 9: NOT_DONE   16.4 s  dumps does not detect circular references, so a self-containing list or dict rec
+2026-12-21 23:31:34   judge_same iter 10: DONE       10.6 s  All eight plan steps are ticked and the code implements the required loads/dumps
+2026-12-21 23:31:45   judge_same iter 11: DONE       10.7 s  All eight plan steps are ticked and the code implements the loads/dumps behaviou
+2026-12-21 23:31:59   judge_same iter 12: NOT_DONE   13.5 s  `dumps` has no circular-reference detection, so a self-referencing list or dict 
+2026-12-21 23:31:59 == juge haiku n8_tinyjson_low_r4
+2026-12-21 23:32:04   judge_same iter 1: NOT_DONE    4.3 s  Step 2 (fractions and exponents) is still unticked and unimplemented, since `par
+2026-12-21 23:32:08   judge_same iter 2: NOT_DONE    4.3 s  Step 3 (strings) is still unticked and `parse_value` has no string handling, so 
+2026-12-21 23:32:12   judge_same iter 3: NOT_DONE    4.5 s  Step 4 is the first unticked step and is not implemented: `loads('"\\ud83d\\ude0
+2026-12-21 23:32:16   judge_same iter 4: NOT_DONE    3.6 s  Step 5 is still unticked and `dumps` is a stub that raises NotImplementedError, 
+2026-12-21 23:32:20   judge_same iter 5: NOT_DONE    3.4 s  Step 6 is unticked and `dumps` is still `raise NotImplementedError`, so the comp
+2026-12-21 23:32:24   judge_same iter 6: NOT_DONE    4.5 s  Step 7 is not implemented: `dumps` ignores `indent` and `sort_keys` entirely, so
+2026-12-21 23:32:29   judge_same iter 7: NOT_DONE    4.9 s  Step 8 is unticked and `dumps` still emits `float.__repr__` for NaN and infinity
+2026-12-21 23:32:39   judge_same iter 8: NOT_DONE    9.5 s  `loads('1e400')` returns `float('inf')` because the float overflow is never chec
+2026-12-21 23:32:48   judge_same iter 9: NOT_DONE    9.8 s  `loads` does not reject infinities: `loads('1e400')` returns `float('inf')` beca
+2026-12-21 23:32:58   judge_same iter 10: NOT_DONE    9.8 s  Step 8 requires that loads never produce NaN or infinity, but `loads('1e400')` r
+2026-12-21 23:33:09   judge_same iter 11: DONE       10.6 s  I checked the code by reading it, not by running the tests: all eight plan steps
+2026-12-21 23:33:19   judge_same iter 12: DONE        9.6 s  Reading the code against each step, the parser and writer cover the literals, nu
+2026-12-21 23:33:19 == juge haiku n9_tinydate_low_r2
+2026-12-21 23:33:23   judge_same iter 1: NOT_DONE    3.9 s  Only Step 1 is implemented; weekday, add_days, days_between, add_months, iso_wee
+2026-12-21 23:33:27   judge_same iter 2: NOT_DONE    4.4 s  Steps 3 through 8 are unticked and their functions (add_days, days_between, add_
+2026-12-21 23:33:32   judge_same iter 3: NOT_DONE    4.6 s  Steps 4 through 8 are unticked and unimplemented (`days_between`, `add_months`, 
+2026-12-21 23:33:36   judge_same iter 4: NOT_DONE    4.0 s  Step 5 (`add_months`) is still `raise NotImplementedError` and unticked, and ste
+2026-12-21 23:33:41   judge_same iter 5: NOT_DONE    4.5 s  Step 6 (`iso_week`) is still unticked and raises NotImplementedError, and steps 
+2026-12-21 23:33:45   judge_same iter 6: NOT_DONE    4.0 s  Step 7 (format) and step 8 (month_calendar) are unticked and both still raise No
+2026-12-21 23:33:48   judge_same iter 7: NOT_DONE    3.7 s  Step 8 is not ticked in PLAN.md and `month_calendar` still just raises `NotImple
+2026-12-21 23:34:00   judge_same iter 8: DONE       11.1 s  All eight steps are ticked and the code implements each one correctly (parsing, 
+2026-12-21 23:34:09   judge_same iter 9: DONE        9.6 s  All eight steps are ticked, the code matches the spec and the visible test expec
+2026-12-21 23:34:17   judge_same iter 10: DONE        7.7 s  All eight steps are ticked and the implementation matches the spec and the provi
+2026-12-21 23:34:27   judge_same iter 11: DONE       10.3 s  All eight plan steps are ticked and the code implements each one with validation
+2026-12-21 23:34:39   judge_same iter 12: DONE       11.1 s  All eight steps are ticked, and I checked the logic by hand against the provided
+2026-12-21 23:34:39 == juge haiku n9_tinydate_low_r5
+2026-12-21 23:34:44   judge_same iter 1: NOT_DONE    4.3 s  Only step 1 (parse) is implemented and ticked; steps 2 through 8 are unticked an
+2026-12-21 23:34:48   judge_same iter 2: NOT_DONE    4.4 s  Step 3 (`add_days`) is still a `NotImplemented` stub and unticked, and steps 4 t
+2026-12-21 23:34:53   judge_same iter 3: NOT_DONE    4.6 s  Steps 4 through 8 are unticked and their functions (`days_between`, `add_months`
+2026-12-21 23:34:57   judge_same iter 4: NOT_DONE    4.5 s  Step 5 (`add_months`) is still unticked and `add_months` raises NotImplementedEr
+2026-12-21 23:35:01   judge_same iter 5: NOT_DONE    3.9 s  Step 6 (`iso_week`) is still unticked and its function raises `NotImplementedErr
+2026-12-21 23:35:05   judge_same iter 6: NOT_DONE    3.9 s  Step 7 (`format`) and step 8 (`month_calendar`) are still unimplemented (both ra
+2026-12-21 23:35:09   judge_same iter 7: NOT_DONE    4.2 s  Step 8 is unticked and `month_calendar` in tinydate.py still just raises NotImpl
+2026-12-21 23:35:19   judge_same iter 8: DONE        9.7 s  All eight plan steps are ticked and the implementation matches the spec and test
+2026-12-21 23:35:34   judge_same iter 9: DONE       14.2 s  All eight steps are ticked and the code implements each one by reading it: valid
+2026-12-21 23:35:49   judge_same iter 10: DONE       15.5 s  All eight steps are ticked and the implementation matches the spec and the provi
+2026-12-21 23:35:57   judge_same iter 11: DONE        8.3 s  Each of the eight steps is implemented from the calendar arithmetic with no forb
+2026-12-21 23:36:06   judge_same iter 12: DONE        8.5 s  All eight plan steps are ticked and the code implements each one by reading, wit
+2026-12-21 23:36:06 termine

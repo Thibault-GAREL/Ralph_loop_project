@@ -1,0 +1,6 @@
+{
+  "runs": 90,
+  "rules": "self+visible+hidden+judge+judge_same+combination+twice",
+  "combination": "visible+hidden+judge",
+  "judge_model": "Qwen/Qwen3.5-9B"
+}

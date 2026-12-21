@@ -1,0 +1,12 @@
+{
+  "task_id": "m5_cache",
+  "type": "multistep",
+  "rep": 4,
+  "agent_model": "haiku",
+  "agent_effort": "low",
+  "max_iterations": 10,
+  "same_judge": "haiku-low",
+  "handoff_max_chars": 500,
+  "judge_model": "Qwen/Qwen3.5-9B",
+  "combination": "visible+hidden+judge"
+}

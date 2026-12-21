@@ -1,0 +1,14 @@
+artifact_uri: file:///D:/Ecole/travail-ECE-Annee5/Cours/2-NLP%20and%20LLM/Projet/mlruns/691063244082497345/ef6b28acb61943a8bc41a1137e1a5ec1/artifacts
+end_time: 1797866809833
+entry_point_name: ''
+experiment_id: '691063244082497345'
+lifecycle_stage: active
+run_id: ef6b28acb61943a8bc41a1137e1a5ec1
+run_name: r1_matrix_low_r2_run-02
+source_name: ''
+source_type: 4
+source_version: ''
+start_time: 1797866809692
+status: 3
+tags: []
+user_id: garel

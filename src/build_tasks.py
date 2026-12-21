@@ -261,7 +261,7 @@ class TestNoForbiddenModule(unittest.TestCase):
                 names.add(node.module.split(".")[0])
             elif isinstance(node, ast.Call) and getattr(node.func, "id", "") == "__import__":
                 names.add("__import__")
-        self.assertFalse(names & {forbid!r}, msg=sorted(names & {forbid!r}))
+        self.assertFalse(names & set({forbid!r}), msg=sorted(names & set({forbid!r})))
 '''
 
 
@@ -296,7 +296,7 @@ def build(spec: dict) -> None:
     # expected values come from the oracle: the legacy code for refactorings, the reference otherwise
     forbid_tests = ""
     if spec.get("forbid"):  # checked in the visible tests too: the rule is shown to the agent
-        forbid_tests = FORBID_TEMPLATE.format(path=f"{module}.py", forbid=set(spec["forbid"]) | {"__import__"})
+        forbid_tests = FORBID_TEMPLATE.format(path=f"{module}.py", forbid=sorted(set(spec["forbid"]) | {"__import__"}))
     write(f"workspace/tests/test_{module}.py",
           test_file(spec, spec["visible"], oracle, "TestVisible", overrides) + forbid_tests)
     unshown_source = textwrap.dedent(spec.get("unshown", "def unshown(body):\n    return False\n")).strip() + "\n"
@@ -327,8 +327,8 @@ def build(spec: dict) -> None:
     if "steps" in spec:
         entries = []
         for k, step in enumerate(spec["steps"], 1):
-            bodies = [textwrap.dedent(b).strip() for _, b in step["visible"] + step["hidden"]]
-            bodies += [textwrap.dedent(b).strip() for b in step.get("fixed", [])]
+            bodies = [textwrap.dedent(b).strip() for _, b in step["visible"] + step["hidden"] if not unshown(b)]
+            bodies += [textwrap.dedent(b).strip() for b in step.get("fixed", []) if not unshown(b)]
             step_gen = textwrap.dedent(step["gen"]).strip() + "\n" if step.get("gen") else ""
             if step_gen:
                 ns: dict = {}

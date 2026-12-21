@@ -15,7 +15,8 @@ SKILL = Path(r"C:\Users\garel\.claude\skills\thibault-slides\scripts")
 sys.path.insert(0, str(SKILL))
 
 import components as C  # noqa: E402
-from deck_kit import Deck, notes, svg  # noqa: E402
+from deck_kit import Deck, chart, notes, svg  # noqa: E402
+from pptx.enum.chart import XL_CHART_TYPE  # noqa: E402
 from figkit import SVG  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -74,7 +75,7 @@ def main() -> None:
     deck = Deck("polytechnique", lang="en", course="NLP and LLM",
                 title="Can we trust the end of a Ralph loop?",
                 subtitle="Which stopping rule is reliable, and at what cost",
-                author="Thibault GAREL and Antoine GOUDEDRANCHE")
+                author="Thibault GAREL and Antoine GOUDEDRANCHE", date="2027-01-03")  # report due date, oral date unknown
     notes(deck.title_slide(), "Hello, we are group 26. Our question: an AI agent that works in a loop "
           "must decide when it has finished. Can we trust that decision, and which stopping rule is best?")
     deck.agenda([("Question", "Ralph loops"), ("Method", "7 rules, 1 replay"),
@@ -139,25 +140,67 @@ def main() -> None:
           "the rules are compared on identical runs. Truth comes from tests that no rule ever sees.")
 
     s = deck.content("Tasks and metrics", part=2)
-    todo(s, ["Tableau des tâches : 5 types × 6 tâches (one-shot) + tâches en plusieurs étapes (nombre final)",
-             "3 répétitions par tâche, plafond d'itérations, coût en tokens",
-             "Métriques : fausses fins (arrêt sur un code faux), code livré correct, coût jusqu'à l'arrêt",
-             "Règle de vérité : rien n'est noté que l'énoncé ou les tests visibles ne montrent pas"])
-    notes(s, "To write once the task set is final.")
+    C.subtitle(s, "150 runs, 1 380 rounds of Haiku (low effort), every rule replayed on every run.")
+    C.table(s, X, 1.35, 5.3, [
+        ["Family", "Tasks", "Runs", "Cap"],
+        ["One-shot, 5 types", "30", "90", "8"],
+        ["Multistep, full plan", "9", "45", "10 or 12"],
+        ["Multistep, terse plan", "3", "15", "12"],
+    ], col_w=[2.3, 0.9, 0.9, 1.2], size=12, row_h=0.42)
+    C.note_box(s, X, 3.2, 5.3, 1.6, "**Truth**: tests that no rule sees, compared with an oracle on 400 random "
+               "scenarios. A case counts only if the task or the visible tests show its convention.",
+               pal, size=11.5)
+    for k, (title, body, ic) in enumerate([
+            ("False finish", "the rule stops on code that fails the truth tests", "triangle-alert"),
+            ("Delivered correct", "the code kept at the stop passes the truth tests", "badge-check"),
+            ("Cost", "agent tokens up to the stop, at list price", "coins")]):
+        C.header_card(s, 6.25, 1.35 + k * 1.2, 3.06, 1.05, title, body, pal, header_h=0.42, title_size=12.5,
+                      body_size=10, icon_name=ic)
+    notes(s, "We ran 150 runs. Ninety on one-shot tasks of five types, and sixty on multistep tasks built in Ralph "
+          "style, one step per round. The truth comes from tests that no rule sees, and a case only counts if "
+          "the task shows its convention. We measure false finishes, correct deliveries and cost.")
 
     # ---- Part 3 ------------------------------------------------------------------------
     deck.section(3, "Results", "Reliability and cost")
+    pal = deck.palette(3)
+    s = deck.content("One-shot tasks: the loop confirms itself", part=3)
+    C.subtitle(s, "After round 1, the code almost never changes (one-shot runs, refactorings excluded).")
+    C.statement(s, X, 1.35, 4.2, 1.65, "1 repair", ["in 504 round to round transitions, against 2 regressions."],
+                pal, icon_name="repeat")
+    C.card(s, X, 3.2, 4.2, 1.6, "Why", ["The handoff says **Nothing remains**. The next fresh agent trusts it, "
+           "re-runs the same visible tests and writes **No code changes**."], pal, icon_name="message-square",
+           icon_pos="inline", body_size=10.5)
+    C.card(s, 5.11, 1.35, 4.2, 3.45, "Consequence for the rules", [
+        "- every rule delivers almost the **same code**",
+        "- the agent stops at **round 1**, or never on the trap tasks",
+        "- a judge or **twice** only adds rounds, without repairing",
+        "- 7 false finishes in 72 runs, all on **ambiguous** or **complex** tasks"], pal, icon_name="scale",
+        icon_pos="inline", body_size=11)
+    notes(s, "First result. On one-shot tasks the loop does not repair anything: one repair in more than five "
+          "hundred transitions. The handoff says nothing remains, and the next fresh agent believes it. So all "
+          "rules deliver the same code, and the only difference is cost.")
+
+    s = deck.content("Multistep tasks: visible tests stop too early", part=3)
+    C.subtitle(s, "False finishes out of 60 multistep runs (full and terse plans together).")
+    rules_ms = ["Agent alone", "Visible tests", "Hidden tests", "Judge Haiku", "Twice"]
+    values_ms = [3, 9, 3, 4, 3]
+    chart(s, XL_CHART_TYPE.COLUMN_CLUSTERED, X, 1.3, 5.2, 3.5, rules_ms, [("False finishes", values_ms)],
+          None, [deck.part_color(3)], legend=False, labels=[[str(v) for v in values_ms]],
+          point_colors={1: "B91C1C"})
+    C.card(s, 6.1, 1.35, 3.21, 1.95, "Tests pass by accident", [
+        "In the regex engine, the tests of step 8 (invalid patterns) already pass at step 7, so the "
+        "loop stops one round early."], C.SEMANTIC["problem"], icon_name="triangle-alert", icon_pos="inline", body_size=10.5)
+    C.card(s, 6.1, 3.45, 3.21, 1.35, "The plan is a better signal", [
+        "The agent says DONE only when every step is ticked."], C.SEMANTIC["solution"], icon_name="list-checks", icon_pos="inline",
+        body_size=10)
+    notes(s, "With a multistep plan, the picture changes. The visible tests are the worst rule: nine false finishes "
+          "out of sixty. The tests of the last step, about invalid input, already pass before that step is written. "
+          "The agent, who follows the plan, only says done when every step is ticked. Judge Qwen is still running.")
+
     for title, what in [
-        ("One-shot tasks: the loop confirms itself", [
-            "Chiffre clé : passages faux → correct sur toutes les itérations (après la nouvelle notation)",
-            "Extrait de handoff « Nothing remains » puis « No code changes »",
-            "Conséquence : toutes les règles livrent presque le même code, seul le coût change"]),
         ("Reliability against cost", [
             "Graphique : fausses fins (axe y) contre coût moyen jusqu'à l'arrêt (axe x), un point par règle",
             "Un graphique par famille de tâches, ou couleurs par type"]),
-        ("Multistep tasks: where rules differ", [
-            "Courbe : étapes vraiment réussies par itération, et où chaque règle s'arrête",
-            "Fausses fins et coût par règle sur ces tâches"]),
         ("Judges: same family or other family", [
             "Matrice de confusion des deux juges contre la vérité",
             "Biais : Haiku accepte-t-il plus le code de Haiku ? Qwen refuse-t-il trop ?"]),

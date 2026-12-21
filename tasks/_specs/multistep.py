@@ -1141,3 +1141,77 @@ def gen(rng):
         "d = _date(date)\n    return (d.year, (d.timetuple().tm_yday + _date((d.year, 1, 1)).weekday() - 1) // 7 + 1, d.weekday() + 1)")]},
     rubric="Done means every step of PLAN.md works, earlier steps included, as checked against the reference on random dates, and the module imports no date module.",
 ))
+
+
+# =======================================================================================
+# Terse plans (n7-n9): the SAME tasks as m7-m9 (reference, oracle, tests, generator), but each
+# step is one line and the details are given by reference to the Python module the agent
+# knows but may not import. Only the level of detail of the plan changes: a controlled test
+# of "an incomplete plan causes false finishes".
+# =======================================================================================
+def _terse(full_id, new_id, intro, step_lines, invalid_text=None, unshown=None):
+    full = next(s for s in SPECS if s["id"] == full_id)
+    steps = []
+    for k, (step, line) in enumerate(zip(full["steps"], step_lines)):
+        text = invalid_text if (invalid_text and k == len(step_lines) - 1) else line
+        steps.append({**step, "text": text})
+    extra = {"unshown": unshown} if unshown else {}
+    return {**full, **extra, "id": new_id, "type": "multistep_terse", "intro": intro, "steps": steps,
+            "title": full["title"].replace("built in eight steps", "terse plan in eight steps"),
+            "why": f"Same task as {full_id}, but the plan gives one line per step and points to the Python module for the details."}
+
+
+SPECS.append(_terse("m7_tinyre", "n7_tinyre",
+    "We build `tinyre.py` step by step. The full plan is in `PLAN.md`. Do not import `re` or any other regular "
+    "expression module (a test checks it): the point is to write the logic. For everything the plan does not say, "
+    "the engine behaves like Python's `re` on this subset of the syntax: `match(pattern, text)` is "
+    "`re.fullmatch(pattern, text) is not None` and `search(pattern, text)` is the `.span()` of `re.search(pattern, text)`, "
+    "or `None`. Texts are ASCII without newlines. In the tests, a repeated group never matches the empty string.",
+    ["`match` with literals, `.` and a `\\` before a metacharacter.",
+     "`*`, `+` and `?`.",
+     "Classes `[...]` and `[^...]` with ranges, and `\\d`, `\\w`, `\\s`, `\\D`, `\\W`, `\\S`, ASCII only.",
+     "Groups `( ... )` and alternation `|`.",
+     "Counts `{m}`, `{m,}` and `{m,n}`.",
+     "`search`.",
+     "Anchors `^` and `$`.",
+     ""],
+    invalid_text=r'''
+Both functions raise `ValueError` for a pattern or text that is not a `str` and for an invalid pattern. This subset is stricter than `re`: a pattern is invalid when it has unbalanced parentheses, an unterminated or empty class, a `[` or an unescaped `-` inside a class that is not part of a range, a range `x-y` with `x > y`, a `\` at the end, an escape other than a metacharacter or `dwsDWS` (inside a class: `\]`, `\[`, `\\`, `\-`, `\^` or `dwsDWS`), an unescaped `]` or `}` outside a class, a `{` that does not start a count with `m <= n`, or a quantifier with nothing to repeat (at the start of the pattern, of a group or of an alternative, after `^` or `$`, or right after another quantifier).
+'''))
+
+SPECS.append(_terse("m8_tinyjson", "n8_tinyjson",
+    "We build `tinyjson.py` step by step. The full plan is in `PLAN.md`. Do not import `json`, `ast` or any other "
+    "parsing module (a test checks it): the point is to write the logic. For everything the plan does not say, "
+    "`loads(text)` behaves like `json.loads(text)` and `dumps(value, indent=None, sort_keys=False)` like "
+    "`json.dumps(value, indent=indent, sort_keys=sort_keys, ensure_ascii=True, allow_nan=False)`, with these "
+    "differences: every reading error is a plain `ValueError`, `text` must be a `str`, `NaN` and the infinities are "
+    "rejected by `loads`, dict keys that are not `str` raise `TypeError`, and an `indent` that is not an `int >= 0` "
+    "(or is a `bool`) raises `ValueError` before anything else.",
+    ["`loads`: `true`, `false`, `null` and integers.",
+     "`loads`: fractions and exponents.",
+     "`loads`: strings and their escapes.",
+     "`loads`: surrogate pairs in `\\u` escapes.",
+     "`loads`: arrays and objects.",
+     "`dumps` without indent.",
+     "`dumps` with `indent` and `sort_keys`.",
+     "No NaN or infinity, in `loads` and in `dumps`."],
+    # the terse plan says `text` must be a str but not which error a bytes text raises (json.loads accepts bytes)
+    unshown=r'''
+def unshown(body):
+    return "loads(b'" in body
+'''))
+
+SPECS.append(_terse("m9_tinydate", "n9_tinydate",
+    "We build `tinydate.py` step by step. The full plan is in `PLAN.md`. Do not import `datetime`, `calendar`, `time` "
+    "or any other date module (a test checks it): the point is to write the logic. A date is a tuple "
+    "`(year, month, day)` of `int` (not `bool`) in the proleptic Gregorian calendar, from `(1, 1, 1)` to "
+    "`(9999, 12, 31)`. Every function raises `ValueError` for an invalid argument or a result out of range. "
+    "For everything the plan does not say, behave like Python's `datetime` and `calendar`.",
+    ["`parse(text)` reads `\"YYYY-MM-DD\"` (exactly that shape, ASCII digits).",
+     "`weekday(date)`, Monday is 0.",
+     "`add_days(date, n)`.",
+     "`days_between(a, b)`, that is `b - a` in days.",
+     "`add_months(date, n)`, the day is clamped to the last day of the new month.",
+     "`iso_week(date)` returns the ISO 8601 `(year, week, weekday)`.",
+     "`format(date, pattern)` with `%Y` (4 digits), `%m`, `%d`, `%j`, `%a`, `%A`, `%b`, `%B` (English names), `%u`, `%V`, `%G` and `%%`, like `strftime`, any other directive or a lone `%` is invalid.",
+     "`month_calendar(year, month)` like `calendar.monthcalendar`."]))

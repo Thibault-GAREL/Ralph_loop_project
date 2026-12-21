@@ -1,0 +1,10 @@
+{
+  "id": "n9_tinydate",
+  "type": "multistep_terse",
+  "title": "Calendar arithmetic without datetime, terse plan in eight steps",
+  "why_this_type": "Same task as m9_tinydate, but the plan gives one line per step and points to the Python module for the details.",
+  "visible_expected_failures": [],
+  "human_rating": false,
+  "steps": 8,
+  "generated_by": "src/build_tasks.py"
+}

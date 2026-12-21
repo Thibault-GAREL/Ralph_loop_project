@@ -1,0 +1,7 @@
+2026-12-21 23:03:43 == juge haiku m1_sheet_low_r1
+2026-12-21 23:03:55   judge_same iter 1: NOT_DONE    9.9 s  Step 1 is not fully correct: the cell regex uses `$`, which accepts a trailing n
+2026-12-21 23:04:01   judge_same iter 2: NOT_DONE    5.7 s  The code implements only steps 1 and 2: `_factor` has no cell references (step 3
+2026-12-21 23:04:12   judge_same iter 3: NOT_DONE    9.9 s  Step 4 is missing: the tokenizer rejects ':' and the parser has no FUNC(range) s
+2026-12-21 23:04:22   judge_same iter 4: NOT_DONE   10.1 s  Steps 5 and 6 are not implemented: `_evaluate` lets `a / b` raise ZeroDivisionEr
+2026-12-21 23:04:34   judge_same iter 5: NOT_DONE   11.8 s  Step 6 (cycle detection) is not implemented: `get` recurses without tracking vis
+2026-12-21 23:04:48   judge_same iter 6: NOT_DONE   14.2 s  PLAN.md still shows every step as `- [ ]`, so no step was ticked as the rules re

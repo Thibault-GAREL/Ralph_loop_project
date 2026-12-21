@@ -97,10 +97,23 @@ def tests_note(code_dir: Path, task_dir: Path) -> str:
     return "```diff\n" + "\n".join(diffs)[:MAX_FILE_CHARS] + "\n```"
 
 
+def task_text(task_dir: Path, code_dir: Path) -> str:
+    """The task as the agent got it. A multistep task also shows PLAN.md, which holds the
+    specification, as a reviewer finds it in the repository at that iteration (ticks included:
+    they are the agent's claims, the judge checks them against the code)."""
+    text = (task_dir / "PROMPT.md").read_text(encoding="utf-8").strip()
+    original = task_dir / "workspace" / "PLAN.md"
+    if original.exists():
+        current = code_dir / "PLAN.md"
+        plan = current if current.exists() else original
+        text += "\n\n## PLAN.md\n\n" + plan.read_text(encoding="utf-8", errors="replace").replace("\r\n", "\n").strip()[:MAX_FILE_CHARS]
+    return text
+
+
 def build_prompt(code_dir: Path, task_dir: Path) -> str:
     visible = task_dir / "workspace" / "tests"
     return JUDGE_PROMPT.format(
-        task=(task_dir / "PROMPT.md").read_text(encoding="utf-8").strip(),
+        task=task_text(task_dir, code_dir),
         visible_tests=show(visible, python_files(visible, skip_tests=False)),
         sources=show(code_dir, python_files(code_dir, skip_tests=True)),
         tests_note=tests_note(code_dir, task_dir),
@@ -207,6 +220,15 @@ def export_prompts() -> None:
             subprocess.run(["git", "-C", str(workspace), "checkout", "-q", "-f", f"iter-{record['iter']:02d}"],
                            check=True)
             items.append({"run_id": run_dir.name, "iter": record["iter"], "prompt": build_prompt(workspace, task_dir)})
+    # Qwen decodes greedily: the same prompt always gets the same verdict. Iterations whose prompt is
+    # identical (the code did not change) are sent once, the verdict is copied back at import.
+    unique: dict[str, dict] = {}
+    copies: dict[str, list] = {}
+    for item in items:
+        first = unique.setdefault(item["prompt"], item)
+        copies.setdefault(f"{first['run_id']}|{first['iter']}", []).append([item["run_id"], item["iter"]])
+    total = len(items)
+    items = list(unique.values())
     KAGGLE_INPUT.mkdir(exist_ok=True)
     chunks, current, size = [], [], 0
     for item in items:
@@ -223,9 +245,12 @@ def export_prompts() -> None:
         name = f"judge_prompts_{k:02d}.json"
         (KAGGLE_INPUT / name).write_text(json.dumps(chunk), encoding="utf-8")
         names.append(name)
-    (KAGGLE_INPUT / "manifest.json").write_text(json.dumps({"files": names, "count": len(items)}), encoding="utf-8")
+    (KAGGLE_INPUT / "manifest.json").write_text(json.dumps({"files": names, "count": len(items), "iterations": total}),
+                                                encoding="utf-8")
+    (ROOT / "outputs" / "results" / "judge_copies.json").write_text(json.dumps(copies), encoding="utf-8")
     runs = sorted({i["run_id"] for i in items})
-    print(f"{len(items)} prompts from {len(runs)} runs in {len(names)} file(s) under {KAGGLE_INPUT}")
+    print(f"{len(items)} prompts from {len(runs)} runs in {len(names)} file(s) under {KAGGLE_INPUT} "
+          f"({total} iterations, identical prompts sent once)")
 
 
 def import_verdicts() -> None:
@@ -240,12 +265,19 @@ def import_verdicts() -> None:
     if wrong:  # e.g. the 0.8B smoke test: never import a verdict from another model
         print(f"{files[-1]} comes from {sorted(wrong)}, not {config.JUDGE_MODEL}: nothing imported")
         return
+    copies_path = ROOT / "outputs" / "results" / "judge_copies.json"
+    copies = json.loads(copies_path.read_text(encoding="utf-8")) if copies_path.exists() else {}
     by_run: dict[str, list[dict]] = {}
     for row in rows:
         if row["verdict"] == "UNPARSED":  # "reason" then holds the start of the raw answer
             row["verdict"], _ = parse_verdict(row["reason"])
             row["done"], row["recovered"] = row["verdict"] == "DONE", True
-        by_run.setdefault(row.pop("run_id"), []).append(row)
+        source = (row.pop("run_id"), row["iter"])
+        for run_id, i in copies.get(f"{source[0]}|{source[1]}", [list(source)]):
+            copy = {**row, "iter": i}
+            if (run_id, i) != source:
+                copy["copied_from"] = f"{source[0]} iter {source[1]}"
+            by_run.setdefault(run_id, []).append(copy)
     for run_id, items in by_run.items():
         run_dir = config.RUNS_DIR / run_id
         items.sort(key=lambda r: r["iter"])

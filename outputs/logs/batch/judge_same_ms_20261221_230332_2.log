@@ -1,0 +1,8 @@
+2026-12-21 23:03:43 == juge haiku m1_sheet_low_r3
+2026-12-21 23:03:52   judge_same iter 1: NOT_DONE    6.1 s  The code implements only Step 1: formulas, cell references, range functions, err
+2026-12-21 23:03:58   judge_same iter 2: NOT_DONE    5.5 s  Steps 3 to 6 are missing: the tokenizer rejects cell references, so `=A1 + 3 * a
+2026-12-21 23:04:03   judge_same iter 3: NOT_DONE    5.3 s  The code implements only steps 1-3: there are no SUM/MIN/MAX/AVG functions or ra
+2026-12-21 23:04:09   judge_same iter 4: NOT_DONE    5.0 s  Step 6 (cycle detection) is not implemented: `_evaluate` has no cycle check, so 
+2026-12-21 23:04:18   judge_same iter 5: NOT_DONE    9.5 s  Step 6 (cycles) is not implemented: `get` recurses with no cycle detection, so `
+2026-12-21 23:04:34   judge_same iter 6: NOT_DONE   15.0 s  PLAN.md is not shown as ticked for any step, though the project is only complete
+2026-12-21 23:05:04   judge_same iter 7: DONE       29.9 s  I traced the code by reading it (I did not run the tests), and all six steps app
