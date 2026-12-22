@@ -1,25 +1,27 @@
 """Run a project's training on a free Kaggle GPU and bring the run back home.
 
-Skill thibault-kaggle. Claude copies this file to <project>/kaggle/kaggle_tools.py.
+Skill thibault-kaggle. Claude copies this file to <project>/src/kaggle/kaggle_tools.py.
 Everything Kaggle lives in that one folder, run every command from the project root:
 
-    kaggle/
+    src/kaggle/
+    |-- __init__.py           empty, so that src.kaggle.kaggle_session imports
     |-- kaggle_tools.py       this file
+    |-- kaggle_session.py     imported by the training script
     |-- kernel-metadata.json  the private kernel (versioned)
     |-- shipped/              data files sent with the code (versioned, bundled like code)
     `-- build/                bundle, push state and download cache (gitignored)
 
-    python kaggle/kaggle_tools.py init                   kaggle/kernel-metadata.json
-    python kaggle/kaggle_tools.py quota                         weekly GPU quota left, reset time
-    python kaggle/kaggle_tools.py estimate --epochs 30 --epoch-s 40
-    python kaggle/kaggle_tools.py push [--hours 3] [--resume] [--cpu] [--entry src/train.py] [-- args]
-    python kaggle/kaggle_tools.py status                        state of the last push, quota spent
-    python kaggle/kaggle_tools.py wait                          polls until the version ends
-    python kaggle/kaggle_tools.py fetch [--with-checkpoints]    outputs/ and mlruns/ merged locally
-    python kaggle/kaggle_tools.py rescue                        crashed version (ERROR) -> private dataset
+    python src/kaggle/kaggle_tools.py init               src/kaggle/kernel-metadata.json
+    python src/kaggle/kaggle_tools.py quota                         weekly GPU quota left, reset time
+    python src/kaggle/kaggle_tools.py estimate --epochs 30 --epoch-s 40
+    python src/kaggle/kaggle_tools.py push [--hours 3] [--resume] [--cpu] [--entry src/train.py] [-- args]
+    python src/kaggle/kaggle_tools.py status                        state of the last push, quota spent
+    python src/kaggle/kaggle_tools.py wait                          polls until the version ends
+    python src/kaggle/kaggle_tools.py fetch [--with-checkpoints]    outputs/ and mlruns/ merged locally
+    python src/kaggle/kaggle_tools.py rescue                        crashed version (ERROR) -> private dataset
 
 Kaggle only runs one code file, so push zips the project's code into a small
-bootstrap (kaggle/build/kernel.py). On Kaggle the bootstrap unpacks it into
+bootstrap (src/kaggle/build/kernel.py). On Kaggle the bootstrap unpacks it into
 /kaggle/working, carries the previous version's outputs/ and mlruns/ over when
 resuming, installs MLflow if missing, sets the deadline, then runs the entry script.
 """
@@ -49,8 +51,8 @@ if importlib.util.find_spec("kaggle") is None:
         sys.exit("kaggle introuvable : activer pytorch_py312, qui a le paquet kaggle")
     sys.exit(subprocess.call([str(python), __file__, *sys.argv[1:]]))
 
-KAGGLE_DIR = Path(__file__).resolve().parent     # <project>/kaggle, passed to kaggle kernels push -p
-ROOT = KAGGLE_DIR.parent                         # the project, whose code is bundled
+KAGGLE_DIR = Path(__file__).resolve().parent     # <project>/src/kaggle, passed to kaggle kernels push -p
+ROOT = KAGGLE_DIR.parent.parent                  # the project, whose code is bundled
 METADATA = KAGGLE_DIR / "kernel-metadata.json"
 BUILD = KAGGLE_DIR / "build"                     # code_file "build/kernel.py" is relative to KAGGLE_DIR
 BUNDLE = BUILD / "kernel.py"
@@ -86,9 +88,10 @@ def api():
 
 def metadata() -> dict:
     if not METADATA.is_file():
-        if (ROOT / "kernel-metadata.json").is_file():
-            sys.exit("ancienne disposition : deplacer kernel-metadata.json et build/ dans kaggle/")
-        sys.exit("kaggle/kernel-metadata.json absent : lancer d'abord  python kaggle/kaggle_tools.py init")
+        for old in (ROOT / "kernel-metadata.json", ROOT / "kaggle" / "kernel-metadata.json"):
+            if old.is_file():
+                sys.exit(f"ancienne disposition : deplacer {old.parent.name}/kernel-metadata.json et build/ dans src/kaggle/")
+        sys.exit("src/kaggle/kernel-metadata.json absent : lancer d'abord  python src/kaggle/kaggle_tools.py init")
     return json.loads(METADATA.read_text(encoding="utf-8"))
 
 
@@ -158,11 +161,12 @@ def cmd_init(args: argparse.Namespace) -> None:
     METADATA.write_text(json.dumps(data, indent=2) + "\n", encoding="utf-8")
     print(f"cree : {METADATA} (kernel {data['id']}, prive)")
     (KAGGLE_DIR / "shipped").mkdir(exist_ok=True)
+    (KAGGLE_DIR / "__init__.py").touch()
     gitignore = ROOT / ".gitignore"
-    if gitignore.is_file() and "kaggle/build/" not in gitignore.read_text(encoding="utf-8"):
+    if gitignore.is_file() and "src/kaggle/build/" not in gitignore.read_text(encoding="utf-8"):
         with gitignore.open("a", encoding="utf-8") as fh:
-            fh.write("\n# Kaggle bundle, push state and download cache (skill thibault-kaggle)\nkaggle/build/\n")
-        print("ajoute : kaggle/build/ dans .gitignore")
+            fh.write("\n# Kaggle bundle, push state and download cache (skill thibault-kaggle)\nsrc/kaggle/build/\n")
+        print("ajoute : src/kaggle/build/ dans .gitignore")
 
 
 def cmd_quota(args: argparse.Namespace) -> None:
@@ -292,7 +296,7 @@ def cmd_push(args: argparse.Namespace) -> None:
             print(f"reprise depuis le dataset de secours {rescued}")
         else:
             sys.exit(f"reprise impossible : la derniere version est en {status}, et Kaggle n'accepte en "
-                     "entree que les versions COMPLETE. Lancer d'abord  python kaggle/kaggle_tools.py rescue")
+                     "entree que les versions COMPLETE. Lancer d'abord  python src/kaggle/kaggle_tools.py rescue")
 
     build(args.entry or default_entry(), args.train_args, hours, args.resume, args.pip)
     meta.update(
@@ -405,7 +409,7 @@ def cmd_fetch(args: argparse.Namespace) -> None:
     kid = kernel_id()
     status = kernel_status(kid)
     if status not in TERMINAL:
-        sys.exit(f"{kid} est en {status}, attendre la fin (python kaggle/kaggle_tools.py wait)")
+        sys.exit(f"{kid} est en {status}, attendre la fin (python src/kaggle/kaggle_tools.py wait)")
     files, console = list_output(kid)
     staging = BUILD / "kaggle_output"
     if staging.exists():
@@ -451,7 +455,7 @@ def cmd_fetch(args: argparse.Namespace) -> None:
     state = load_state()
     print(f"version  : {status}, script : {kaggle_status}")
     if status != "COMPLETE":
-        print("reprise  : version non reutilisable, lancer  python kaggle/kaggle_tools.py rescue  puis  push --resume")
+        print("reprise  : version non reutilisable, lancer  python src/kaggle/kaggle_tools.py rescue  puis  push --resume")
     print(f"fichiers : {got} telecharges, {skipped} deja presents")
     for run_dir in new_runs:
         print(f"run      : {run_dir}")
@@ -482,7 +486,7 @@ def cmd_rescue(args: argparse.Namespace) -> None:
     if status == "COMPLETE":
         sys.exit("derniere version COMPLETE : pas besoin de secours, push --resume suffit")
     if status not in TERMINAL:
-        sys.exit(f"{kid} est en {status}, attendre la fin (python kaggle/kaggle_tools.py wait)")
+        sys.exit(f"{kid} est en {status}, attendre la fin (python src/kaggle/kaggle_tools.py wait)")
 
     stage = BUILD / "rescue"
     if stage.exists():
@@ -524,7 +528,7 @@ def cmd_rescue(args: argparse.Namespace) -> None:
     state = load_state()
     state["rescue_dataset"] = dataset
     save_state(state)
-    print(f"pret     : dataset prive {dataset}. Suite : python kaggle/kaggle_tools.py push --resume -- <args>")
+    print(f"pret     : dataset prive {dataset}. Suite : python src/kaggle/kaggle_tools.py push --resume -- <args>")
 
 
 def _meta_value(meta: Path, key: str) -> str | None:

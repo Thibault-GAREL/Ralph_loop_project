@@ -2,7 +2,7 @@
 
 import json
 
-from src import ralph
+from src.raspberry import ralph
 
 
 def test_resume_drops_half_done_iteration(tmp_path, monkeypatch):

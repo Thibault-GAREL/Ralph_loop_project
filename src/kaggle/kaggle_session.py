@@ -1,10 +1,10 @@
 """Checkpoints, time budget and stall watchdog for a training that may run on Kaggle.
 
-Skill thibault-kaggle. Claude copies this file to <project>/src/kaggle_session.py,
-next to run_logger.py (skill thibault-logging). Stdlib only, torch is imported lazily.
+Skill thibault-kaggle. Claude copies this file to <project>/src/kaggle/kaggle_session.py,
+next to kaggle_tools.py (run_logger.py stays in src/, skill thibault-logging). Stdlib only, torch is imported lazily.
 Locally it only saves and reloads checkpoints, so the same script runs everywhere.
 
-    from src.kaggle_session import KaggleSession
+    from src.kaggle.kaggle_session import KaggleSession
     from src.run_logger import RunLogger
 
     ks = KaggleSession(resume=args.resume)

@@ -31,11 +31,11 @@ Each iteration is one fresh agent call. Only the files and a short handoff survi
 <summary>📂 <b>Show the file tree</b></summary>
 
 ```bash
-├── src/                 # loop runner (ralph.py), rules, scoring, judges, task builder
+├── src/                 # rules, scoring, judges, task builder
+│   ├── raspberry/       # loop runner (ralph.py) and the scripts that push to and pull from the Pi
+│   └── kaggle/          # Kaggle tool, kernel metadata, prompts shipped to the judge
 ├── tasks/               # the benchmark tasks (prompt, workspace, hidden and scoring tests, mutants)
 ├── tests/               # unit tests
-├── scripts/             # push to and pull from the Raspberry Pi, batch scoring
-├── kaggle/              # Kaggle tool, kernel metadata, prompts shipped to the judge
 ├── data/annotation/     # blind human rating sheets
 ├── outputs/             # runs pulled from the Pi, logs, results
 ├── mlruns/              # MLflow store

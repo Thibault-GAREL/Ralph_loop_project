@@ -45,7 +45,7 @@ data/3-external/*
 #   outputs/models/**/checkpoints/
 
 # Kaggle (skill thibault-kaggle): bundle, push state and download cache
-kaggle/build/
+src/kaggle/build/
 
 # Environment
 .env

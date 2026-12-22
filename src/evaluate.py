@@ -1,6 +1,6 @@
 """Evaluate pulled Ralph runs: score, judge, replay the stopping rules, log to MLflow.
 
-For each run folder in outputs/runs/ (pulled from the Pi by scripts/pi_pull.sh):
+For each run folder in outputs/runs/ (pulled from the Pi by src/raspberry/pi_pull.sh):
     1. scores.jsonl  : visible, hidden and scoring tests at every iteration (src.score)
     2. judge.jsonl   : the cross-family judge at every iteration (src.judge), if reachable
     3. outcomes.json : what each stopping rule would have delivered (src.rules)

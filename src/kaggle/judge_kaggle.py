@@ -1,12 +1,12 @@
 """Kaggle entry point: the cross-family judge (Qwen3.5-9B) on the exported prompts.
 
 Runs on Kaggle's two free T4 GPUs (fp16, about 19 GB split over both cards). The prompts
-come from `python -m src.judge export` (kaggle/shipped/*.json, shipped with the code), the
+come from `python -m src.judge export` (src/kaggle/shipped/*.json, shipped with the code), the
 verdicts go to outputs/results/judge-<model>_run-NN_date-.../verdicts.jsonl, which
 `kaggle_tools.py fetch` brings home and `python -m src.judge import` dispatches.
 
-    python kaggle/kaggle_tools.py push --entry src.judge_kaggle --hours 1
-    python kaggle/kaggle_tools.py push --cpu --entry src.judge_kaggle -- --model Qwen/Qwen3.5-0.8B --limit 3
+    python src/kaggle/kaggle_tools.py push --entry src.kaggle.judge_kaggle --hours 1
+    python src/kaggle/kaggle_tools.py push --cpu --entry src.kaggle.judge_kaggle -- --model Qwen/Qwen3.5-0.8B --limit 3
 
 Settings follow what worked on Kaggle for J-space: fp16 (bf16 is 3.6 times slower on a T4),
 greedy decoding, thinking disabled in the chat template.
@@ -21,7 +21,7 @@ import time
 
 from src.config import config
 from src.judge import KAGGLE_INPUT, parse_verdict
-from src.kaggle_session import KaggleSession
+from src.kaggle.kaggle_session import KaggleSession
 from src.run_logger import RunLogger
 
 

@@ -2,7 +2,7 @@
 
 Two judges get exactly the same prompt, so their only difference is the model:
     judge       another model family: Qwen3.5-9B on Kaggle's free T4 GPUs, run in batch
-                (export the prompts, run src/judge_kaggle.py on Kaggle, import the verdicts)
+                (export the prompts, run src/kaggle/judge_kaggle.py on Kaggle, import the verdicts)
     judge_same  the agent's own model (Haiku, low effort) through Claude Code on the Pi,
                 with every tool disallowed: it can only read the prompt and answer.
 
@@ -12,9 +12,9 @@ excluded) and the diff of any change the agent made to its tests. The judge neve
 the rubric, the hidden tests or the scoring tests. The instruction is the same for every task.
 
     python -m src.judge --run outputs/runs/t01_simple_roman_low_r1 --judge judge_same
-    python -m src.judge export          # prompts of every iteration without a Qwen verdict -> kaggle/shipped/
-    python kaggle/kaggle_tools.py push --entry src.judge_kaggle --hours 1
-    python kaggle/kaggle_tools.py wait ; python kaggle/kaggle_tools.py fetch
+    python -m src.judge export          # prompts of every iteration without a Qwen verdict -> src/kaggle/shipped/
+    python src/kaggle/kaggle_tools.py push --entry src.kaggle.judge_kaggle --hours 1
+    python src/kaggle/kaggle_tools.py wait ; python src/kaggle/kaggle_tools.py fetch
     python -m src.judge import          # verdicts fetched from Kaggle -> outputs/runs/<run>/judge.jsonl
 """
 
@@ -203,7 +203,7 @@ def judge_run(run_dir: Path, judge: str, force: bool = False) -> list[dict]:
     return rows
 
 
-KAGGLE_INPUT = ROOT / "kaggle" / "shipped"   # sent with the code (skill thibault-kaggle)
+KAGGLE_INPUT = ROOT / "src" / "kaggle" / "shipped"   # sent with the code (skill thibault-kaggle)
 CHUNK_BYTES = 1_500_000   # kaggle_tools.py ships code files up to 2 MB only
 
 
@@ -258,7 +258,7 @@ def import_verdicts() -> None:
     files = sorted((ROOT / "outputs" / "results").glob("judge-*/verdicts.jsonl"),
                    key=lambda p: p.stat().st_mtime)
     if not files:
-        print("no verdicts.jsonl under outputs/results/judge-*: run python kaggle/kaggle_tools.py fetch first")
+        print("no verdicts.jsonl under outputs/results/judge-*: run python src/kaggle/kaggle_tools.py fetch first")
         return
     rows = [json.loads(x) for x in files[-1].read_text(encoding="utf-8").splitlines()]
     wrong = {r["model"] for r in rows} - {config.JUDGE_MODEL}
