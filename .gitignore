@@ -21,7 +21,8 @@ env/
 .venv
 ENV/
 
-# IDE (.vscode/settings.json is versioned on purpose, the project ships it)
+# IDE: local editor settings (they hold the local venv path), never pushed
+.vscode/
 .idea/
 *.swp
 *.swo
@@ -43,6 +44,9 @@ data/3-external/*
 # Only add an exclusion here if a file crosses GitHub's 100 MB limit, e.g.:
 #   outputs/models/**/checkpoints/
 
+# Kaggle (skill thibault-kaggle): bundle, push state and download cache
+kaggle/build/
+
 # Environment
 .env
 .env.local
@@ -53,12 +57,19 @@ data/3-external/*
 .claude/queued/
 .claude/settings.local.json
 
+# Presentation (thibault-slides): rebuilt by presentation/scripts, PowerPoint lock files
+presentation/figures/png/
+presentation/figures/icons/
+~$*.pptx
+~$*.docx
+
 # OS
 .DS_Store
 Thumbs.db
 
 # Testing
 .pytest_cache/
+.benchmarks/
 .coverage
 htmlcov/
 .mypy_cache/

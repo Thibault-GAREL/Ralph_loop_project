@@ -1,0 +1,17 @@
+# PC side (local venv pytorch_py312, Python 3.12): tasks, scoring, judges, MLflow, tests
+pydantic==2.13.4
+mlflow==3.15.1
+tqdm==4.70.0
+pytest==9.1.1
+
+# Kaggle CLI (kaggle/kaggle_tools.py), only to run the cross-family judge on Kaggle
+kaggle==2.2.5
+
+# Kaggle side only (src/judge_kaggle.py): already installed on the Kaggle image, not needed locally
+# torch
+# transformers
+
+# Slides (presentation/scripts/build_deck.py, run with the basic_env venv)
+python-pptx==1.0.2
+
+# Raspberry Pi side (src/ralph.py): standard library only, plus the Claude Code CLI (not a pip package)

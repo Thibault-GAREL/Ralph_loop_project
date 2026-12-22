@@ -1,3 +1,0 @@
-J'ai parler avec la prof et elle m'a dit de regarder et me focus sur 2 choses :
-- Quels est l'état de l'art des Ralph Loop (ne pas répéter une experiance déjà faite) ?
-- Ne pas tomber dans le piège de juste faire les experiances et de dire pour telle ou telle tâche, c'est mieux de faire telle test. Il faut essayer de voir, d'analyser, d'interpréter pourquoi ces résultats sont comme ça (ici le modèle à fait du reward hacking, biais du LLM testé ou juge, ...)

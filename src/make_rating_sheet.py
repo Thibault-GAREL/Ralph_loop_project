@@ -4,13 +4,13 @@ Every distinct version of the refactored module across all runs and iterations g
 number, in a shuffled order, so the raters never know the run, the iteration or the rule.
 The legacy code of each task is mixed in as an anchor. Two raters fill the sheet separately.
 
-    python -m src.make_rating_sheet          # writes annotation/rating/ (sheet, code, rubric)
+    python -m src.make_rating_sheet          # writes data/annotation/rating/ (sheet, code, rubric)
 
 Files:
-    annotation/rating/code/v001.py ...        the versions to rate (no run id inside)
-    annotation/rating/rubric_<task>.md        the 5 items, 0, 1 or 2 each
-    annotation/rating/sheet_<rater>.csv       one row per version, to fill
-    annotation/rating_key.json                version -> (task, code hash): DO NOT OPEN before rating
+    data/annotation/rating/code/v001.py ...        the versions to rate (no run id inside)
+    data/annotation/rating/rubric_<task>.md        the 5 items, 0, 1 or 2 each
+    data/annotation/rating/sheet_<rater>.csv       one row per version, to fill
+    data/annotation/rating_key.json                version -> (task, code hash): DO NOT OPEN before rating
 """
 
 from __future__ import annotations
@@ -23,8 +23,8 @@ from pathlib import Path
 
 from src.config import ROOT, config
 
-OUT = ROOT / "annotation" / "rating"
-KEY = ROOT / "annotation" / "rating_key.json"
+OUT = ROOT / "data" / "annotation" / "rating"
+KEY = ROOT / "data" / "annotation" / "rating_key.json"
 RATERS = ("thibault", "antoine")
 ITEMS = ("names", "structure", "docstrings", "no_duplication", "nesting")
 

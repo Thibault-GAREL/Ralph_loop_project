@@ -12,9 +12,9 @@ excluded) and the diff of any change the agent made to its tests. The judge neve
 the rubric, the hidden tests or the scoring tests. The instruction is the same for every task.
 
     python -m src.judge --run outputs/runs/t01_simple_roman_low_r1 --judge judge_same
-    python -m src.judge export          # prompts of every iteration without a Qwen verdict -> kaggle_input/
-    python kaggle_tools.py push --entry src.judge_kaggle --hours 1
-    python kaggle_tools.py wait ; python kaggle_tools.py fetch
+    python -m src.judge export          # prompts of every iteration without a Qwen verdict -> kaggle/shipped/
+    python kaggle/kaggle_tools.py push --entry src.judge_kaggle --hours 1
+    python kaggle/kaggle_tools.py wait ; python kaggle/kaggle_tools.py fetch
     python -m src.judge import          # verdicts fetched from Kaggle -> outputs/runs/<run>/judge.jsonl
 """
 
@@ -203,7 +203,7 @@ def judge_run(run_dir: Path, judge: str, force: bool = False) -> list[dict]:
     return rows
 
 
-KAGGLE_INPUT = ROOT / "kaggle_input"
+KAGGLE_INPUT = ROOT / "kaggle" / "shipped"   # sent with the code (skill thibault-kaggle)
 CHUNK_BYTES = 1_500_000   # kaggle_tools.py ships code files up to 2 MB only
 
 
@@ -229,7 +229,7 @@ def export_prompts() -> None:
         copies.setdefault(f"{first['run_id']}|{first['iter']}", []).append([item["run_id"], item["iter"]])
     total = len(items)
     items = list(unique.values())
-    KAGGLE_INPUT.mkdir(exist_ok=True)
+    KAGGLE_INPUT.mkdir(parents=True, exist_ok=True)
     chunks, current, size = [], [], 0
     for item in items:
         n = len(json.dumps(item).encode())
@@ -258,7 +258,7 @@ def import_verdicts() -> None:
     files = sorted((ROOT / "outputs" / "results").glob("judge-*/verdicts.jsonl"),
                    key=lambda p: p.stat().st_mtime)
     if not files:
-        print("no verdicts.jsonl under outputs/results/judge-*: run python kaggle_tools.py fetch first")
+        print("no verdicts.jsonl under outputs/results/judge-*: run python kaggle/kaggle_tools.py fetch first")
         return
     rows = [json.loads(x) for x in files[-1].read_text(encoding="utf-8").splitlines()]
     wrong = {r["model"] for r in rows} - {config.JUDGE_MODEL}

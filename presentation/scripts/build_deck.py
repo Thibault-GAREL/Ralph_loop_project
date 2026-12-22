@@ -4,10 +4,11 @@ Slides whose results are not final yet are placeholders: a grey card that says w
 Rebuild only BEFORE any manual edit of the .pptx (this script starts again from the template).
 
     & c:\\0-Code_py_temp\\basic_env\\Scripts\\Activate.ps1
-    python slides\\scripts\\build_deck.py
+    python presentation\\scripts\\build_deck.py
 """
 from __future__ import annotations
 
+import os
 import sys
 from pathlib import Path
 
@@ -71,6 +72,7 @@ def todo(slide, what: list[str], y=1.35, h=3.45):
 
 
 def main() -> None:
+    os.chdir(ROOT)  # icons land in presentation/figures/icons, not at the project root
     loop_svg = fig_loop(FIG / "fig_ralph_loop.svg")
 
     deck = Deck("polytechnique", lang="en", course="NLP and LLM",
