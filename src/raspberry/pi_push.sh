@@ -9,7 +9,7 @@ PI=/c/Users/garel/.claude/skills/thibault-raspberry/scripts/pi.sh
 ROOT="$(cd "$(dirname "$0")/../.." && pwd)"
 STAGE="$(mktemp -d)"
 mkdir -p "$STAGE/ralph/tasks"
-for task in "$ROOT"/tasks/*/; do
+for task in "$ROOT"/data/tasks/*/; do
     [ -f "$task/PROMPT.md" ] && [ -d "$task/workspace" ] || continue
     id="$(basename "$task")"
     mkdir -p "$STAGE/ralph/tasks/$id"

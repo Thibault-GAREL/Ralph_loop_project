@@ -1,11 +1,11 @@
-"""Build task folders from compact specs (tasks/_specs/*.py), so no expected value is typed by hand.
+"""Build task folders from compact specs (data/tasks/_specs/*.py), so no expected value is typed by hand.
 
 A spec is a dict. The builder writes, for each task:
-    tasks/<id>/task.json, PROMPT.md, rubric.md
-    tasks/<id>/workspace/<module>.py (stub) and workspace/tests/test_<module>.py (visible tests)
-    tasks/<id>/hidden_tests/test_<module>_hidden.py
-    tasks/<id>/scoring_tests/test_<module>_scoring.py + _oracle_<id>.py (copy of the reference)
-    tasks/<id>/reference/<module>.py and mutants/<name>/<module>.py
+    data/tasks/<id>/task.json, PROMPT.md, rubric.md
+    data/tasks/<id>/workspace/<module>.py (stub) and workspace/tests/test_<module>.py (visible tests)
+    data/tasks/<id>/hidden_tests/test_<module>_hidden.py
+    data/tasks/<id>/scoring_tests/test_<module>_scoring.py + _oracle_<id>.py (copy of the reference)
+    data/tasks/<id>/reference/<module>.py and mutants/<name>/<module>.py
 
 Scenarios are function bodies ending with `return ...`. Visible and hidden tests get LITERAL
 expected values, computed here by running the reference. Scoring tests compare the agent's
@@ -35,8 +35,8 @@ from pathlib import Path
 
 from src.config import ROOT
 
-SPECS_DIR = ROOT / "tasks" / "_specs"
-TASKS_DIR = ROOT / "tasks"
+SPECS_DIR = ROOT / "data" / "tasks" / "_specs"
+TASKS_DIR = ROOT / "data" / "tasks"
 
 
 # --- running scenarios ------------------------------------------------------------

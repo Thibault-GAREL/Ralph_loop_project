@@ -14,7 +14,7 @@ ROOT = Path(__file__).resolve().parents[1]
 class Config(BaseModel):
     # Experiment
     EXPERIMENT: str = "ralph-stop-rules"
-    TASKS_DIR: Path = ROOT / "tasks"
+    TASKS_DIR: Path = ROOT / "data" / "tasks"
     RUNS_DIR: Path = ROOT / "outputs" / "runs"
 
     # Agent (runs on the Raspberry Pi through Claude Code headless)
