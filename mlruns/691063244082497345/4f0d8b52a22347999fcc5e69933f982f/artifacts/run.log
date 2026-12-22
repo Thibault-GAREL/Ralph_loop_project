@@ -1,0 +1,35 @@
+[23:51:00] === judge-qwen3.5-9b_run-04 ===
+[23:51:00] projet   : /kaggle/working
+[23:51:00] python   : 3.13.16 | torch 2.11.0+cu130, cuda sur Tesla T4 (14.6 Go)
+[23:51:00] git      : pas un depot git
+[23:51:00] logs     : /kaggle/working/outputs/logs/judge-qwen3.5-9b_run-04/run.log
+[23:51:05] mlflow   : /kaggle/working/mlruns (experience ralph-stop-rules, run 4f0d8b52a22347999fcc5e69933f982f)
+[23:51:05] config   : judge_model=Qwen/Qwen3.5-9B, prompts=402, gpu=True, gpus=2, dtype=float16, max_new_tokens=256 ...
+[23:51:05]            detail complet dans config.json
+[23:53:43] modele charge en 159 s sur 2 GPU
+[23:53:53]   judge   0%|          | 1/402 ETA 1:06:38   judge/seconds 10.0000  judge/prompt_tokens 2.253e+03  judge/done 0.0000  judge/unparsed 0.0000
+[23:56:51]   judge   5%|#         | 21/402 ETA 56:52   judge/seconds 8.9000  judge/prompt_tokens 3.030e+03  judge/done 0.0000  judge/unparsed 0.0000
+[00:00:15]   judge  10%|#         | 41/402 ETA 57:30   judge/seconds 26.0000  judge/prompt_tokens 2.576e+03  judge/done 0.0000  judge/unparsed 0.0000
+[00:02:34]   judge  15%|##        | 61/402 ETA 49:27   judge/seconds 7.3000  judge/prompt_tokens 2.079e+03  judge/done 1.0000  judge/unparsed 0.0000
+[00:04:49]   judge  20%|##        | 81/402 ETA 43:57   judge/seconds 7.6000  judge/prompt_tokens 2.162e+03  judge/done 1.0000  judge/unparsed 0.0000
+[00:07:05]   judge  25%|###       | 101/402 ETA 39:49   judge/seconds 6.8000  judge/prompt_tokens 1.941e+03  judge/done 0.0000  judge/unparsed 0.0000
+[00:09:47]   judge  30%|###       | 121/402 ETA 37:19   judge/seconds 7.5000  judge/prompt_tokens 1.818e+03  judge/done 0.0000  judge/unparsed 0.0000
+[00:12:26]   judge  35%|####      | 141/402 ETA 34:38   judge/seconds 6.5000  judge/prompt_tokens 1.893e+03  judge/done 0.0000  judge/unparsed 0.0000
+[00:14:50]   judge  40%|####      | 161/402 ETA 31:35   judge/seconds 10.2000  judge/prompt_tokens 3.219e+03  judge/done 0.0000  judge/unparsed 0.0000
+[00:19:08]   judge  45%|#####     | 181/402 ETA 31:02   judge/seconds 11.7000  judge/prompt_tokens 4.859e+03  judge/done 0.0000  judge/unparsed 0.0000
+[00:23:25]   judge  50%|#####     | 201/402 ETA 29:42   judge/seconds 9.5000  judge/prompt_tokens 3.130e+03  judge/done 0.0000  judge/unparsed 0.0000
+[00:27:16]   judge  55%|######    | 222/402 ETA 27:11   judge/seconds 11.5000  judge/prompt_tokens 4.661e+03  judge/done 0.0000  judge/unparsed 0.0000
+[00:30:48]   judge  60%|######    | 242/402 ETA 24:30   judge/seconds 8.6000  judge/prompt_tokens 3.342e+03  judge/done 0.0000  judge/unparsed 0.0000
+[00:33:52]   judge  65%|#######   | 262/402 ETA 21:27   judge/seconds 9.0000  judge/prompt_tokens 3.764e+03  judge/done 0.0000  judge/unparsed 0.0000
+[00:37:05]   judge  70%|#######   | 282/402 ETA 18:27   judge/seconds 8.0000  judge/prompt_tokens 2.352e+03  judge/done 0.0000  judge/unparsed 0.0000
+[00:40:37]   judge  75%|########  | 302/402 ETA 15:31   judge/seconds 11.8000  judge/prompt_tokens 4.186e+03  judge/done 0.0000  judge/unparsed 0.0000
+[00:44:10]   judge  80%|########  | 322/402 ETA 12:32   judge/seconds 13.1000  judge/prompt_tokens 4.466e+03  judge/done 0.0000  judge/unparsed 0.0000
+[00:47:22]   judge  85%|######### | 342/402 ETA 09:24   judge/seconds 8.9000  judge/prompt_tokens 3.106e+03  judge/done 0.0000  judge/unparsed 0.0000
+[00:50:44]   judge  90%|######### | 362/402 ETA 06:17   judge/seconds 10.6000  judge/prompt_tokens 4.476e+03  judge/done 0.0000  judge/unparsed 0.0000
+[00:53:57]   judge  95%|##########| 382/402 ETA 03:09   judge/seconds 8.3000  judge/prompt_tokens 3.102e+03  judge/done 0.0000  judge/unparsed 0.0000
+[00:57:16]   judge 100%|##########| 402/402 ETA 00:00   judge/seconds 29.8000  judge/prompt_tokens 3.951e+03  judge/done 0.0000  judge/unparsed 0.0000
+[00:57:16]   judge termine, 402 iterations en 1:03:32
+[00:57:16] verdicts : /kaggle/working/outputs/results/judge-qwen3.5-9b_run-04_date-2026-12-21/verdicts.jsonl (13 DONE)
+[00:57:16] --- termine en 1:06:15 ---
+[00:57:16] final    : judge/seconds 29.8000  judge/prompt_tokens 3.951e+03  judge/done 0.0000  judge/unparsed 0.0000
+[00:57:16] courbes  : mlflow ui (depuis /kaggle/working)

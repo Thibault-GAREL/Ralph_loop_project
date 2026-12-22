@@ -1,0 +1,8 @@
+[23:50:50] RUNNING
+[00:57:53] COMPLETE
+mlruns   : judge-qwen3.5-9b_run-04 ajoute
+version  : COMPLETE, script : finished
+fichiers : 24 telecharges, 0 deja presents
+run      : D:\Ecole\travail-ECE-Annee5\Cours\2-NLP and LLM\Projet\outputs\logs\judge-qwen3.5-9b_run-04
+quota    : 1 h 07 consommees, 26.98 h restantes
+2026-12-22 00:58:11 fini
