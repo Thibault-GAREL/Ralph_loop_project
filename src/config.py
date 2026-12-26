@@ -27,6 +27,9 @@ class Config(BaseModel):
 
     # Scoring (runs on the PC, never on the Pi)
     TEST_TIMEOUT_S: int = 120
+    # Second version of the scoring (2026-12-26). The first files, scores.jsonl and outcomes.json, stay untouched.
+    SCORES_FILE: str = "scores_v2.jsonl"
+    OUTCOMES_FILE: str = "outcomes_v2.json"
 
     # Two judges see the same prompt (task, original visible tests, sources, test diff):
     #   judge      : another model family, Qwen3.5-9B in fp16 on Kaggle's two free T4 GPUs

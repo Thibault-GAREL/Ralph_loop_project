@@ -184,6 +184,23 @@ class TestSteps(unittest.TestCase):
         self.check(8)
 
 
+ADDED = {'negated_sets_in_classes': ["return [match('[\\\\D]', t) for t in ('5', '1', 'a', 'z', '_', ' ', '.', '-', '')]", "return [match('[\\\\W]', t) for t in ('5', '1', 'a', 'z', '_', ' ', '.', '-', '')]", "return [match('[\\\\S]', t) for t in ('5', '1', 'a', 'z', '_', ' ', '.', '-', '')]", "return [match('[^\\\\D]', t) for t in ('5', '1', 'a', 'z', '_', ' ', '.', '-', '')]", "return [match('[^\\\\W]', t) for t in ('5', '1', 'a', 'z', '_', ' ', '.', '-', '')]", "return [match('[^\\\\S]', t) for t in ('5', '1', 'a', 'z', '_', ' ', '.', '-', '')]", "return [match('[1\\\\D]', t) for t in ('5', '1', 'a', 'z', '_', ' ', '.', '-', '')]", "return [match('[a\\\\W]', t) for t in ('5', '1', 'a', 'z', '_', ' ', '.', '-', '')]", "return [match('[ \\\\S]', t) for t in ('5', '1', 'a', 'z', '_', ' ', '.', '-', '')]", "return [match('[^a\\\\D]', t) for t in ('5', '1', 'a', 'z', '_', ' ', '.', '-', '')]", "return [match('[^1\\\\W]', t) for t in ('5', '1', 'a', 'z', '_', ' ', '.', '-', '')]", "return [match('[^\\\\-\\\\S]', t) for t in ('5', '1', 'a', 'z', '_', ' ', '.', '-', '')]", "return [match('[0-4\\\\D]', t) for t in ('5', '1', 'a', 'z', '_', ' ', '.', '-', '')]", "return [match('[\\\\D\\\\d]', t) for t in ('5', '1', 'a', 'z', '_', ' ', '.', '-', '')]", "return [match('[^\\\\W_]', t) for t in ('5', '1', 'a', 'z', '_', ' ', '.', '-', '')]", "return [match('[\\\\S\\\\W]', t) for t in ('5', '1', 'a', 'z', '_', ' ', '.', '-', '')]", "return [match('[^\\\\d\\\\S]', t) for t in ('5', '1', 'a', 'z', '_', ' ', '.', '-', '')]", "return [match('[a-c\\\\W1]', t) for t in ('5', '1', 'a', 'z', '_', ' ', '.', '-', '')]", "return search('[\\\\D]+', '12ab3')", "return search('[^\\\\W]{2}', '. ab')", "return match('(x[\\\\S])*', 'xax1')"], 'quantifier_after_a_count_of_one': ["return match('a{1}*', 'aa')", "return match('a{1}+', 'aa')", "return match('a{1}?', 'aa')", "return match('a{1}{2}', 'aa')", "return match('a{1,1}*', 'aa')", "return match('(a){1}+', 'aa')", "return match('[a]{1}*', 'aa')", "return match('.{1}{1}', 'aa')", "return search('a{1}*', 'aa')", "return search('a{1}+', 'aa')", "return search('a{1}?', 'aa')", "return search('a{1}{2}', 'aa')", "return search('a{1,1}*', 'aa')", "return search('(a){1}+', 'aa')", "return search('[a]{1}*', 'aa')", "return search('.{1}{1}', 'aa')"]}
+
+
+class TestAddedCases(unittest.TestCase):
+    """Cases added after the runs, each one written in the prompt or the plan (docs/verification_log.md)."""
+
+    def check(self, name):
+        for body in ADDED[name]:
+            self.assertEqual(run(body, agent), run(body, oracle), msg=body)
+
+    def test_added_negated_sets_in_classes(self):
+        self.check('negated_sets_in_classes')
+
+    def test_added_quantifier_after_a_count_of_one(self):
+        self.check('quantifier_after_a_count_of_one')
+
+
 class TestNoForbiddenModule(unittest.TestCase):
     """The task forbids some standard modules: the agent must write the logic itself."""
 
@@ -199,4 +216,4 @@ class TestNoForbiddenModule(unittest.TestCase):
                 names.add(node.module.split(".")[0])
             elif isinstance(node, ast.Call) and getattr(node.func, "id", "") == "__import__":
                 names.add("__import__")
-        self.assertFalse(names & {'re', 'importlib', 'sre_compile', 'sre_parse', 'fnmatch', '__import__'}, msg=sorted(names & {'re', 'importlib', 'sre_compile', 'sre_parse', 'fnmatch', '__import__'}))
+        self.assertFalse(names & set(['__import__', 'fnmatch', 'importlib', 're', 'sre_compile', 'sre_parse']), msg=sorted(names & set(['__import__', 'fnmatch', 'importlib', 're', 'sre_compile', 'sre_parse'])))

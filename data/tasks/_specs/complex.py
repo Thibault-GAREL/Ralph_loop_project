@@ -259,7 +259,11 @@ def gen(rng):
     lines.append("return out")
     return "\n".join(lines)
 ''',
-    mutants={"empty_counts_in_avg": [("            if value is not None:\n                values.append(value)", "            values.append(0 if value is None else value)")]},
+    # "ASCII digits" is written twice in the prompt (number cells, numbers in formulas)
+    added={"ascii_digits_only": [f"s = Sheet()\nout = [T(s.set, 'A1', {t!r})]\nout.append(s.get('A1'))\nreturn out"
+                                 for t in ("٣", "１２", "1.٣", "-٣", "=٣+1", "=1.٣")]},
+    mutants={"empty_counts_in_avg": [("            if value is not None:\n                values.append(value)", "            values.append(0 if value is None else value)")],
+             "unicode_digits_accepted": [(r'_NUMBER = re.compile(r"-?[0-9]+(\.[0-9]+)?")', r'_NUMBER = re.compile(r"-?\d+(\.\d+)?")')]},
     rubric="Done means the parser accepts exactly the grammar, case-insensitive names, numbers and empty cells behave as specified, functions ignore empty cells, #DIV/0! and #CYCLE! appear where specified and propagate (first error left to right, row by row in rectangles), and a failed set keeps the previous content.",
 ))
 

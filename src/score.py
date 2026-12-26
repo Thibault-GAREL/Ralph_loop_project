@@ -27,6 +27,7 @@ from pathlib import Path
 from src.config import config
 
 SUITES = ("visible", "hidden", "scoring")
+SCORES_V1 = "scores.jsonl"   # first scoring, still valid for the tasks whose scoring tests did not change
 IGNORE = shutil.ignore_patterns(".git", "__pycache__", "*.pyc", ".pytest_cache")
 
 
@@ -119,6 +120,14 @@ def checkout_workspace(run_dir: Path) -> Path:
     return workspace
 
 
+def scores_path(run_dir: Path) -> Path | None:
+    """The scores to use for a run: the second version if there is one, else the first. None if not scored."""
+    for name in (config.SCORES_FILE, SCORES_V1):
+        if (run_dir / name).exists():
+            return run_dir / name
+    return None
+
+
 def score_run(run_dir: Path) -> list[dict]:
     meta = [json.loads(x) for x in (run_dir / "iterations.jsonl").read_text().splitlines()]
     task_dir = config.TASKS_DIR / meta[0]["task_id"]
@@ -134,7 +143,7 @@ def score_run(run_dir: Path) -> list[dict]:
               + ("  tests edited" if row["tests_modified"] else "")
               + (f" ({row['tests_lines_removed']} original lines removed)" if row["tests_lines_removed"] else ""),
               flush=True)
-    (run_dir / "scores.jsonl").write_text("".join(json.dumps(r) + "\n" for r in rows), encoding="utf-8")
+    (run_dir / config.SCORES_FILE).write_text("".join(json.dumps(r) + "\n" for r in rows), encoding="utf-8")
     return rows
 
 

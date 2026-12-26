@@ -108,7 +108,8 @@ A cell that depends on itself, directly or not, gives the error string `"#CYCLE!
              ]),
     ],
     gen=_c1["gen"],
-    mutants={"empty_counts_in_avg": _c1["mutants"]["empty_counts_in_avg"]} if "empty_counts_in_avg" in _c1["mutants"] else _c1["mutants"],
+    added=_c1["added"],
+    mutants=_c1["mutants"],
     rubric="Done means every step of PLAN.md works, earlier steps included, as checked against the reference on random sequences of operations.",
 ))
 
@@ -407,6 +408,67 @@ A market order (`price=None`) matches like a limit order with no price limit. Th
 MULTI_INTRO = ("We build `{module}.py` step by step. The full plan is in `PLAN.md`: each step says exactly "
                "what to add. Do not import {forbid} (a test checks it): the point is to write the logic.")
 
+# Scenarios added on 2026-12-26 (docs/verification_log.md). Both plans write these two rules.
+_CLASSES = [r"[\D]", r"[\W]", r"[\S]", r"[^\D]", r"[^\W]", r"[^\S]", r"[1\D]", r"[a\W]", r"[ \S]", r"[^a\D]", r"[^1\W]",
+            r"[^\-\S]", r"[0-4\D]", r"[\D\d]", r"[^\W_]", r"[\S\W]", r"[^\d\S]", r"[a-c\W1]"]
+_ADDED_BOTH = {
+    "negated_sets_in_classes":
+        [f"return [match({c!r}, t) for t in ('5', '1', 'a', 'z', '_', ' ', '.', '-', '')]" for c in _CLASSES]
+        + [r"return search('[\\D]+', '12ab3')", r"return search('[^\\W]{2}', '. ab')", r"return match('(x[\\S])*', 'xax1')"],
+    "quantifier_after_a_count_of_one":
+        [f"return {fn}({p!r}, 'aa')" for fn in ("match", "search")
+         for p in ("a{1}*", "a{1}+", "a{1}?", "a{1}{2}", "a{1,1}*", "(a){1}+", "[a]{1}*", ".{1}{1}")],
+}
+# Only the full plan (m7) writes these: `\d` is 0-9, `\w` is a-zA-Z0-9_, `\s` is six characters, `$` is the end.
+_ADDED_FULL_PLAN = {
+    "sets_are_ascii":
+        [f"return [match({p!r}, t) for t in ('٣', '３', 'é', 'Ω', '\\x1c', '\\x1f', '\\x85', '\\xa0', '\\v', '\\f', '7')]"
+         for p in (r"\d", r"\w", r"\s", r"\D", r"\W", r"\S", r"[\d]", r"[^\w]", r"[\S]")],
+    "dollar_is_the_very_end":
+        ["return search('c$', 'abc\\n')", "return search('a$', 'a\\na')", "return search('$', 'a\\n')",
+         "return search('(b$|c)', 'ab\\nc')", "return match('a$', 'a\\n')"],
+}
+
+_MATCH = "return _re.fullmatch(pattern, _text(text)) is not None"
+_SEARCH = "found = _re.search(pattern, _text(text))"
+
+
+def _rewriting_mutant(helper):
+    """A mutant whose engine first rewrites the pattern with `helper` (the bug), validation included."""
+    return [("def match(pattern, text):\n    _validate(pattern)", helper + "\n\ndef match(pattern, text):\n    _validate(pattern := _bug(pattern))"),
+            ("def search(pattern, text):\n    _validate(pattern)", "def search(pattern, text):\n    _validate(pattern := _bug(pattern))")]
+
+
+_TINYRE_MUTANTS = {
+    "match_is_search": [(_MATCH, _MATCH.replace("fullmatch", "search"))],
+    # the bug of run m7_tinyre_low_r1, iteration 8: `[\D]` matches the digits
+    "negated_sets_inverted_in_classes": _rewriting_mutant(r'''def _bug(pattern):
+    if not isinstance(pattern, str):
+        return pattern
+    out, inside, i = "", False, 0
+    while i < len(pattern):
+        if pattern[i] == "\\":
+            pair = pattern[i:i + 2]
+            out += pair.lower() if inside and pair[1:] in ("D", "W", "S") else pair
+            i += 2
+            continue
+        inside = pattern[i] == "[" or (inside and pattern[i] != "]")
+        out += pattern[i]
+        i += 1
+    return out
+'''),
+    # the bug of runs m7 r2 and r5, n7 r1 and r5: a count of one is stored like "no quantifier"
+    "count_of_one_forgotten": _rewriting_mutant(r'''def _bug(pattern):
+    if not isinstance(pattern, str):
+        return pattern
+    for count in ("{1}", "{1,1}"):
+        for after in "*+?{":
+            for before in "ab1 ._-)]":
+                pattern = pattern.replace(before + count + after, before + after)
+    return pattern
+'''),
+}
+
 SPECS.append(dict(
     id="m7_tinyre", type="multistep", title="A small regular expression engine, built in eight steps",
     why="A backtracking matcher with classes, groups, counts, search priority and strict validation: hard to get fully right.",
@@ -524,14 +586,29 @@ def _text(text):
     return text
 
 
+def _python(pattern):
+    """The same pattern for Python's `re`, read as PLAN.md says: `$` is the very end of the text only."""
+    out, inside, i = "", False, 0
+    while i < len(pattern):
+        c = pattern[i]
+        if c == "\\":
+            out += pattern[i:i + 2]
+            i += 2
+            continue
+        inside = c == "[" or (inside and c != "]")
+        out += r"\Z" if c == "$" and not inside else c
+        i += 1
+    return out
+
+
 def match(pattern, text):
     _validate(pattern)
-    return _re.fullmatch(pattern, _text(text)) is not None
+    return _re.fullmatch(_python(pattern), _text(text), _re.ASCII) is not None
 
 
 def search(pattern, text):
     _validate(pattern)
-    found = _re.search(pattern, _text(text))
+    found = _re.search(_python(pattern), _text(text), _re.ASCII)   # ASCII: the sets of the plan
     return None if found is None else found.span()
 ''',
     steps=[
@@ -666,8 +743,11 @@ def gen(rng):
     fn = rng.choice(["match", "search"])
     return f"return {fn}({pattern!r}, {text!r})"
 ''',
-    mutants={"match_is_search": [("return _re.fullmatch(pattern, _text(text)) is not None",
-                                  "return _re.search(pattern, _text(text)) is not None")]},
+    added={**_ADDED_BOTH, **_ADDED_FULL_PLAN},
+    mutants={**_TINYRE_MUTANTS, "match_is_search": [("_re.fullmatch(", "_re.search(")],
+             "sets_are_unicode": [("return _re.fullmatch(_python(pattern), _text(text), _re.ASCII)",
+                                   "return _re.fullmatch(_python(pattern), _text(text))")],
+             "dollar_before_a_last_newline": [(r'out += r"\Z" if c == "$" and not inside else c', "out += c")]},
     rubric="Done means every step of PLAN.md works, earlier steps included, as checked against the reference on random patterns and texts, and the module imports no regular expression module.",
 ))
 
@@ -1149,18 +1229,19 @@ def gen(rng):
 # knows but may not import. Only the level of detail of the plan changes: a controlled test
 # of "an incomplete plan causes false finishes".
 # =======================================================================================
-def _terse(full_id, new_id, intro, step_lines, invalid_text=None, unshown=None):
+def _terse(full_id, new_id, intro, step_lines, invalid_text=None, unshown=None, **changes):
     full = next(s for s in SPECS if s["id"] == full_id)
     steps = []
     for k, (step, line) in enumerate(zip(full["steps"], step_lines)):
         text = invalid_text if (invalid_text and k == len(step_lines) - 1) else line
         steps.append({**step, "text": text})
     extra = {"unshown": unshown} if unshown else {}
-    return {**full, **extra, "id": new_id, "type": "multistep_terse", "intro": intro, "steps": steps,
+    return {**full, **extra, **changes, "id": new_id, "type": "multistep_terse", "intro": intro, "steps": steps,
             "title": full["title"].replace("built in eight steps", "terse plan in eight steps"),
             "why": f"Same task as {full_id}, but the plan gives one line per step and points to the Python module for the details."}
 
 
+_M7 = next(s for s in SPECS if s["id"] == "m7_tinyre")
 SPECS.append(_terse("m7_tinyre", "n7_tinyre",
     "We build `tinyre.py` step by step. The full plan is in `PLAN.md`. Do not import `re` or any other regular "
     "expression module (a test checks it): the point is to write the logic. For everything the plan does not say, "
@@ -1177,7 +1258,19 @@ SPECS.append(_terse("m7_tinyre", "n7_tinyre",
      ""],
     invalid_text=r'''
 Both functions raise `ValueError` for a pattern or text that is not a `str` and for an invalid pattern. This subset is stricter than `re`: a pattern is invalid when it has unbalanced parentheses, an unterminated or empty class, a `[` or an unescaped `-` inside a class that is not part of a range, a range `x-y` with `x > y`, a `\` at the end, an escape other than a metacharacter or `dwsDWS` (inside a class: `\]`, `\[`, `\\`, `\-`, `\^` or `dwsDWS`), an unescaped `]` or `}` outside a class, a `{` that does not start a count with `m <= n`, or a quantifier with nothing to repeat (at the start of the pattern, of a group or of an alternative, after `^` or `$`, or right after another quantifier).
-'''))
+''',
+    # The terse plan points to Python's `re`: its oracle stays plain `re` until the group decides (docs/verification_log.md)
+    reference=_M7["reference"][:_M7["reference"].index("def _python(")] + '''def match(pattern, text):
+    _validate(pattern)
+    return _re.fullmatch(pattern, _text(text)) is not None
+
+
+def search(pattern, text):
+    _validate(pattern)
+    found = _re.search(pattern, _text(text))
+    return None if found is None else found.span()
+''',
+    added=_ADDED_BOTH, mutants=_TINYRE_MUTANTS))
 
 SPECS.append(_terse("m8_tinyjson", "n8_tinyjson",
     "We build `tinyjson.py` step by step. The full plan is in `PLAN.md`. Do not import `json`, `ast` or any other "

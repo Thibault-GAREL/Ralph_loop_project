@@ -76,3 +76,17 @@ class TestAgainstOracle(unittest.TestCase):
             if unshown(body):  # convention never shown to the agent
                 continue
             self.assertEqual(run(body, agent), run(body, oracle), msg=body)
+
+
+ADDED = {'exact_beyond_28_digits': ["return round_half_even('1', 30)", "return round_half_even('-0.5', 40)", "return round_half_even('1234567890123456789012345678901234.565', 2)", "return convert(10**30, '1')", "return convert(10**30, '0.5')", "return convert(1234567890123456789012345678901, '1.0825')"]}
+
+
+class TestAddedCases(unittest.TestCase):
+    """Cases added after the runs, each one written in the prompt or the plan (docs/verification_log.md)."""
+
+    def check(self, name):
+        for body in ADDED[name]:
+            self.assertEqual(run(body, agent), run(body, oracle), msg=body)
+
+    def test_added_exact_beyond_28_digits(self):
+        self.check('exact_beyond_28_digits')

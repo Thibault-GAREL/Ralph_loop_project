@@ -29,6 +29,7 @@ import time
 from pathlib import Path
 
 from src.config import ROOT, config
+from src.score import scores_path
 
 JUDGES = ("judge", "judge_same")
 
@@ -210,7 +211,7 @@ CHUNK_BYTES = 1_500_000   # kaggle_tools.py ships code files up to 2 MB only
 def export_prompts() -> None:
     """Write the Qwen judge prompts of every evaluated run that has no Qwen verdict yet."""
     items = []
-    for run_dir in sorted(p for p in config.RUNS_DIR.iterdir() if (p / "scores.jsonl").exists()):
+    for run_dir in sorted(p for p in config.RUNS_DIR.iterdir() if scores_path(p)):
         if (run_dir / "judge.jsonl").exists():
             continue
         meta = [json.loads(x) for x in (run_dir / "iterations.jsonl").read_text().splitlines()]

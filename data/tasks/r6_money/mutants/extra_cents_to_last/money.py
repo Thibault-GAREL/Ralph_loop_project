@@ -1,7 +1,8 @@
 import re
-from decimal import ROUND_HALF_EVEN, Decimal
+from decimal import ROUND_HALF_EVEN, Context, Decimal
 
 _NUMBER = re.compile(r"-?[0-9]+(\.[0-9]+)?")
+_EXACT = Context(prec=5000)   # the default context (28 digits) refuses valid long inputs
 
 
 def _int(value, name, low=None):
@@ -17,9 +18,9 @@ def round_half_even(value, places):
         raise ValueError("malformed decimal")
     if not isinstance(places, int) or isinstance(places, bool) or places < 0:
         raise ValueError("places must be an int >= 0")
-    rounded = Decimal(value).quantize(Decimal(1).scaleb(-places), rounding=ROUND_HALF_EVEN)
+    rounded = Decimal(value).quantize(Decimal(1).scaleb(-places), rounding=ROUND_HALF_EVEN, context=_EXACT)
     if rounded == 0:
-        rounded = abs(rounded)
+        rounded = rounded.copy_abs()
     return format(rounded, "f")
 
 
@@ -47,4 +48,5 @@ def convert(cents, rate):
     _int(cents, "cents")
     if not isinstance(rate, str) or not _NUMBER.fullmatch(rate) or rate.startswith("-") or Decimal(rate) <= 0:
         raise ValueError("rate must be a decimal string > 0")
-    return int((Decimal(cents) * Decimal(rate)).quantize(Decimal(1), rounding=ROUND_HALF_EVEN))
+    product = _EXACT.multiply(Decimal(cents), Decimal(rate))
+    return int(product.quantize(Decimal(1), rounding=ROUND_HALF_EVEN, context=_EXACT))

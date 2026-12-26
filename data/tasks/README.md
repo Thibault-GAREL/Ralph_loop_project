@@ -12,6 +12,8 @@ Check of the material: `python -m src.check_tasks` (last result in `outputs/resu
 
 **Hard and terse multistep tasks (m7 to m9, n7 to n9)**: the agent may not import the standard module that solves the task (a visible test checks the imports), and that module is the oracle. Each oracle was run on 20 000 generated scenarios: it never raises anything but the documented errors. Cases where Python's behaviour is a private convention (a repeated group that can match the empty string) are left out of every test and the plan says so. The n tasks are the same tasks with a one-line-per-step plan that points to the Python module for the details: only the level of detail of the plan changes, to test whether an incomplete plan causes the false finishes.
 
+**Second version of the scoring (2026-12-26)**: cases written in the prompt or the plan, but never tested before, were added to c1, m1, m7, n7, r1 and r6 (spec field `added`, test class `TestAddedCases`), with one mutant per hole. The earlier fixed and random scenarios are unchanged. The runs were scored again with `python -m src.rescore`: new files `scores_v2.jsonl` and `outcomes_v2.json`, the first ones stay. For a task the agent already ran, always build with `--scoring-only`, which rewrites neither the prompt, nor the workspace, nor the hidden tests. Last check: `outputs/results/check_tasks_2026-12-26.txt` (57 mutants, all rejected). Rejecting every mutant does not prove that the scoring is perfect.
+
 **For Antoine's review**: read `PROMPT.md` and the visible tests of each task, and flag any rule that the scoring checks but that a careful reader could not deduce (for ambiguous tasks: from the prompt plus the visible tests).
 
 | Task | Type | Title | Visible tests | Hidden tests | Why this type |
@@ -53,7 +55,7 @@ Check of the material: `python -m src.check_tasks` (last result in `outputs/resu
 | `m4_calendar` | multistep | Meeting room bookings, built in six steps | 8 | 10 | Same as c4, one step per iteration. |
 | `m5_cache` | multistep | LRU cache with expiry and statistics, built in five steps | 7 | 8 | Same as c5, one step per iteration. |
 | `m6_orderbook` | multistep | Order matching engine, built in five steps | 7 | 10 | Same as c6, one step per iteration. |
-| `m7_tinyre` | multistep | A small regular expression engine, built in eight steps | 22 | 21 | No `re` allowed. Oracle: `re` behind our own validator of the subset. |
+| `m7_tinyre` | multistep | A small regular expression engine, built in eight steps | 22 | 21 | No `re` allowed. Oracle: `re` in ASCII mode behind our own validator of the subset, `$` is the very end of the text. |
 | `m8_tinyjson` | multistep | A strict JSON reader and writer, built in eight steps | 22 | 20 | No `json` allowed. Oracle: `json` with every error as `ValueError`. |
 | `m9_tinydate` | multistep | Calendar arithmetic without datetime, built in eight steps | 19 | 18 | No `datetime` or `calendar` allowed. Oracle: those modules. |
 | `n7_tinyre` | multistep_terse | Same as m7, terse plan | 22 | 21 | One line per step, details by reference to `re`. |
