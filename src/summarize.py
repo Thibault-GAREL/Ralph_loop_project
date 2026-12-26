@@ -45,7 +45,9 @@ def main() -> None:
     for path in sorted(config.RUNS_DIR.glob(f"*/{config.OUTCOMES_FILE}")):
         if PILOT.match(path.parent.name):  # easier tasks and another effort level: never mixed with the study
             continue
-        rows.extend(json.loads(path.read_text(encoding="utf-8")))
+        outcomes = json.loads(path.read_text(encoding="utf-8"))
+        # the other prompt conditions have their own comparison (src.compare_conditions)
+        rows.extend(o for o in outcomes if o.get("condition", "base") == "base")
     if not rows:
         print("no evaluated run yet (python -m src.evaluate)")
         return

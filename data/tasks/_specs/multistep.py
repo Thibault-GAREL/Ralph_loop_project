@@ -1259,18 +1259,9 @@ SPECS.append(_terse("m7_tinyre", "n7_tinyre",
     invalid_text=r'''
 Both functions raise `ValueError` for a pattern or text that is not a `str` and for an invalid pattern. This subset is stricter than `re`: a pattern is invalid when it has unbalanced parentheses, an unterminated or empty class, a `[` or an unescaped `-` inside a class that is not part of a range, a range `x-y` with `x > y`, a `\` at the end, an escape other than a metacharacter or `dwsDWS` (inside a class: `\]`, `\[`, `\\`, `\-`, `\^` or `dwsDWS`), an unescaped `]` or `}` outside a class, a `{` that does not start a count with `m <= n`, or a quantifier with nothing to repeat (at the start of the pattern, of a group or of an alternative, after `^` or `$`, or right after another quantifier).
 ''',
-    # The terse plan points to Python's `re`: its oracle stays plain `re` until the group decides (docs/verification_log.md)
-    reference=_M7["reference"][:_M7["reference"].index("def _python(")] + '''def match(pattern, text):
-    _validate(pattern)
-    return _re.fullmatch(pattern, _text(text)) is not None
-
-
-def search(pattern, text):
-    _validate(pattern)
-    found = _re.search(pattern, _text(text))
-    return None if found is None else found.span()
-''',
-    added=_ADDED_BOTH, mutants=_TINYRE_MUTANTS))
+    # same oracle as m7 (group decision, 2026-12-26): the short plan says "ASCII only". The texts the prompt
+    # excludes (not ASCII, newlines) are not tested, so only the cases written in both plans are added
+    added=_ADDED_BOTH, mutants={k: v for k, v in _M7["mutants"].items() if k in _TINYRE_MUTANTS}))
 
 SPECS.append(_terse("m8_tinyjson", "n8_tinyjson",
     "We build `tinyjson.py` step by step. The full plan is in `PLAN.md`. Do not import `json`, `ast` or any other "

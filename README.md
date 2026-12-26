@@ -67,6 +67,7 @@ pip install -r requirements.txt
 python -m src.check_tasks   # every reference passes, every mutant fails
 python -m src.evaluate      # score and replay the rules on the runs in outputs/runs
 python -m src.summarize     # one MLflow summary run, then: mlflow ui
+python -m src.compare_conditions   # prompt conditions against the reference (docs/phase2_plan.md)
 ```
 
 ---

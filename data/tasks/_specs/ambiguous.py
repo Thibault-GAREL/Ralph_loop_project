@@ -592,12 +592,12 @@ def gen(rng):
         line = '"a"b' + delimiter + line
     return f"return parse_row({line!r})"
 ''',
-    # never shown: tabs, spaces between a delimiter and a quoted field
+    # never shown: tabs, spaces between a delimiter and a quoted field, a row with nothing in it
     unshown=r'''
 def unshown(body):
     import re
     line = eval(re.fullmatch(r"return parse_row\((.*)\)", body).group(1))
-    return "\t" in line or re.search(r'(^|[,;])\s+"|"\s+([,;]|$)', line) is not None
+    return not line.strip() or "\t" in line or re.search(r'(^|[,;])\s+"|"\s+([,;]|$)', line) is not None
 ''',
     mutants={"empty_field_is_empty_string": [("fields.append(value if value else None)", "fields.append(value)")]},
     rubric="Done means every convention shown by the tests: semicolon delimiter when a semicolon appears outside quotes, comma otherwise, double quotes with doubled-quote escapes, unquoted fields trimmed, empty unquoted fields None and empty quoted fields '', spaces inside quotes kept, numbers kept as text, ValueError for unterminated quotes, text after a closing quote and quotes inside unquoted fields.",

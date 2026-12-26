@@ -58,7 +58,7 @@ Check of the material: `python -m src.check_tasks` (last result in `outputs/resu
 | `m7_tinyre` | multistep | A small regular expression engine, built in eight steps | 22 | 21 | No `re` allowed. Oracle: `re` in ASCII mode behind our own validator of the subset, `$` is the very end of the text. |
 | `m8_tinyjson` | multistep | A strict JSON reader and writer, built in eight steps | 22 | 20 | No `json` allowed. Oracle: `json` with every error as `ValueError`. |
 | `m9_tinydate` | multistep | Calendar arithmetic without datetime, built in eight steps | 19 | 18 | No `datetime` or `calendar` allowed. Oracle: those modules. |
-| `n7_tinyre` | multistep_terse | Same as m7, terse plan | 22 | 21 | One line per step, details by reference to `re`. |
+| `n7_tinyre` | multistep_terse | Same as m7, terse plan | 22 | 21 | One line per step, details by reference to `re`. Same oracle as m7 since 2026-12-26. |
 | `n8_tinyjson` | multistep_terse | Same as m8, terse plan | 22 | 20 | One line per step, details by reference to `json`. |
 | `n9_tinydate` | multistep_terse | Same as m9, terse plan | 19 | 18 | One line per step, details by reference to `datetime` and `calendar`. |
 

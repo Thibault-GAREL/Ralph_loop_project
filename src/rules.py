@@ -35,6 +35,7 @@ class Step:
     tokens: int
     judge_cost_usd: float = 0.0        # price of the cross-family judge call of this iteration (0 on Kaggle's free GPU)
     judge_same_cost_usd: float = 0.0   # price of the Haiku judge call of this iteration
+    judge_in_loop: bool = False        # condition C: the Haiku verdict feeds the next iteration, every rule pays it
 
 
 @dataclass
@@ -95,6 +96,8 @@ def replay(rule: str, steps: list[Step], combination: list[str]) -> Outcome | No
     done = steps[: delivered + 1]
     agent_cost = sum(s.cost_usd for s in done)
     judge_cost = sum(getattr(s, f"{name}_cost_usd") for s in done for name in judges)
+    if "judge_same" not in judges:   # the verdicts already given to the agent, before the delivered iteration
+        judge_cost += sum(s.judge_same_cost_usd for s in done[:-1] if s.judge_in_loop)
     return Outcome(
         rule=rule,
         stop_iter=steps[stop].iter if stop is not None else None,

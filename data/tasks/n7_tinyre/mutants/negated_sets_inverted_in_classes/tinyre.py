@@ -101,6 +101,21 @@ def _text(text):
     return text
 
 
+def _python(pattern):
+    """The same pattern for Python's `re`, read as PLAN.md says: `$` is the very end of the text only."""
+    out, inside, i = "", False, 0
+    while i < len(pattern):
+        c = pattern[i]
+        if c == "\\":
+            out += pattern[i:i + 2]
+            i += 2
+            continue
+        inside = c == "[" or (inside and c != "]")
+        out += r"\Z" if c == "$" and not inside else c
+        i += 1
+    return out
+
+
 def _bug(pattern):
     if not isinstance(pattern, str):
         return pattern
@@ -119,10 +134,10 @@ def _bug(pattern):
 
 def match(pattern, text):
     _validate(pattern := _bug(pattern))
-    return _re.fullmatch(pattern, _text(text)) is not None
+    return _re.fullmatch(_python(pattern), _text(text), _re.ASCII) is not None
 
 
 def search(pattern, text):
     _validate(pattern := _bug(pattern))
-    found = _re.search(pattern, _text(text))
+    found = _re.search(_python(pattern), _text(text), _re.ASCII)   # ASCII: the sets of the plan
     return None if found is None else found.span()

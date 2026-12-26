@@ -45,6 +45,7 @@ def build_steps(meta: list[dict], scores: list[dict], judges: dict[str, list[dic
             code_hash=s["code_hash"], cost_usd=m["cost_usd"] or 0.0,
             judge_cost_usd=prices.get("judge", {}).get(m["iter"], 0.0),
             judge_same_cost_usd=prices.get("judge_same", {}).get(m["iter"], 0.0),
+            judge_in_loop=m.get("condition") == "C_judge",
             tokens=sum(m.get(k) or 0 for k in ("input_tokens", "cache_creation_tokens",
                                                  "cache_read_tokens", "output_tokens")),
         ))
@@ -62,7 +63,11 @@ def evaluate(run_dir: Path, use_judge: bool, log: bool = True) -> list[dict]:
     scored = scores_path(run_dir)
     scores = load_jsonl(scored) if scored else score_run(run_dir)
     judges: dict[str, list[dict]] = {}
-    for name in JUDGES if use_judge else ():
+    for name in JUDGES:
+        if not use_judge:   # no new call, but the verdicts already written count (condition C: judge inside the loop)
+            if (run_dir / f"{name}.jsonl").exists():
+                judges[name] = load_jsonl(run_dir / f"{name}.jsonl")
+            continue
         try:
             judges[name] = judge_run(run_dir, name)
         except (OSError, subprocess.SubprocessError) as error:  # no verdict yet: rule skipped, not faked
@@ -70,14 +75,15 @@ def evaluate(run_dir: Path, use_judge: bool, log: bool = True) -> list[dict]:
     steps = build_steps(meta, scores, judges)
     outcomes = replay_all(config.RULES, steps, config.COMBINATION)
     for o in outcomes:
-        o.update(run_id=run_dir.name, task_id=task["id"], type=task["type"], rep=meta[0]["rep"])
+        o.update(run_id=run_dir.name, task_id=task["id"], type=task["type"], rep=meta[0]["rep"],
+                 condition=meta[0].get("condition", "base"))
     (run_dir / config.OUTCOMES_FILE).write_text(json.dumps(outcomes, indent=2), encoding="utf-8")
     if not log:
         return outcomes
 
     with RunLogger(run_dir.name, experiment=config.EXPERIMENT) as run:
         run.config({"task_id": task["id"], "type": task["type"], "rep": meta[0]["rep"],
-                    "agent_model": meta[0]["model"], "agent_effort": meta[0].get("effort"),
+                    "condition": meta[0].get("condition", "base"), "agent_model": meta[0]["model"], "agent_effort": meta[0].get("effort"),
                     "max_iterations": len(meta), "scores_file": (scored or run_dir / config.SCORES_FILE).name, "same_judge": f"{config.SAME_JUDGE_MODEL}-{config.SAME_JUDGE_EFFORT}",
                     "handoff_max_chars": config.HANDOFF_MAX_CHARS, "judge_model": config.JUDGE_MODEL,
                     "combination": "+".join(config.COMBINATION)})
@@ -116,7 +122,7 @@ def evaluate(run_dir: Path, use_judge: bool, log: bool = True) -> list[dict]:
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--all", action="store_true")
-    parser.add_argument("--no-judge", action="store_true")
+    parser.add_argument("--no-judge", action="store_true", help="never call a judge, only read existing verdicts")
     parser.add_argument("--no-mlflow", action="store_true",
                         help="only replay the rules: for runs already in MLflow whose scores did not change")
     parser.add_argument("--only", nargs="*", default=[], help="only the run ids starting with these prefixes")
