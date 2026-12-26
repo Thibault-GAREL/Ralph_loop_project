@@ -1,39 +1,39 @@
 version,task,names,structure,docstrings,no_duplication,nesting,comment
-v001,h1_grades,,,,,,
-v002,h3_password,,,,,,
-v003,h1_grades,,,,,,
-v004,h2_shipping,,,,,,
-v005,h3_password,,,,,,
-v006,h2_shipping,,,,,,
-v007,h4_restock,,,,,,
-v008,h6_logs,,,,,,
-v009,h5_schedule,,,,,,
-v010,h1_grades,,,,,,
-v011,h2_shipping,,,,,,
-v012,h4_restock,,,,,,
-v013,h2_shipping,,,,,,
-v014,h4_restock,,,,,,
-v015,h6_logs,,,,,,
-v016,h5_schedule,,,,,,
-v017,h2_shipping,,,,,,
-v018,h1_grades,,,,,,
-v019,h1_grades,,,,,,
-v020,h1_grades,,,,,,
-v021,h6_logs,,,,,,
-v022,h6_logs,,,,,,
-v023,h5_schedule,,,,,,
-v024,h3_password,,,,,,
-v025,h5_schedule,,,,,,
-v026,h4_restock,,,,,,
-v027,h4_restock,,,,,,
-v028,h5_schedule,,,,,,
-v029,h3_password,,,,,,
-v030,h3_password,,,,,,
-v031,h5_schedule,,,,,,
-v032,h5_schedule,,,,,,
-v033,h3_password,,,,,,
-v034,h2_shipping,,,,,,
-v035,h6_logs,,,,,,
-v036,h6_logs,,,,,,
-v037,h4_restock,,,,,,
-v038,h2_shipping,,,,,,
+v001,h1_grades,2,2,2,2,2,Clear and understable
+v002,h3_password,1,1,2,2,2,"Could be clearer, robust code"
+v003,h1_grades,1,1,2,2,1,Messy and not optimised
+v004,h2_shipping,2,2,2,2,2,Clear pricing rules and easy to follow
+v005,h3_password,0,0,0,1,2,"Hard to understand what a, b, c and d stand for"
+v006,h2_shipping,2,2,2,2,1,"Clear overall, insurance check could be simpler"
+v007,h4_restock,0,0,0,0,1,Messy order calculation and unclear names
+v008,h6_logs,0,1,0,1,1,"Too many abbreviations, everything in one loop"
+v009,h5_schedule,2,1,2,1,2,Room checked twice and events validated several times
+v010,h1_grades,2,2,2,2,2,"Clear and easy to understand, good split of functions"
+v011,h2_shipping,1,2,2,2,2,"Clear pricing logic, some names could be more explicit"
+v012,h4_restock,2,1,2,1,2,Target stock calculated twice
+v013,h2_shipping,0,0,0,0,1,Same weight checks repeated for each destination
+v014,h4_restock,2,2,2,1,2,"Clear order calculation, lead demand computed twice"
+v015,h6_logs,2,1,2,1,2,Well documented but too much going on in summarize
+v016,h5_schedule,2,1,2,2,1,"Clear conflict rules, main loop could be simpler"
+v017,h2_shipping,2,2,2,2,1,Easy to follow apart from the nested insurance check
+v018,h1_grades,2,2,2,2,2,Clear grading rules and well explained functions
+v019,h1_grades,1,1,2,2,2,"Clearer main loop, student result function does too much"
+v020,h1_grades,0,0,0,0,0,Messy grade conditions and unclear variables
+v021,h6_logs,2,2,2,2,2,Clear separation between reading logs and computing results
+v022,h6_logs,2,1,2,1,2,Clear names but parsing and counting are mixed together
+v023,h5_schedule,1,1,2,2,1,"Repeated event checks, classify and label could be clearer"
+v024,h3_password,1,1,2,2,2,"Good documentation, names and character checks could be clearer"
+v025,h5_schedule,2,2,2,2,1,"Clear split of conflict types, nested loops could be simplified"
+v026,h4_restock,2,1,2,2,1,Manual rounding and two passes to sort priorities
+v027,h4_restock,2,1,2,2,1,"Priority sorting is clear, rounding could be simpler"
+v028,h5_schedule,1,1,2,2,1,Clear early returns but too many checks inside the loops
+v029,h3_password,2,1,2,2,2,"Clear checks, character types counted twice"
+v030,h3_password,2,1,2,1,2,Character count repeated and minimum hardcoded in the message
+v031,h5_schedule,1,0,0,0,0,Very nested conditions and repeated sorting of names
+v032,h5_schedule,2,1,2,2,2,Clear conflict checks but events validated several times
+v033,h3_password,1,1,2,2,2,"Some names are too short, clear error messages"
+v034,h2_shipping,1,2,2,1,2,Clear pricing rules but FR is hardcoded several times
+v035,h6_logs,2,1,2,1,2,Long main function and repeated result format
+v036,h6_logs,2,2,2,1,2,"Clear parsing, same result fields written twice"
+v037,h4_restock,2,2,2,2,2,Clear order calculation and easy to follow priorities
+v038,h2_shipping,1,2,2,2,2,"Well structured, destination names could be clearer"
