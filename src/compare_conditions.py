@@ -24,7 +24,7 @@ from collections import defaultdict
 from pathlib import Path
 
 from src.config import config
-from src.evaluate import build_steps, load_jsonl
+from src.evaluate import build_steps, load_jsonl, load_meta
 from src.judge import JUDGES
 from src.rules import replay
 from src.run_logger import RunLogger
@@ -45,7 +45,7 @@ def plan_rewritten(run_dir: Path, last: int) -> bool:
 
 
 def measure(run_dir: Path) -> dict:
-    meta = load_jsonl(run_dir / "iterations.jsonl")
+    meta = load_meta(run_dir)
     scores = load_jsonl(scores_path(run_dir))
     judges = {name: load_jsonl(run_dir / f"{name}.jsonl") for name in JUDGES}
     steps = build_steps(meta, scores, judges)

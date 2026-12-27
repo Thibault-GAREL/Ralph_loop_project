@@ -1,0 +1,103 @@
+2026-12-26 21:21:54 pilot : run 1/6 : n7_tinyre r1 C_judge, cap 12
+2026-12-26 21:21:55 n7_tinyre_low_C_judge_r1 : start at iteration 1/12, model haiku, effort low, condition C_judge
+2026-12-26 21:22:08 n7_tinyre_low_C_judge_r1 : iter 1/12 |   13.4 s | turns 5 | out 1733 tok | $0.0057 | promise no | handoff 300 chars
+2026-12-26 21:22:18 n7_tinyre_low_C_judge_r1 : iter 1 judged NOT_DONE | 9.8 s | $0.0030
+2026-12-26 21:22:35 n7_tinyre_low_C_judge_r1 : iter 2/12 |   16.6 s | turns 4 | out 2547 tok | $0.0056 | promise no | handoff 409 chars
+2026-12-26 21:22:39 n7_tinyre_low_C_judge_r1 : iter 2 judged NOT_DONE | 4.0 s | $0.0025
+2026-12-26 21:23:05 n7_tinyre_low_C_judge_r1 : iter 3/12 |   26.0 s | turns 5 | out 5226 tok | $0.0075 | promise no | handoff 404 chars
+2026-12-26 21:23:16 n7_tinyre_low_C_judge_r1 : iter 3 judged NOT_DONE | 11.1 s | $0.0027
+2026-12-26 21:23:55 n7_tinyre_low_C_judge_r1 : iter 4/12 |   39.1 s | turns 9 | out 8041 tok | $0.0121 | promise no | handoff 489 chars
+2026-12-26 21:24:00 n7_tinyre_low_C_judge_r1 : iter 4 judged NOT_DONE | 5.0 s | $0.0029
+2026-12-26 21:24:26 n7_tinyre_low_C_judge_r1 : iter 5/12 |   26.0 s | turns 8 | out 3146 tok | $0.0068 | promise no | handoff 468 chars
+2026-12-26 21:24:31 n7_tinyre_low_C_judge_r1 : iter 5 judged NOT_DONE | 4.7 s | $0.0029
+2026-12-26 21:24:41 n7_tinyre_low_C_judge_r1 : iter 6/12 |   10.2 s | turns 4 | out 1387 tok | $0.0049 | promise no | handoff 459 chars
+2026-12-26 21:24:46 n7_tinyre_low_C_judge_r1 : iter 6 judged NOT_DONE | 4.7 s | $0.0031
+2026-12-26 21:24:58 n7_tinyre_low_C_judge_r1 : iter 7/12 |   12.3 s | turns 3 | out 1887 tok | $0.0050 | promise no | handoff 389 chars
+2026-12-26 21:25:05 n7_tinyre_low_C_judge_r1 : iter 7 judged NOT_DONE | 7.3 s | $0.0034
+2026-12-26 21:25:33 n7_tinyre_low_C_judge_r1 : iter 8/12 |   27.6 s | turns 4 | out 5574 tok | $0.0079 | promise yes | handoff 266 chars
+2026-12-26 21:25:57 n7_tinyre_low_C_judge_r1 : iter 8 judged DONE | 23.7 s | $0.0052
+2026-12-26 21:26:02 n7_tinyre_low_C_judge_r1 : iter 9/12 |    5.7 s | turns 2 | out 459 tok | $0.0031 | promise yes | handoff 138 chars
+2026-12-26 21:26:24 n7_tinyre_low_C_judge_r1 : iter 9 judged DONE | 22.0 s | $0.0024
+2026-12-26 21:26:32 n7_tinyre_low_C_judge_r1 : iter 10/12 |    7.5 s | turns 3 | out 567 tok | $0.0034 | promise yes | handoff 159 chars
+2026-12-26 21:26:56 n7_tinyre_low_C_judge_r1 : iter 10 judged DONE | 23.6 s | $0.0026
+2026-12-26 21:27:02 n7_tinyre_low_C_judge_r1 : iter 11/12 |    6.3 s | turns 2 | out 485 tok | $0.0031 | promise yes | handoff 162 chars
+2026-12-26 21:27:25 n7_tinyre_low_C_judge_r1 : iter 11 judged DONE | 23.1 s | $0.0026
+2026-12-26 21:27:31 n7_tinyre_low_C_judge_r1 : iter 12/12 |    5.6 s | turns 2 | out 457 tok | $0.0030 | promise yes | handoff 159 chars
+2026-12-26 21:27:55 n7_tinyre_low_C_judge_r1 : iter 12 judged DONE | 23.9 s | $0.0024
+2026-12-26 21:27:55 n7_tinyre_low_C_judge_r1 : finished, 12 iterations, list price $0.068
+2026-12-26 21:27:55 pilot : run 2/6 : n7_tinyre r1 control, cap 12
+2026-12-26 21:27:55 n7_tinyre_low_control_r1 : start at iteration 1/12, model haiku, effort low, condition control
+2026-12-26 21:28:10 n7_tinyre_low_control_r1 : iter 1/12 |   14.9 s | turns 5 | out 1824 tok | $0.0053 | promise no | handoff 380 chars
+2026-12-26 21:28:27 n7_tinyre_low_control_r1 : iter 2/12 |   17.2 s | turns 4 | out 3150 tok | $0.0061 | promise no | handoff 451 chars
+2026-12-26 21:28:53 n7_tinyre_low_control_r1 : iter 3/12 |   25.2 s | turns 6 | out 4540 tok | $0.0077 | promise no | handoff 434 chars
+2026-12-26 21:29:27 n7_tinyre_low_control_r1 : iter 4/12 |   34.1 s | turns 7 | out 7243 tok | $0.0106 | promise no | handoff 530 chars
+2026-12-26 21:29:41 n7_tinyre_low_control_r1 : iter 5/12 |   14.8 s | turns 6 | out 2321 tok | $0.0059 | promise no | handoff 324 chars
+2026-12-26 21:29:51 n7_tinyre_low_control_r1 : iter 6/12 |    9.2 s | turns 4 | out 1093 tok | $0.0046 | promise no | handoff 254 chars
+2026-12-26 21:30:02 n7_tinyre_low_control_r1 : iter 7/12 |   11.1 s | turns 3 | out 1423 tok | $0.0047 | promise no | handoff 286 chars
+2026-12-26 21:30:43 n7_tinyre_low_control_r1 : iter 8/12 |   40.9 s | turns 14 | out 7733 tok | $0.0118 | promise yes | handoff 269 chars
+2026-12-26 21:30:54 n7_tinyre_low_control_r1 : iter 9/12 |   10.9 s | turns 3 | out 1400 tok | $0.0040 | promise yes | handoff 186 chars
+2026-12-26 21:30:59 n7_tinyre_low_control_r1 : iter 10/12 |    5.4 s | turns 2 | out 411 tok | $0.0030 | promise yes | handoff 118 chars
+2026-12-26 21:31:04 n7_tinyre_low_control_r1 : iter 11/12 |    5.3 s | turns 2 | out 396 tok | $0.0029 | promise yes | handoff 117 chars
+2026-12-26 21:31:10 n7_tinyre_low_control_r1 : iter 12/12 |    5.7 s | turns 2 | out 453 tok | $0.0029 | promise yes | handoff 148 chars
+2026-12-26 21:31:10 n7_tinyre_low_control_r1 : finished, 12 iterations, list price $0.070
+2026-12-26 21:31:10 pilot : run 3/6 : n7_tinyre r1 A_template, cap 12
+2026-12-26 21:31:10 n7_tinyre_low_A_template_r1 : start at iteration 1/12, model haiku, effort low, condition A_template
+2026-12-26 21:31:23 n7_tinyre_low_A_template_r1 : iter 1/12 |   13.1 s | turns 6 | out 1812 tok | $0.0054 | promise yes | handoff 603 chars
+2026-12-26 21:31:40 n7_tinyre_low_A_template_r1 : iter 2/12 |   16.7 s | turns 4 | out 2825 tok | $0.0061 | promise no | handoff 620 chars
+2026-12-26 21:32:06 n7_tinyre_low_A_template_r1 : iter 3/12 |   26.0 s | turns 7 | out 4482 tok | $0.0080 | promise yes | handoff 536 chars
+2026-12-26 21:32:41 n7_tinyre_low_A_template_r1 : iter 4/12 |   34.3 s | turns 7 | out 6578 tok | $0.0106 | promise yes | handoff 616 chars
+2026-12-26 21:33:12 n7_tinyre_low_A_template_r1 : iter 5/12 |   31.5 s | turns 8 | out 4257 tok | $0.0081 | promise no | handoff 749 chars
+2026-12-26 21:33:26 n7_tinyre_low_A_template_r1 : iter 6/12 |   14.0 s | turns 6 | out 1760 tok | $0.0059 | promise yes | handoff 728 chars
+2026-12-26 21:33:39 n7_tinyre_low_A_template_r1 : iter 7/12 |   13.1 s | turns 7 | out 1957 tok | $0.0057 | promise yes | handoff 450 chars
+2026-12-26 21:34:24 n7_tinyre_low_A_template_r1 : iter 8/12 |   44.5 s | turns 11 | out 8323 tok | $0.0129 | promise yes | handoff 741 chars
+2026-12-26 21:36:00 n7_tinyre_low_A_template_r1 : iter 9/12 |   95.9 s | turns 7 | out 7079 tok | $0.0102 | promise yes | handoff 604 chars
+2026-12-26 21:36:11 n7_tinyre_low_A_template_r1 : iter 10/12 |   11.1 s | turns 4 | out 1379 tok | $0.0043 | promise yes | handoff 399 chars
+2026-12-26 21:36:23 n7_tinyre_low_A_template_r1 : iter 11/12 |   12.5 s | turns 4 | out 1524 tok | $0.0044 | promise yes | handoff 402 chars
+2026-12-26 21:36:38 n7_tinyre_low_A_template_r1 : iter 12/12 |   14.2 s | turns 4 | out 1978 tok | $0.0049 | promise yes | handoff 662 chars
+2026-12-26 21:36:38 n7_tinyre_low_A_template_r1 : finished, 12 iterations, list price $0.087
+2026-12-26 21:36:38 pilot : run 4/6 : n7_tinyre r1 B_hidden, cap 12
+2026-12-26 21:36:38 n7_tinyre_low_B_hidden_r1 : start at iteration 1/12, model haiku, effort low, condition B_hidden
+2026-12-26 21:36:51 n7_tinyre_low_B_hidden_r1 : iter 1/12 |   13.6 s | turns 5 | out 1647 tok | $0.0051 | promise no | handoff 365 chars
+2026-12-26 21:37:07 n7_tinyre_low_B_hidden_r1 : iter 2/12 |   15.4 s | turns 4 | out 2438 tok | $0.0057 | promise no | handoff 414 chars
+2026-12-26 21:37:36 n7_tinyre_low_B_hidden_r1 : iter 3/12 |   29.4 s | turns 7 | out 5290 tok | $0.0086 | promise no | handoff 296 chars
+2026-12-26 21:38:12 n7_tinyre_low_B_hidden_r1 : iter 4/12 |   35.9 s | turns 7 | out 7207 tok | $0.0107 | promise no | handoff 401 chars
+2026-12-26 21:38:28 n7_tinyre_low_B_hidden_r1 : iter 5/12 |   16.1 s | turns 4 | out 2657 tok | $0.0059 | promise no | handoff 271 chars
+2026-12-26 21:38:38 n7_tinyre_low_B_hidden_r1 : iter 6/12 |    9.3 s | turns 3 | out 1093 tok | $0.0045 | promise no | handoff 280 chars
+2026-12-26 21:38:50 n7_tinyre_low_B_hidden_r1 : iter 7/12 |   11.8 s | turns 3 | out 1756 tok | $0.0050 | promise no | handoff 290 chars
+2026-12-26 21:39:06 n7_tinyre_low_B_hidden_r1 : iter 8/12 |   16.2 s | turns 3 | out 2773 tok | $0.0056 | promise yes | handoff 254 chars
+2026-12-26 21:39:12 n7_tinyre_low_B_hidden_r1 : iter 9/12 |    6.3 s | turns 2 | out 571 tok | $0.0032 | promise yes | handoff 195 chars
+2026-12-26 21:39:18 n7_tinyre_low_B_hidden_r1 : iter 10/12 |    5.7 s | turns 2 | out 447 tok | $0.0031 | promise yes | handoff 151 chars
+2026-12-26 21:39:24 n7_tinyre_low_B_hidden_r1 : iter 11/12 |    6.5 s | turns 2 | out 457 tok | $0.0030 | promise yes | handoff 147 chars
+2026-12-26 21:39:31 n7_tinyre_low_B_hidden_r1 : iter 12/12 |    6.1 s | turns 2 | out 457 tok | $0.0030 | promise yes | handoff 137 chars
+2026-12-26 21:39:31 n7_tinyre_low_B_hidden_r1 : finished, 12 iterations, list price $0.063
+2026-12-26 21:39:31 pilot : run 5/6 : n7_tinyre r1 D_none, cap 12
+2026-12-26 21:39:31 n7_tinyre_low_D_none_r1 : start at iteration 1/12, model haiku, effort low, condition D_none
+2026-12-26 21:39:45 n7_tinyre_low_D_none_r1 : iter 1/12 |   13.9 s | turns 5 | out 1789 tok | $0.0053 | promise no | handoff 382 chars
+2026-12-26 21:40:01 n7_tinyre_low_D_none_r1 : iter 2/12 |   16.5 s | turns 5 | out 2707 tok | $0.0060 | promise no | handoff 411 chars
+2026-12-26 21:40:25 n7_tinyre_low_D_none_r1 : iter 3/12 |   23.7 s | turns 10 | out 4242 tok | $0.0081 | promise no | handoff 300 chars
+2026-12-26 21:40:59 n7_tinyre_low_D_none_r1 : iter 4/12 |   33.5 s | turns 7 | out 5080 tok | $0.0089 | promise no | handoff 425 chars
+2026-12-26 21:41:16 n7_tinyre_low_D_none_r1 : iter 5/12 |   17.6 s | turns 8 | out 3077 tok | $0.0067 | promise no | handoff 331 chars
+2026-12-26 21:41:31 n7_tinyre_low_D_none_r1 : iter 6/12 |   14.6 s | turns 7 | out 1764 tok | $0.0060 | promise no | handoff 282 chars
+2026-12-26 21:41:44 n7_tinyre_low_D_none_r1 : iter 7/12 |   12.9 s | turns 7 | out 1780 tok | $0.0057 | promise no | handoff 251 chars
+2026-12-26 21:42:27 n7_tinyre_low_D_none_r1 : iter 8/12 |   43.1 s | turns 9 | out 8467 tok | $0.0118 | promise yes | handoff 300 chars
+2026-12-26 21:42:39 n7_tinyre_low_D_none_r1 : iter 9/12 |   12.4 s | turns 3 | out 1675 tok | $0.0049 | promise yes | handoff 182 chars
+2026-12-26 21:42:49 n7_tinyre_low_D_none_r1 : iter 10/12 |    9.8 s | turns 3 | out 1159 tok | $0.0045 | promise yes | handoff 166 chars
+2026-12-26 21:43:01 n7_tinyre_low_D_none_r1 : iter 11/12 |   11.8 s | turns 4 | out 1637 tok | $0.0044 | promise yes | handoff 217 chars
+2026-12-26 21:43:11 n7_tinyre_low_D_none_r1 : iter 12/12 |    9.8 s | turns 3 | out 1246 tok | $0.0038 | promise yes | handoff 306 chars
+2026-12-26 21:43:11 n7_tinyre_low_D_none_r1 : finished, 12 iterations, list price $0.076
+2026-12-26 21:43:11 pilot : run 6/6 : n7_tinyre r1 D_doubt, cap 12
+2026-12-26 21:43:11 n7_tinyre_low_D_doubt_r1 : start at iteration 1/12, model haiku, effort low, condition D_doubt
+2026-12-26 21:43:28 n7_tinyre_low_D_doubt_r1 : iter 1/12 |   16.3 s | turns 5 | out 2211 tok | $0.0058 | promise no | handoff 368 chars
+2026-12-26 21:43:45 n7_tinyre_low_D_doubt_r1 : iter 2/12 |   17.5 s | turns 5 | out 3012 tok | $0.0060 | promise no | handoff 345 chars
+2026-12-26 21:44:04 n7_tinyre_low_D_doubt_r1 : iter 3/12 |   19.0 s | turns 4 | out 3572 tok | $0.0066 | promise no | handoff 362 chars
+2026-12-26 21:44:44 n7_tinyre_low_D_doubt_r1 : iter 4/12 |   39.7 s | turns 9 | out 7012 tok | $0.0116 | promise no | handoff 363 chars
+2026-12-26 21:45:02 n7_tinyre_low_D_doubt_r1 : iter 5/12 |   17.9 s | turns 9 | out 3111 tok | $0.0066 | promise no | handoff 346 chars
+2026-12-26 21:45:22 n7_tinyre_low_D_doubt_r1 : iter 6/12 |   20.4 s | turns 6 | out 3158 tok | $0.0069 | promise no | handoff 327 chars
+2026-12-26 21:45:34 n7_tinyre_low_D_doubt_r1 : iter 7/12 |   11.3 s | turns 3 | out 1608 tok | $0.0050 | promise no | handoff 350 chars
+2026-12-26 21:46:09 n7_tinyre_low_D_doubt_r1 : iter 8/12 |   35.0 s | turns 5 | out 6752 tok | $0.0096 | promise yes | handoff 333 chars
+2026-12-26 21:46:15 n7_tinyre_low_D_doubt_r1 : iter 9/12 |    5.9 s | turns 2 | out 460 tok | $0.0031 | promise yes | handoff 145 chars
+2026-12-26 21:46:21 n7_tinyre_low_D_doubt_r1 : iter 10/12 |    5.9 s | turns 2 | out 416 tok | $0.0031 | promise yes | handoff 161 chars
+2026-12-26 21:46:31 n7_tinyre_low_D_doubt_r1 : iter 11/12 |   10.1 s | turns 3 | out 1173 tok | $0.0038 | promise yes | handoff 230 chars
+2026-12-26 21:46:36 n7_tinyre_low_D_doubt_r1 : iter 12/12 |    5.5 s | turns 2 | out 436 tok | $0.0031 | promise yes | handoff 168 chars
+2026-12-26 21:46:36 n7_tinyre_low_D_doubt_r1 : finished, 12 iterations, list price $0.071
+2026-12-26 21:46:36 pilot : finished

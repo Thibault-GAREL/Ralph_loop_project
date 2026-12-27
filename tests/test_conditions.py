@@ -138,3 +138,14 @@ def test_difference_is_per_task_and_says_when_it_is_not_conclusive():
     table = {(t["condition"], t["metric"]): t for t in cc.compare(base + better + mixed, "base")}
     assert table["B_hidden", "correct_at_cap"]["difference"] == 1 and table["B_hidden", "correct_at_cap"]["conclusive"]
     assert not table["D_none", "correct_at_cap"]["conclusive"]
+
+
+def test_a_quoted_promise_is_not_a_promise(tmp_path):
+    from src.evaluate import load_meta
+    texts = ["`<promise>DONE</promise>` is withheld because the suite does not pass.",
+             "All done.\n\n<promise>DONE</promise>", "<handoff>x</handoff>\n<promise>DONE</promise>\n"]
+    (tmp_path / "iterations.jsonl").write_text(
+        "\n".join(json.dumps({"iter": i, "promise": True}) for i in (1, 2, 3)), encoding="utf-8")
+    for i, text in enumerate(texts, 1):
+        (tmp_path / f"iter_{i:02d}.jsonl").write_text(json.dumps({"type": "result", "result": text}), encoding="utf-8")
+    assert [m["promise"] for m in load_meta(tmp_path)] == [False, True, True]

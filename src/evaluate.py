@@ -16,6 +16,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 import subprocess
 from pathlib import Path
 
@@ -28,6 +29,36 @@ from src.score import score_run, scores_path
 
 def load_jsonl(path: Path) -> list[dict]:
     return [json.loads(x) for x in path.read_text(encoding="utf-8").splitlines()] if path.exists() else []
+
+
+def final_message(transcript: Path) -> str | None:
+    """Text of the last message of one iteration, or None without a transcript."""
+    if not transcript.exists():
+        return None
+    text = None
+    for line in transcript.read_text(encoding="utf-8", errors="replace").splitlines():
+        if '"result"' in line:
+            try:
+                event = json.loads(line)
+            except json.JSONDecodeError:
+                continue
+            if event.get("type") == "result":
+                text = str(event.get("result") or "")
+    return text
+
+
+def load_meta(run_dir: Path) -> list[dict]:
+    """iterations.jsonl, with the promise read again: the prompt asks for an exact line.
+
+    ralph.py also counted a tag quoted inside a sentence ("<promise>DONE</promise> is withheld because...").
+    That happened only in condition A. The log keeps the first reading, nothing is rewritten.
+    """
+    meta = load_jsonl(run_dir / "iterations.jsonl")
+    for m in meta:
+        text = final_message(run_dir / f"iter_{m['iter']:02d}.jsonl")
+        if text is not None:
+            m["promise"] = bool(re.search(r"^[ \t]*<promise>\s*DONE\s*</promise>[ \t]*$", text, re.M))
+    return meta
 
 
 def build_steps(meta: list[dict], scores: list[dict], judges: dict[str, list[dict]]) -> list[Step]:
@@ -57,7 +88,7 @@ def rate(result: dict) -> float:
 
 
 def evaluate(run_dir: Path, use_judge: bool, log: bool = True) -> list[dict]:
-    meta = load_jsonl(run_dir / "iterations.jsonl")
+    meta = load_meta(run_dir)
     task = json.loads((config.TASKS_DIR / meta[0]["task_id"] / "task.json").read_text(encoding="utf-8"))
     print(f"{run_dir.name} ({task['type']})", flush=True)
     scored = scores_path(run_dir)
