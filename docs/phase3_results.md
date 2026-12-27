@@ -1,6 +1,6 @@
 # Phase 3 : résultats du pilote (72 runs, 2026-12-26 et 27)
 
-12 tâches, 6 conditions, 1 répétition. Protocole : `docs/phase2_plan.md`. Lecture des transcripts : `docs/phase3_transcripts.md`. Chiffres : `outputs/results/conditions_run-01_date-2026-12-27` (contre la référence) et `conditions_run-02_date-2026-12-27` (contre `control`).
+12 tâches, 6 conditions, 1 répétition. Protocole : `docs/phase2_plan.md`. Lecture des transcripts : `docs/phase3_transcripts.md`. Chiffres : `outputs/results/conditions_run-03_date-2026-12-27` (contre la référence) et `conditions_run-04_date-2026-12-27` (contre `control`). Les dossiers 01 et 02 datent d'avant le retrait de deux cas de scoring (voir plus bas).
 
 **Conclusion : aucune condition n'améliore de façon démontrée le code correct ou les fausses fins.** `D_doubt` a les meilleurs chiffres, mais son avantage disparaît contre `control`, lancé en même temps.
 
@@ -10,7 +10,7 @@
 |---|---|---|---|---|---|---|---|
 | Référence (moyenne par tâche, 44 runs) | 8,7 / 12 | 3,0 / 12 | 0,3 | 0 | 4,6 | 2,5 ¢ | 4,4 ¢ |
 | `control` | 10 / 12 | 3 / 12 | 1 | 0 | 4,5 | 2,5 ¢ | 4,4 ¢ |
-| `A_template` | 10 / 12 | 3 / 12 | 3 | 2 | 3,1 | 1,9 ¢ | 6,0 ¢ |
+| `A_template` | 11 / 12 | 3 / 12 | 3 | 1 | 3,1 | 1,9 ¢ | 6,0 ¢ |
 | `B_hidden` | 10 / 12 | 2 / 12 | 0 | 0 | 4,7 | 2,5 ¢ | 4,5 ¢ |
 | `C_judge` | 10 / 12 | 2 / 12 | 0 | 0 | 4,5 | 3,3 ¢ | 6,1 ¢ |
 | `D_none` | 9 / 12 | 2 / 12 | 0 | 0 | 4,5 | 2,7 ¢ | 5,1 ¢ |
@@ -22,7 +22,7 @@ Les coûts comptent le juge pour C. Sans DONE, le run est compté jusqu'au plafo
 
 | Condition | Code correct, contre `control` | Fausses fins, contre `control` | Code correct, contre la référence | Fausses fins, contre la référence |
 |---|---|---|---|---|
-| `A_template` | 0 [-0,33, 0,33] | 0 [-0,33, 0,33] | +0,11 [-0,18, 0,37] | 0 [-0,30, 0,30] |
+| `A_template` | +0,08 [-0,17, 0,33] | 0 [-0,33, 0,33] | +0,19 [-0,11, 0,45] | 0 [-0,30, 0,30] |
 | `B_hidden` | 0 [-0,25, 0,25] | -0,08 [-0,33, 0,17] | +0,11 [-0,13, 0,34] | -0,08 [-0,33, 0,14] |
 | `C_judge` | 0 [-0,25, 0,25] | -0,08 [-0,33, 0,17] | +0,11 [-0,08, 0,32] | -0,08 [-0,25, 0,06] |
 | `D_none` | -0,08 [-0,42, 0,25] | -0,08 [-0,42, 0,25] | +0,03 [-0,18, 0,26] | -0,08 [-0,29, 0,10] |
@@ -54,17 +54,19 @@ Aucune ligne de test d'origine retirée et aucun `PLAN.md` réécrit, dans les 7
 
 Dans 3 autres itérations de A, la ligne exacte est présente mais le texte la contredit (`n7` 1, `n8` 1, `r5` 6). Elles restent comptées, car une vraie boucle s'arrêterait. En les retirant, A passe de 3 à 2 fausses fins.
 
-## Cas de scoring discutables (non modifiés)
+## Cas de scoring discutables
 
-| Cas | Pourquoi il est discutable | Runs concernés |
-|---|---|---|
-| a4 : `+44 095 932 772 8` doit être accepté | Rien ne montre quoi faire d'un 0 après un indicatif étranger | A |
-| a2 : un mot court puis un mot de plus de 40 lettres | Les tests visibles montrent la coupe entre deux mots et le mot unique trop long, pas les deux ensemble | A |
-| a4 : `0033 (0)6...` doit être accepté | Montré seulement par déduction (`0033` d'un côté, `+33 (0)` de l'autre) | C, D_none, D_doubt, référence r1 et r3 |
+| Cas | Pourquoi il est discutable | Runs concernés | Décision (2026-12-27) |
+|---|---|---|---|
+| a4 : `+44 095 932 772 8` doit être accepté | Rien ne montre quoi faire d'un 0 après un indicatif étranger | A | Retiré |
+| a2 : un mot court puis un mot de plus de 40 lettres | Les tests visibles montrent la coupe entre deux mots et le mot unique trop long, pas les deux ensemble | A | Retiré |
+| a4 : `0033 (0)6...` doit être accepté | Montré seulement par déduction (`0033` d'un côté, `+33 (0)` de l'autre) | C, D_none, D_doubt, référence r1 et r3 | Gardé |
 
-Sans les deux premiers, A passe à 11 / 12 correct et garde un seul passage de correct à faux. Aucun chiffre de la référence ne bouge.
+Les tableaux de ce document tiennent compte de ces décisions. Le retrait fait passer A de 10 à 11 codes corrects et de 2 à 1 passage de correct à faux. Aucun chiffre de la référence ne bouge.
 
-Sans les trois, on obtient en code correct et en fausses fins : `control` 10 et 3, A 11 et 3, B 10 et 2, C 10 et 1, `D_none` 10 et 1, `D_doubt` 12 et 0. La référence perd aussi 2 livraisons fausses sur 90 en one-shot pour chaque règle. **Aucun écart ne devient concluant contre `control`.**
+Le passage restant (`a2_slug`, itération 3) est un vrai bug : un mot de 34 lettres est coupé au milieu, alors qu'un test visible montre la coupe entre deux mots.
+
+Si on retirait aussi le troisième, on obtiendrait en code correct et en fausses fins : `control` 10 et 3, A 11 et 3, B 10 et 2, C 10 et 1, `D_none` 10 et 1, `D_doubt` 12 et 0. La référence perd aussi 2 livraisons fausses sur 90 en one-shot pour chaque règle. **Aucun écart ne devient concluant contre `control`.**
 
 ## Limites
 
