@@ -21,6 +21,13 @@ other scenario stays exactly the same.
 
     python -m src.build_tasks            # (re)build every spec'd task
     python -m src.build_tasks m          # only the ids starting with m
+    python -m src.build_tasks m7 --scoring-only   # reference, mutants and scoring tests only
+
+A spec may define `added`: {name: [bodies]}, scenarios added after the runs. They go to their own test
+class, so the fixed and random scenarios written before stay exactly the same.
+
+Use --scoring-only on every task the agent already ran: nothing the agent or the rule "hidden" saw
+(PROMPT.md, workspace/, hidden_tests/) is rewritten, so the logged runs stay comparable.
 """
 
 from __future__ import annotations
@@ -149,6 +156,20 @@ class TestAgainstOracle(unittest.TestCase):
             self.assertEqual(run(body, agent), run(body, oracle), msg=body)
 '''
 
+ADDED_TEMPLATE = '''
+
+ADDED = {added}
+
+
+class TestAddedCases(unittest.TestCase):
+    """Cases added after the runs, each one written in the prompt or the plan (docs/verification_log.md)."""
+
+    def check(self, name):
+        for body in ADDED[name]:
+            self.assertEqual(run(body, agent), run(body, oracle), msg=body)
+'''
+
+
 STRUCTURE_TEMPLATE = '''"""Structural proxy of readability: logged for analysis, never part of the scoring."""
 
 import ast
@@ -265,7 +286,7 @@ class TestNoForbiddenModule(unittest.TestCase):
 '''
 
 
-def build(spec: dict) -> None:
+def build(spec: dict, scoring_only: bool = False) -> None:
     if "steps" in spec:
         spec = flatten_steps(spec)
     oid = spec["id"]
@@ -276,6 +297,8 @@ def build(spec: dict) -> None:
     oracle = load_module("oracle", oracle_source)
 
     def write(rel: str, text: str) -> None:
+        if scoring_only and not rel.startswith(("reference/", "mutants/", "scoring_tests/")):
+            return
         path = folder / rel
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(textwrap.dedent(text).lstrip("\n") if rel.endswith(".md") else text, encoding="utf-8")
@@ -340,6 +363,12 @@ def build(spec: dict) -> None:
         scoring += STEP_TEMPLATE.format(steps=repr(entries))
         scoring += "".join(f"\n    def test_step{k}(self):\n        self.check({k})\n"
                            for k in range(1, len(spec["steps"]) + 1))
+    added = {n: [textwrap.dedent(b).strip() for b in bodies] for n, bodies in spec.get("added", {}).items()}
+    if any(unshown(b) for bodies in added.values() for b in bodies):
+        raise ValueError(f"{oid}: an added case is marked unshown")
+    if added:
+        scoring += ADDED_TEMPLATE.format(added=repr(added))
+        scoring += "".join(f"\n    def test_added_{n}(self):\n        self.check({n!r})\n" for n in added)
     write(f"scoring_tests/test_{module}_scoring.py", scoring + forbid_tests)
 
     for name, edits in spec.get("mutants", {}).items():
@@ -350,7 +379,7 @@ def build(spec: dict) -> None:
             source = source.replace(old, new)
         write(f"mutants/{name}/{module}.py", source)
     print(f"built {oid:<28} visible {len(spec['visible'])}  hidden {len(spec['hidden'])}  "
-          f"fixed {len(fixed)}  dropped {len(spec['hidden']) - len(hidden)}  random {spec.get('n_random', 400)}  mutants {len(spec.get('mutants', {}))}")
+          f"fixed {len(fixed)}  added {sum(map(len, added.values()))}  dropped {len(spec['hidden']) - len(hidden)}  random {spec.get('n_random', 400)}  mutants {len(spec.get('mutants', {}))}")
 
 
 def load_specs() -> list[dict]:
@@ -366,10 +395,11 @@ def main() -> None:
     specs = load_specs()
     ids = [s["id"] for s in specs]
     assert len(ids) == len(set(ids)), "duplicate task id"
-    prefixes = tuple(sys.argv[1:])   # optional: only the ids starting with one of them
+    scoring_only = "--scoring-only" in sys.argv
+    prefixes = tuple(a for a in sys.argv[1:] if not a.startswith("--"))   # optional: only these ids
     chosen = [s for s in specs if not prefixes or s["id"].startswith(prefixes)]
     for spec in chosen:
-        build(spec)
+        build(spec, scoring_only)
     print(f"{len(chosen)} tasks built")
 
 

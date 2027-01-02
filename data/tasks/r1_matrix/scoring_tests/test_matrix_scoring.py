@@ -80,3 +80,17 @@ class TestAgainstOracle(unittest.TestCase):
             if unshown(body):  # convention never shown to the agent
                 continue
             self.assertEqual(run(body, agent), run(body, oracle), msg=body)
+
+
+ADDED = {'bad_n_or_k_is_value_error': ["return identity('2')", 'return identity(2.0)', 'return identity(None)', "return power([[1, 2], [3, 4]], '2')", 'return power([[1, 2], [3, 4]], 2.0)', 'return power([[1, 2], [3, 4]], None)']}
+
+
+class TestAddedCases(unittest.TestCase):
+    """Cases added after the runs, each one written in the prompt or the plan (docs/verification_log.md)."""
+
+    def check(self, name):
+        for body in ADDED[name]:
+            self.assertEqual(run(body, agent), run(body, oracle), msg=body)
+
+    def test_added_bad_n_or_k_is_value_error(self):
+        self.check('bad_n_or_k_is_value_error')

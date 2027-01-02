@@ -1,0 +1,15 @@
+{
+  "run_id": "s4_semver_low_A_template_r1",
+  "task_id": "s4_semver",
+  "rep": 1,
+  "condition": "A_template",
+  "model": "haiku",
+  "effort": "low",
+  "max_iter": 8,
+  "handoff_chars": 500,
+  "timeout_s": 900,
+  "template_sha256": "6e5cc32b483ab31a0af40fde44d2db0253af42a247183689c208bc00ef077cd4",
+  "judge": null,
+  "claude_version": "2.1.352 (Claude Code)",
+  "started": "2026-12-26T23:20:19"
+}

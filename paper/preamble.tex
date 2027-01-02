@@ -1,0 +1,70 @@
+% Preamble of the report. Layout from the arXiv preprint style (arxiv.sty, bundled),
+% same look as Thibault's report for the course Introduction to Generative Models.
+\usepackage{arxiv}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath}
+\usepackage{newtxtext,newtxmath}
+\renewcommand{\ttdefault}{lmtt}
+\usepackage{microtype}
+\usepackage{graphicx}
+\usepackage{booktabs,tabularx}
+\usepackage[dvipsnames]{xcolor}
+\usepackage{caption}
+\usepackage[most]{tcolorbox}
+\usepackage{enumitem}
+\usepackage{float}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xurl}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepgfplotslibrary{groupplots}
+\usetikzlibrary{arrows.meta,positioning}
+
+% Compact title block
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \vbox{%
+    \hsize\textwidth \linewidth\hsize \centering
+    \hrule height 1.5\p@ \vskip 0.08in
+    {\Large\sc \@title\par}
+    \vskip 0.06in \hrule height 1.5\p@ \vskip 0.06in
+    {\small\textsc{\undertitle}\par}
+    \vskip 0.05in
+    {\normalsize\@author\par}
+    \vskip 0.06in}}
+\makeatother
+
+\setlist{nosep,leftmargin=1.2em}
+\captionsetup{font=small,labelfont=bf,skip=3pt}
+\setcounter{topnumber}{4}
+\setcounter{bottomnumber}{3}
+\setcounter{totalnumber}{6}
+\renewcommand{\textfraction}{0.05}
+\renewcommand{\topfraction}{0.95}
+\setlength{\textfloatsep}{7pt plus 2pt minus 2pt}
+\setlength{\floatsep}{6pt plus 2pt minus 2pt}
+\setlength{\intextsep}{6pt plus 2pt minus 2pt}
+
+% --- colours, as in the slides ------------------------------------------------------------
+\definecolor{ink}{HTML}{1E293B}
+\definecolor{soft}{HTML}{64748B}
+\definecolor{teal}{HTML}{007179}
+\definecolor{orangec}{HTML}{F39100}
+\definecolor{greyc}{HTML}{94A3B8}
+\definecolor{badc}{HTML}{B91C1C}
+\definecolor{goodc}{HTML}{16A34A}
+\definecolor{navy}{HTML}{07426B}
+
+\pgfplotsset{paperplot/.style={
+  axis lines*=left, tick align=outside, tick style={soft}, axis line style={soft},
+  label style={font=\footnotesize}, tick label style={font=\scriptsize},
+  title style={font=\footnotesize\bfseries, yshift=-4pt, text height=1.6ex, text depth=0.4ex},
+  legend style={font=\scriptsize, draw=none, fill=none}}}
+
+% A light box for a concrete example
+\newtcolorbox{examplebox}{colback=black!3,colframe=black!30,boxrule=0.4pt,arc=1pt,left=5pt,right=5pt,top=3pt,bottom=3pt}
+
+% Text still to be checked by the group: visible on purpose, \todo must be gone before submission
+\newcommand{\todo}[1]{\textcolor{badc}{[#1]}}

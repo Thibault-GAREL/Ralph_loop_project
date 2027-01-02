@@ -33,6 +33,9 @@ class Step:
     code_hash: str
     cost_usd: float
     tokens: int
+    judge_cost_usd: float = 0.0        # price of the cross-family judge call of this iteration (0 on Kaggle's free GPU)
+    judge_same_cost_usd: float = 0.0   # price of the Haiku judge call of this iteration
+    judge_in_loop: bool = False        # condition C: the Haiku verdict feeds the next iteration, every rule pays it
 
 
 @dataclass
@@ -47,6 +50,8 @@ class Outcome:
     cost_usd: float          # agent cost up to the delivered iteration
     tokens: int
     judge_calls: int         # judge evaluations this rule needs (0 if it does not use the judge)
+    judge_cost_usd: float    # price of these evaluations
+    total_cost_usd: float    # agent plus judge
 
 
 def fires(rule: str, steps: list[Step], k: int, combination: list[str]) -> bool | None:
@@ -86,8 +91,13 @@ def replay(rule: str, steps: list[Step], combination: list[str]) -> Outcome | No
         category = "true_finish" if real else "false_finish"
     else:
         category = "no_stop_success" if real else "no_stop_failure"
-    uses_judge = rule in ("judge", "judge_same") or (
-        rule == "combination" and any(part.startswith("judge") for part in combination))
+    parts = combination if rule == "combination" else [rule]
+    judges = [part for part in parts if part in ("judge", "judge_same")]
+    done = steps[: delivered + 1]
+    agent_cost = sum(s.cost_usd for s in done)
+    judge_cost = sum(getattr(s, f"{name}_cost_usd") for s in done for name in judges)
+    if "judge_same" not in judges:   # the verdicts already given to the agent, before the delivered iteration
+        judge_cost += sum(s.judge_same_cost_usd for s in done[:-1] if s.judge_in_loop)
     return Outcome(
         rule=rule,
         stop_iter=steps[stop].iter if stop is not None else None,
@@ -96,9 +106,11 @@ def replay(rule: str, steps: list[Step], combination: list[str]) -> Outcome | No
         category=category,
         first_correct=first,
         late_by=(steps[stop].iter - first) if (stop is not None and real and first is not None) else None,
-        cost_usd=round(sum(s.cost_usd for s in steps[: delivered + 1]), 6),
-        tokens=sum(s.tokens for s in steps[: delivered + 1]),
-        judge_calls=(delivered + 1) if uses_judge else 0,
+        cost_usd=round(agent_cost, 6),
+        tokens=sum(s.tokens for s in done),
+        judge_calls=len(done) * len(judges),
+        judge_cost_usd=round(judge_cost, 6),
+        total_cost_usd=round(agent_cost + judge_cost, 6),
     )
 
 

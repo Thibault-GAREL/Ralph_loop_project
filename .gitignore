@@ -84,6 +84,9 @@ NLP and LLM Research Project Guidelines.html
 # nested .git folders would break the outer repo
 outputs/runs/**/workspace/
 
+# Hand-in folder, rebuilt by python -m src.make_submission
+submission/
+
 # LaTeX build artifacts
 paper/*.aux
 paper/*.log

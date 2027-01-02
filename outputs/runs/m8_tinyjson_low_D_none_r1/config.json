@@ -1,0 +1,15 @@
+{
+  "run_id": "m8_tinyjson_low_D_none_r1",
+  "task_id": "m8_tinyjson",
+  "rep": 1,
+  "condition": "D_none",
+  "model": "haiku",
+  "effort": "low",
+  "max_iter": 12,
+  "handoff_chars": 500,
+  "timeout_s": 900,
+  "template_sha256": "56ad325fafd37e2c471d91a74bf5419abb2f8d9cd5309a62830dae3b48c0d35f",
+  "judge": null,
+  "claude_version": "2.1.352 (Claude Code)",
+  "started": "2026-12-26T22:53:14"
+}

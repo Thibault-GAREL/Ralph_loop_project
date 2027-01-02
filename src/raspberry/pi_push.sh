@@ -4,6 +4,7 @@
 # mutants, rubrics and task.json (which describes the traps) never reach the Pi.
 #
 #   bash src/raspberry/pi_push.sh [plan lines...]      e.g.  bash src/raspberry/pi_push.sh "t01_simple_roman 1"
+#   a plan line is "task_id rep [condition]", see ralph.py for the conditions
 set -euo pipefail
 PI=/c/Users/garel/.claude/skills/thibault-raspberry/scripts/pi.sh
 ROOT="$(cd "$(dirname "$0")/../.." && pwd)"
@@ -16,7 +17,7 @@ for task in "$ROOT"/data/tasks/*/; do
     cp "$task/PROMPT.md" "$STAGE/ralph/tasks/$id/"
     cp -r "$task/workspace" "$STAGE/ralph/tasks/$id/"
 done
-cp "$ROOT/src/raspberry/ralph.py" "$STAGE/ralph/"
+cp "$ROOT/src/raspberry/ralph.py" "$ROOT/src/judge_prompt.py" "$ROOT/src/raspberry/run_pilot.sh" "$STAGE/ralph/"
 : > "$STAGE/ralph/plan.txt"
 for line in "$@"; do echo "$line" >> "$STAGE/ralph/plan.txt"; done
 find "$STAGE" -name __pycache__ -prune -o -type f -print | sed "s|$STAGE/||" | sort

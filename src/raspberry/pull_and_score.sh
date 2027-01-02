@@ -6,6 +6,6 @@ PY=/c/0-Code_py_temp/pytorch_py312/Scripts/python.exe
 PI=/c/Users/garel/.claude/skills/thibault-raspberry/scripts/pi.sh
 pattern="^($(echo "$@" | tr ' ' '|'))"
 for run in $(bash "$PI" run 'cd ~/ralph/logs && for d in */; do [ -f "$d/DONE" ] && echo "${d%/}"; done' | grep -E "$pattern"); do
-    [ -f "outputs/runs/$run/scores.jsonl" ] && continue
+    ls "outputs/runs/$run"/scores*.jsonl > /dev/null 2>&1 && continue
     bash src/raspberry/pi_pull.sh "$run" > /dev/null 2>&1 && $PY -m src.score --run "outputs/runs/$run" 2>&1 | tail -1 | sed "s/^/$run /"
 done

@@ -73,7 +73,8 @@ def gen(rng):
 
 
 def unshown(body):
-    return False
+    import re
+    return re.search(r"'(\+|00)(44|49|1|41|39) 0", body) is not None
 
 
 class TestAgainstOracle(unittest.TestCase):

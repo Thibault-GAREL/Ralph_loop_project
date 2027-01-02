@@ -77,7 +77,7 @@ def gen(rng):
 def unshown(body):
     import re
     line = eval(re.fullmatch(r"return parse_row\((.*)\)", body).group(1))
-    return "\t" in line or re.search(r'(^|[,;])\s+"|"\s+([,;]|$)', line) is not None
+    return not line.strip() or "\t" in line or re.search(r'(^|[,;])\s+"|"\s+([,;]|$)', line) is not None
 
 
 class TestAgainstOracle(unittest.TestCase):

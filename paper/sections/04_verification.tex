@@ -1,0 +1,39 @@
+\section{Verifying the AI}\label{sec:verif}
+
+Claude Code (Opus) wrote a part of the code, and the details of the tasks and of the truth tests.
+We chose the question, the rules and what counts as true, and treated each output as a proposal to check.
+We kept a log of these checks in the repository (\texttt{docs/verification\_log.md}, 43 entries). Table~\ref{tab:verif} shows the main ones.
+
+\begin{table}[!htb]
+\centering\footnotesize
+\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.08}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{3.15cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{4.1cm}@{}}
+\toprule
+\textbf{AI output} & \textbf{Check that found the error} & \textbf{Correction} & \textbf{Consequence}\\
+\midrule
+Truth tests, \emph{too strict} & We read the input behind each failing run. Some conventions were never shown to the agent & Written rule (shown, or removed), applied before looking at which rule wins & At least 12 of 21 false finishes of ``agent alone'' were unfair\\
+Truth tests, \emph{too loose} & One wrong run reported by the group, then we ran the code behind the 264 reasons given by judges to refuse ``right'' code & New cases and new mutants for 6 tasks, all runs of these tasks scored again & 8 of 150 runs go from right to wrong (Figure~\ref{fig:audit})\\
+Parser of the Qwen judge & Recount: 55 of 480 answers were neither yes nor no & Verdict read in the cut answer, never guessed, plus a unit test & Silent refusals no longer counted\\
+Prompt of the judges & First verdicts read during the run: Haiku refused right code because ``no step is ticked'' & Judges now see the plan as the agent left it. Run launched again & Without this check, a false bias of the judge\\
+Cost table & Sum of the judge calls up to each stop & Agent and judge costs separated & Haiku judge: 5.3 cents, not 3.6\\
+List of references & Each entry fetched again from arXiv & Authors corrected in two entries & One was our closest related work\\
+\bottomrule
+\end{tabularx}
+\caption{\textbf{Consequential errors of the AI}, how we found them and what they changed.}
+\label{tab:verif}
+\end{table}
+
+\begin{examplebox}\small
+\textbf{Example: how a wrong program was counted as right.}
+Step 3 of the plan says that, inside brackets, \verb|\D| means ``not a digit''.
+In one run the agent wrote the opposite: \verb|match(r'[\D]', '5')| returned \texttt{True}.
+All the visible, hidden and truth tests passed.
+The Haiku judge had refused this code five times (``treated as their positive sets''), and we had counted these refusals as errors \emph{of the judge}.
+We ran the line, saw the bug, added the missing cases and a mutant with this bug, then checked all the other refusals in the same way.
+\end{examplebox}
+
+\textbf{Checks that found nothing.}
+A second script, written without the project's code, recomputes the 1,050 results (150 runs, 7 rules) from the raw logs with no difference.
+Scoring all the saved versions of the 150 runs a second time gives the same verdicts.
+Every reference solution passes the truth tests and every \emph{mutant} (a plausible wrong solution) is rejected.
+\textbf{This is not a proof}: all mutants were already rejected when we found the holes above.

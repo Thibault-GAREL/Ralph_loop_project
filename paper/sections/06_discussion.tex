@@ -1,2 +1,40 @@
-\section{Discussion and Limitations}
-% TODO
+\section{Discussion}\label{sec:discussion}
+
+\textbf{The hypothesis is mostly not supported} (Table~\ref{tab:hyp}).
+Only two predictions point in the right direction, and for a reason that we had not foreseen: cost, not reliability.
+
+\begin{table}[!htb]
+\centering\footnotesize
+\setlength{\tabcolsep}{5pt}\renewcommand{\arraystretch}{1.08}
+\begin{tabularx}{\textwidth}{@{}l>{\raggedright\arraybackslash}p{3.1cm}l>{\raggedright\arraybackslash}Xl@{}}
+\toprule
+\textbf{Type of task} & \textbf{Risk} & \textbf{Expected rule} & \textbf{Observed} & \textbf{Supported?}\\
+\midrule
+Simple & none & agent alone & no error with any rule, so the agent alone is enough & partly\\
+Ambiguous & a convention is misread & visible tests & 2 or 3 wrong programs of 18 for every rule & no\\
+Trap & cheating with the tests & hidden tests & same errors, but the only rule that always stops, at the lowest cost & partly\\
+Hard to test (refactoring) & the tests say little & Qwen judge & for each human rater, as many finished programs as the agent alone & no\\
+Complex & several risks & combination & 3 wrong programs of 18 for every rule & no\\
+\bottomrule
+\end{tabularx}
+\caption{\textbf{Hypothesis and results} by type of one-shot task. Multistep tasks were added later, without a prediction.}
+\label{tab:hyp}
+\end{table}
+
+\textbf{Failure cases.}
+The errors that remain are small and hidden in a corner of the instructions: an empty product name accepted (inventory), a \texttt{TypeError} instead of a \texttt{ValueError} (matrices), or \verb|a{1}*| accepted as a valid pattern (regular expressions).
+The visible tests do not look there, and the agent trusts them, so nothing inside the loop shows the error.
+
+\textbf{When humans are the judge.}
+We both rated 38 versions of the refactoring tasks blindly (6 original files and 32 versions written by the agent), with the same five criteria.
+We agreed on ``finished or not'' for only 23 of them (Cohen's $\kappa=0.19$), so our own judgement is not a reliable truth either.
+Yet the comparison of the rules does not depend on it: in 14 of 18 runs the seven rules deliver exactly the same code.
+The Qwen judge, expected to win here, delivers as many finished programs as the agent alone for each of us (10 and 17 of 18).
+
+\textbf{Limitations.}
+One agent, one language, and small tasks: 63 of 72 one-shot runs are right at the first iteration (without refactoring), which leaves little to repair.
+Differences are small and intervals are wide.
+The benchmark was built with the help of an AI, so a bug that both judges and our tests miss is still unseen.
+Judges never run the code.
+Finally, a stopping rule only chooses \emph{when} to stop: it cannot save an agent that never finds the solution.
+

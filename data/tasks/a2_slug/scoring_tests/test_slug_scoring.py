@@ -58,7 +58,10 @@ def gen(rng):
 
 
 def unshown(body):
-    return False
+    import re
+    title = eval(re.fullmatch(r"return slugify\((.*)\)", body).group(1))
+    words = [w for w in re.split(r"[ ,_-]+", title) if re.search(r"[^\W_]|&", w)]
+    return any(len(w) > 40 for w in words[1:]) and len(words[0]) <= 40
 
 
 class TestAgainstOracle(unittest.TestCase):

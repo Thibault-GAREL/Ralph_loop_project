@@ -60,3 +60,12 @@ def test_twice_needs_same_code_passing_two_iterations():
     assert replay("twice", changed, COMBO).stop_iter == 3
     first_alone = [step(1, visible=True, code="a")]
     assert replay("twice", first_alone, COMBO).stop_iter is None
+
+
+def test_judge_calls_are_paid_by_the_rules_that_use_them():
+    steps = [step(1, visible=True, hidden=True), step(2, visible=True, hidden=True, judge=True, scoring=True)]
+    for s in steps:
+        s.judge_cost_usd, s.judge_same_cost_usd = 0.5, 0.25
+    costs = {rule: replay(rule, steps, COMBO) for rule in ("visible", "judge", "judge_same", "combination")}
+    assert [(o.cost_usd, o.judge_cost_usd, o.total_cost_usd) for o in costs.values()] == [
+        (1.0, 0.0, 1.0), (2.0, 1.0, 3.0), (2.0, 0.5, 2.5), (2.0, 1.0, 3.0)]

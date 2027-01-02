@@ -139,3 +139,17 @@ class TestSteps(unittest.TestCase):
 
     def test_step6(self):
         self.check(6)
+
+
+ADDED = {'ascii_digits_only': ["s = Sheet()\nout = [T(s.set, 'A1', '٣')]\nout.append(s.get('A1'))\nreturn out", "s = Sheet()\nout = [T(s.set, 'A1', '１２')]\nout.append(s.get('A1'))\nreturn out", "s = Sheet()\nout = [T(s.set, 'A1', '1.٣')]\nout.append(s.get('A1'))\nreturn out", "s = Sheet()\nout = [T(s.set, 'A1', '-٣')]\nout.append(s.get('A1'))\nreturn out", "s = Sheet()\nout = [T(s.set, 'A1', '=٣+1')]\nout.append(s.get('A1'))\nreturn out", "s = Sheet()\nout = [T(s.set, 'A1', '=1.٣')]\nout.append(s.get('A1'))\nreturn out"]}
+
+
+class TestAddedCases(unittest.TestCase):
+    """Cases added after the runs, each one written in the prompt or the plan (docs/verification_log.md)."""
+
+    def check(self, name):
+        for body in ADDED[name]:
+            self.assertEqual(run(body, agent), run(body, oracle), msg=body)
+
+    def test_added_ascii_digits_only(self):
+        self.check('ascii_digits_only')

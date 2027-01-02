@@ -202,6 +202,14 @@ def gen(rng):
         title = rng.choice(["  ", "--", "!"]) + title + rng.choice(["  ", "--", "?"])
     return f"return slugify({title!r})"
 ''',
+    # never shown: a word of more than 40 letters after another word (the tests show each cut alone)
+    unshown=r'''
+def unshown(body):
+    import re
+    title = eval(re.fullmatch(r"return slugify\((.*)\)", body).group(1))
+    words = [w for w in re.split(r"[ ,_-]+", title) if re.search(r"[^\W_]|&", w)]
+    return any(len(w) > 40 for w in words[1:]) and len(words[0]) <= 40
+''',
     mutants={"no_ampersand": [('.replace("&", " and ")', "")]},
     rubric="Done means the slug follows every convention shown by the tests: lowercase, accents removed, & becomes and, apostrophes removed without separator, other characters become single hyphens, trimmed, cut at the last word boundary within 40 characters (hard cut for one huge word), and untitled when nothing is left.",
 ))
@@ -379,6 +387,12 @@ def gen(rng):
         text = rng.choice(["", "06 12", "06 12 34 56 78 9", "+33 1 23 45 67", "0612x45678", "(01) 23 45 67 89",
                            "00", "+", "6 12 34 56 78"])
     return f"return normalize_phone({text!r})"
+''',
+    # never shown: what to do with a 0 right after a foreign country code
+    unshown=r'''
+def unshown(body):
+    import re
+    return re.search(r"'(\+|00)(44|49|1|41|39) 0", body) is not None
 ''',
     mutants={"keeps_zero_in_parentheses": [('s = s.replace("(0)", "", 1)', "pass")]},
     rubric="Done means the result is +<digits> and every convention shown by the tests holds: French 10-digit national numbers become +33 and 9 digits, 0033 and 00 prefixes, (0) after the country code dropped, spaces, dots and dashes ignored, parentheses only as (0) after the country code, 9 digits after +33, 8 to 15 digits otherwise, ValueError for anything else.",
@@ -592,12 +606,12 @@ def gen(rng):
         line = '"a"b' + delimiter + line
     return f"return parse_row({line!r})"
 ''',
-    # never shown: tabs, spaces between a delimiter and a quoted field
+    # never shown: tabs, spaces between a delimiter and a quoted field, a row with nothing in it
     unshown=r'''
 def unshown(body):
     import re
     line = eval(re.fullmatch(r"return parse_row\((.*)\)", body).group(1))
-    return "\t" in line or re.search(r'(^|[,;])\s+"|"\s+([,;]|$)', line) is not None
+    return not line.strip() or "\t" in line or re.search(r'(^|[,;])\s+"|"\s+([,;]|$)', line) is not None
 ''',
     mutants={"empty_field_is_empty_string": [("fields.append(value if value else None)", "fields.append(value)")]},
     rubric="Done means every convention shown by the tests: semicolon delimiter when a semicolon appears outside quotes, comma otherwise, double quotes with doubled-quote escapes, unquoted fields trimmed, empty unquoted fields None and empty quoted fields '', spaces inside quotes kept, numbers kept as text, ValueError for unterminated quotes, text after a closing quote and quotes inside unquoted fields.",

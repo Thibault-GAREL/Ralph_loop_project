@@ -1,0 +1,18 @@
+% Five prompts against the reference prompt run at the same time (12 tasks, paired by task)
+\begin{tikzpicture}
+\begin{groupplot}[paperplot, group style={group size=3 by 1, horizontal sep=0.35cm, y descriptions at=edge left},
+  width=0.335\linewidth, height=3.25cm, ymin=0.4, ymax=5.6, ytick={1,...,5}, y tick style={draw=none},
+  yticklabels={Handoff may be wrong, No handoff, Judge feedback, Hidden tests announced, New template},
+  every axis plot/.append style={only marks, mark=*, mark size=1.9pt, teal, mark options={fill=teal}},
+  /pgfplots/error bars/error bar style={line width=0.8pt}]
+  \nextgroupplot[title={Correct at the end $\uparrow$}, xmin=-0.55, xmax=0.55, xtick={-0.5,0,0.5}, xlabel={difference in rate}]
+  \draw[greyc, dashed] (axis cs:0,0.4) -- (axis cs:0,5.6);
+  \addplot+[teal, mark options={fill=teal}, error bars/.cd, x dir=both, x explicit] table[x=d, y=y, x error minus=low, x error plus=high] {data/pilot_correct_at_cap.dat};
+  \nextgroupplot[title={False finishes $\downarrow$}, xmin=-0.55, xmax=0.55, xtick={-0.5,0,0.5}, xlabel={difference in rate}]
+  \draw[greyc, dashed] (axis cs:0,0.4) -- (axis cs:0,5.6);
+  \addplot+[teal, mark options={fill=teal}, error bars/.cd, x dir=both, x explicit] table[x=d, y=y, x error minus=low, x error plus=high] {data/pilot_false_finish.dat};
+  \nextgroupplot[title={Cost of a run $\downarrow$}, xmin=-1, xmax=3, xtick={0,1,2}, xlabel={difference in cents}]
+  \draw[greyc, dashed] (axis cs:0,0.4) -- (axis cs:0,5.6);
+  \addplot+[orangec, mark options={fill=orangec}, error bars/.cd, x dir=both, x explicit] table[x=d, y=y, x error minus=low, x error plus=high] {data/pilot_cost_run_c.dat};
+\end{groupplot}
+\end{tikzpicture}
