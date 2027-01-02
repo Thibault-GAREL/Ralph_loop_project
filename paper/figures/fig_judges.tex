@@ -1,0 +1,10 @@
+\begin{tikzpicture}
+\begin{axis}[paperplot, ybar, bar width=9pt, width=\linewidth, height=4.0cm, ymin=0, ymax=118,
+  xmin=-0.5, xmax=3.5, xtick={0,1,2,3}, xticklabels={Haiku\\one-shot, Qwen\\one-shot, Haiku\\multistep, Qwen\\multistep},
+  xticklabel style={align=center}, ytick={0,50,100}, ylabel={accepted (\%)}, x tick style={draw=none},
+  nodes near coords, nodes near coords style={font=\tiny, text=ink, /pgf/number format/fixed, /pgf/number format/precision=0},
+  legend columns=2, legend style={at={(0.5,1.0)}, anchor=south}, area legend]
+  \addplot[fill=teal, draw=none] table[x=x, y=correct] {data/judges.dat}; \addlegendentry{correct code $\uparrow$~~}
+  \addplot[fill=badc, draw=none] table[x=x, y=wrong] {data/judges.dat}; \addlegendentry{wrong code $\downarrow$}
+\end{axis}
+\end{tikzpicture}

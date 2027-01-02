@@ -1,0 +1,21 @@
+% Wrong code delivered and cost of each rule. Data: make_data.py
+\begin{tikzpicture}
+\begin{groupplot}[paperplot, group style={group size=4 by 1, horizontal sep=0.32cm, y descriptions at=edge left},
+  height=4.15cm, ymin=0.4, ymax=7.6, ytick={1,...,7}, y tick style={draw=none},
+  yticklabels={Twice, Combination, Qwen judge, Haiku judge, Hidden tests, Visible tests, Agent alone},
+  yticklabel style={font=\scriptsize}]
+  \nextgroupplot[width=0.315\linewidth, title={One-shot: wrong code}, xlabel={\% of 90 runs $\downarrow$}, xmin=0, xmax=47, xtick={0,20,40}]
+  \addplot+[only marks, mark=*, mark size=1.9pt, teal, mark options={fill=teal}, error bars/.cd, x dir=both, x explicit, error bar style={line width=0.8pt}]
+    table[x=pct, y=y, x error minus=low, x error plus=high] {data/rules_oneshot.dat};
+  \nextgroupplot[width=0.245\linewidth, title={One-shot: cost}, xlabel={cents per run $\downarrow$}, xmin=0, xmax=6, xbar stacked, bar width=5pt]
+  \addplot[fill=greyc, draw=none] table[x=agent, y=y] {data/rules_oneshot.dat};
+  \addplot[fill=orangec, draw=none] table[x=judge, y=y] {data/rules_oneshot.dat};
+  \nextgroupplot[width=0.315\linewidth, title={Multistep: wrong code}, xlabel={\% of 60 runs $\downarrow$}, xmin=0, xmax=47, xtick={0,20,40}]
+  \addplot+[only marks, mark=*, mark size=1.9pt, teal, mark options={fill=teal}, error bars/.cd, x dir=both, x explicit, error bar style={line width=0.8pt}]
+    table[x=pct, y=y, x error minus=low, x error plus=high] {data/rules_multistep.dat};
+  \addplot+[only marks, mark=*, mark size=2.1pt, badc, mark options={fill=badc}] coordinates {(21.67,6)};
+  \nextgroupplot[width=0.245\linewidth, title={Multistep: cost}, xlabel={cents per run $\downarrow$}, xmin=0, xmax=6, xbar stacked, bar width=5pt]
+  \addplot[fill=greyc, draw=none] table[x=agent, y=y] {data/rules_multistep.dat};
+  \addplot[fill=orangec, draw=none] table[x=judge, y=y] {data/rules_multistep.dat};
+\end{groupplot}
+\end{tikzpicture}

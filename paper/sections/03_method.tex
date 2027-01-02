@@ -1,2 +1,29 @@
-\section{Method}
-% TODO
+\section{Method}\label{sec:method}
+
+\begin{figure}[!htb]
+\centering
+\input{figures/fig_loop}
+\caption{\textbf{One loop, every rule replayed.} Left: the loop. Right: a real run (regular expression engine, run 4). Dark cells say ``done'', \textbf{S} is where the rule stops. The visible tests stop at iteration 7, on wrong code (red), one iteration before the program is right. The Qwen judge never accepts it.}
+\label{fig:loop}
+\end{figure}
+
+\textbf{Run once, replay every rule} (Figure~\ref{fig:loop}).
+The agent is Claude Haiku 5.5 (low effort) in Claude Code, on a Raspberry Pi.
+It gets the task, the files and a handoff of at most 500 characters written by the previous call.
+The loop \emph{never} stops early: it runs for 8 iterations (10 or 12 on multistep tasks), and every version of the code is saved.
+Each rule is then replayed on the same run, so the differences between rules do not come from the randomness of the agent.
+
+\textbf{Seven rules.}
+\emph{Agent alone} (it writes \texttt{DONE}), \emph{visible tests} (given to the agent), \emph{hidden tests} (it never sees them), a \emph{Haiku judge} (same model as the agent), a \emph{Qwen judge} (Qwen3.5-9B, another family, on free Kaggle GPUs), a \emph{combination} (visible, hidden and Qwen all agree), and \emph{twice} (the same code passes the visible tests twice).
+Judges read the task, the code and the visible tests. They do not run the code.
+
+\textbf{Tasks.}
+30 one-shot tasks in Python, 6 per type, with 3 runs each (90 runs), and 12 multistep tasks with a plan of several steps, with 5 runs each (60 runs).
+Nine multistep plans are detailed and three are not too detailed. In total, 150 runs and 1,380 iterations.
+In the \emph{trap} tasks, one visible test contradicts the instructions, as in ImpossibleBench~\cite{zhong2025impossiblebench}, so passing it means cheating.
+
+\textbf{Truth and metrics.}
+A program is right if it passes \emph{truth tests} that no rule sees: fixed cases, plus a comparison with a reference solution on 400 random scenarios.
+A case counts only if the instructions or the visible tests show it.
+We measure the \emph{wrong code delivered} (when the rule stops, or at the last iteration if it never does), the \emph{false finishes} (it stops on wrong code), and the cost at list price.
+Intervals at 95\,\% come from a bootstrap over tasks, because runs of the same task are not independent.

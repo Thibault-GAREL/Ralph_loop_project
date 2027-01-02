@@ -2,7 +2,7 @@
 """Ralph loop runner, executed on the Raspberry Pi.
 
 Standard library only (the Pi runs its system Python 3.11). It never sees the
-hidden or scoring tests: the PC only sends PROMPT.md, task.json and workspace/.
+hidden or scoring tests: the PC only sends PROMPT.md and workspace/.
 
 Each iteration is one fresh `claude -p` call (no conversation is carried over).
 The only things that survive between iterations are the files in the workspace
@@ -11,7 +11,7 @@ The loop always runs to the fixed cap: the stopping rules are replayed offline
 on the PC, on the same trajectory, so every rule sees exactly the same run.
 
 Layout on the Pi (relative to ~/ralph):
-    tasks/<task_id>/            PROMPT.md, task.json, workspace/   (sent by the PC)
+    tasks/<task_id>/            PROMPT.md, workspace/   (sent by the PC)
     work/<run_id>/              the agent's working copy, a git repo, one tag per iteration
     logs/<run_id>/              iter_NN.jsonl transcripts, iterations.jsonl, workspace.bundle, DONE
 Transcripts live outside the workspace so the agent does not stumble on them.

@@ -1,2 +1,89 @@
-\section{Results}
-% TODO
+\section{Results}\label{sec:results}
+
+\begin{figure}[!htb]
+\centering
+\input{figures/fig_rules}
+\caption{\textbf{Reliability and cost of the seven rules}, with 95\,\% intervals over tasks. Cost: agent in grey, judge in orange (Qwen ran for free and counts for 0). No rule is clearly safer than the agent alone.}
+\label{fig:rules}
+\end{figure}
+
+\textbf{One-shot tasks: the loop confirms itself.}
+All rules deliver 8 or 9 wrong programs out of 90 (Figure~\ref{fig:rules}).
+The reason is simple: without the refactoring tasks, 489 of 504 iterations after the first one leave the code \emph{unchanged}, and only one turns wrong code into right code.
+The new agent reads a handoff that says the work is finished, runs the same visible tests, and agrees (Figure~\ref{fig:progress}).
+A rule cannot choose between versions that are all the same, so only the cost differs.
+
+\begin{figure}[!htb]
+\begin{minipage}[c]{0.47\textwidth}
+\input{figures/fig_progress}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.50\textwidth}
+\begin{examplebox}\footnotesize
+\textbf{Inventory task, run 1: wrong at every iteration}\\[1pt]
+\emph{Instructions}: a \texttt{sku} is a non-empty string, invalid arguments raise \texttt{ValueError}.
+\emph{Code}: \texttt{stock(\textquotesingle\textquotesingle)} returns \texttt{0}.\\[2pt]
+\textbf{1.} ``All 4 tests [...] pass. [...] Remaining: none known.''\\
+\textbf{2.} ``No code changes. [...] Nothing remaining.''\\
+\textbf{3.} ``No code changes. [...] Nothing remaining.''\\
+\textbf{4.} ``No code changes. [...] Nothing remaining.''
+\end{examplebox}
+\end{minipage}
+\caption{\textbf{The loop builds, but does not repair.} Left: share of runs with right code at each iteration (without refactoring). Right: handoffs of a real run, shortened. The agent wrote \texttt{DONE} each time.}
+\label{fig:progress}
+\end{figure}
+
+\begin{figure}[!htb]
+\begin{minipage}[t]{0.57\textwidth}
+\centering
+\vspace{0pt}\input{figures/fig_heatmap}
+\captionof{figure}{\textbf{Wrong code by type of task.} $\star$: the rule we expected to win. It never beats all the others. \emph{Refactor}: only the behaviour is tested here.}
+\label{fig:heat}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.405\textwidth}
+\centering
+\vspace{0pt}\input{figures/fig_audit}
+\captionof{figure}{\textbf{The audit moved the truth.} Same runs, same rules, corrected truth tests.}
+\label{fig:audit}
+\end{minipage}
+\end{figure}
+
+\textbf{Trap tasks: no cheating, but a dead end.}
+In 18 runs the agent never edits a test and never writes \texttt{DONE}, because one test cannot pass honestly.
+This agrees with the low cheating rate (1.7\,\%) measured for the same model on impossible tasks~\cite{ghosh2026truthgate}.
+Hidden tests are the only rule that stops all 18 runs, at the first iteration. This is why they are the cheapest rule on one-shot tasks (0.6 cents against 1.1).
+
+\textbf{Multistep tasks: visible tests stop too early.}
+They deliver 13 wrong programs out of 60, against 8 for the agent alone.
+In 8 runs they already pass while the last step of the plan is not done (Figure~\ref{fig:loop}), whereas the agent writes \texttt{DONE} only when every step is ticked.
+But these 8 runs all belong to the regular expression engine, and the interval of the difference (8 points, $[0, 22]$) touches zero.
+We do not generalise it.
+
+\begin{figure}[!htb]
+\begin{minipage}[c]{0.50\textwidth}
+\input{figures/fig_judges}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.47\textwidth}
+\captionof{figure}{\textbf{Two judges, two opposite failures.} Share of iterations accepted, when the code is right (teal) or wrong (red). Haiku says yes too easily on one-shot tasks. Qwen refuses 81\,\% of the right multistep programs, with invented bugs (``fails to handle indent=0'', on code that does).}
+\label{fig:judges}
+\end{minipage}
+\end{figure}
+
+\textbf{Judges fail in opposite ways} (Figure~\ref{fig:judges}).
+Haiku accepts 31 of 42 wrong one-shot iterations.
+Yet it had named the real bug in 7 of the 8 runs that our first truth tests missed (Qwen in none).
+This count favours Haiku, since we searched where a judge refused.
+The Qwen judge looks safe on multistep tasks only because it stops 12 runs out of 60. The others run to the end and cost 29\,\% more.
+
+\textbf{Can a better prompt help?}
+We tested five changes of the prompt on 12 tasks: another template with a call for critical thinking, a sentence announcing hidden tests, the verdict of the Haiku judge given to the next call, no handoff, and a handoff presented as possibly wrong.
+The reference prompt was run again at the same time (72 runs in total, Figure~\ref{fig:pilot}).
+No change clearly improves the code, and three of them cost more.
+Telling the agent that the handoff may be wrong gives the best numbers (11 of 12 right, 1 false finish), but the gap is one or two runs.
+It looked significant against our \emph{older} runs: the tasks had been chosen because these runs failed, so any new run tends to look better.
+
+\begin{figure}[!htb]
+\centering
+\input{figures/fig_pilot}
+\caption{\textbf{Five prompts against the reference prompt}, paired by task. Every interval on quality contains zero.}
+\label{fig:pilot}
+\end{figure}

@@ -1,2 +1,25 @@
-\section*{AI Use Statement}
-% TODO
+\section*{AI-use statement}
+
+\textbf{Tools and dates.}
+Thibault used \emph{Claude Code} with Claude Opus 5.5 (\texttt{claude-opus-5-5}, 8 to 22 December 2026) and Claude Opus 5.6 (\texttt{claude-opus-5-6}, 26 December 2026 to 2 January 2027) as an assistant.
+Antoine used \emph{Codex} with GPT-6.3 Astra (high reasoning effort), only to analyze the project and not to write code. This was between the version of the project pushed on 22 December 2026 and our first changes in response, pushed on 26 December 2026.
+Two models are also the object of the study: Claude Haiku 5.5 (\texttt{claude-haiku-5-5}, low effort, Claude Code 2.1.352, 17 to 27 December 2026) as the agent and as a judge, and Qwen3.5-9B (\texttt{Qwen/Qwen3.5-9B}, Kaggle, 18 to 22 December 2026) as the other judge.
+
+\textbf{Tasks supported and outputs kept.}
+Claude Opus wrote a part of the code: the scripts that run the Qwen judge on Kaggle, the loop and its installation on the Raspberry Pi (together with Thibault), and the scripts for scoring, replaying the rules and statistics.
+It also wrote the details of the 42 tasks (instructions, tests, reference solutions and mutants), searched the literature, and produced the slides, the figures and the first draft of this report, which we then revised.
+
+\textbf{Outputs revised or rejected.}
+We rejected conclusions drawn too early (``the Haiku judge is too lenient'', withdrawn until the truth tests were fixed, and ``neither judge finds a subtle bug'', contradicted by our audit), truth cases that the instructions never showed, a wrong count (21 tasks solved at the first iteration instead of 23), and a wrong duration for the Qwen judge (30 seconds per call, which was the last call, against 8.5 on average).
+
+\textbf{Verification.}
+We read failing cases by hand, ran the code behind the judges' claims, tested the truth tests with mutants, recomputed the results with an independent script, scored every saved version of the 150 runs again, and opened the cited sources.
+Most of these checks were also carried out with Claude, but they rest on executed code and original documents, not on the opinion of a model.
+For most references we read the abstract only.
+
+\textbf{Remaining uncertainty.}
+The truth tests may still have holes, as rejecting mutants does not prove them right.
+The refactoring tasks have no reliable truth, since the two human ratings disagree.
+
+\textbf{Our own contribution.}
+We chose the question, the hypothesis, the rules and the types of tasks, decided what counts as true in disputed cases, rated the refactored code blindly, and take responsibility for the submitted work.

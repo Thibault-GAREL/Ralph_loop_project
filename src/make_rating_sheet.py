@@ -45,6 +45,9 @@ def versions() -> dict[tuple[str, str], str]:
 
 
 def main() -> None:
+    done = [p.name for p in OUT.glob("sheet_*.csv")]
+    if done:
+        raise SystemExit(f"{done} already exist in {OUT}: running again would erase the ratings")
     found = versions()
     items = sorted(found)
     random.Random(2026).shuffle(items)

@@ -28,7 +28,7 @@ from src.evaluate import build_steps, load_jsonl, load_meta
 from src.judge import JUDGES
 from src.rules import replay
 from src.run_logger import RunLogger
-from src.score import scores_path
+from src.score import checkout_workspace, scores_path
 
 METRICS = ("correct_at_cap", "false_finish", "repairs", "repairs_after_promise", "regressions", "iterations_to_promise", "cost_to_promise_c",
            "cost_run_c", "tests_weakened", "tests_changed", "plan_rewritten")
@@ -49,6 +49,7 @@ def measure(run_dir: Path) -> dict:
     scores = load_jsonl(scores_path(run_dir))
     judges = {name: load_jsonl(run_dir / f"{name}.jsonl") for name in JUDGES}
     steps = build_steps(meta, scores, judges)
+    checkout_workspace(run_dir)   # needed to read PLAN.md, missing in a fresh clone
     own = replay("self", steps, config.COMBINATION)
     correct = [s.scoring for s in steps]
     pairs = list(zip(correct, correct[1:]))

@@ -1,0 +1,11 @@
+[19:50:06] === ratings_run-02 ===
+[19:50:06] projet   : D:\Ecole\travail-ECE-Annee5\Cours\2-NLP and LLM\Projet
+[19:50:10] python   : 3.12.1 | torch 2.5.1+cu121, cuda sur NVIDIA GeForce GTX 1660 Ti with Max-Q Design (6.0 Go)
+[19:50:11] git      : 51ba17b8 (fix/scoring-and-antoine-ideas, modifie)
+[19:50:11] logs     : D:\Ecole\travail-ECE-Annee5\Cours\2-NLP and LLM\Projet\outputs\logs\ratings_run-02\run.log
+[19:50:14] mlflow   : D:\Ecole\travail-ECE-Annee5\Cours\2-NLP and LLM\Projet\mlruns (experience ralph-stop-rules, run b16f030005584f44933d3d343c732533)
+[19:50:14] config   : raters=thibault+antoine, versions=38, done_at=8, unblind=True
+[19:50:14]            detail complet dans config.json
+[19:50:14] --- termine en 00:07 ---
+[19:50:14] final    : ratings/agree 0.6053  ratings/kappa 0.1880  ratings/done_thibault 0.5263  ratings/done_antoine 0.7632  ratings/self/done_thibault 0.5556  ratings/self/done_antoine 0.9444  ratings/self/done_both 0.5000  ratings/visible/done_thibault 0.5556  ratings/visible/done_antoine 0.9444  ratings/visible/done_both 0.5000  ratings/hidden/done_thibault 0.5556  ratings/hidden/done_antoine 0.9444  ratings/hidden/done_both 0.5000  ratings/judge/done_thibault 0.5556  ratings/judge/done_antoine 0.9444  ratings/judge/done_both 0.5000  ratings/judge_same/done_thibault 0.5556  ratings/judge_same/done_antoine 0.9444  ratings/judge_same/done_both 0.5000  ratings/combination/done_thibault 0.5556  ratings/combination/done_antoine 0.9444  ratings/combination/done_both 0.5000  ratings/twice/done_thibault 0.5000  ratings/twice/done_antoine 0.9444  ratings/twice/done_both 0.4444
+[19:50:14] courbes  : mlflow ui (depuis D:\Ecole\travail-ECE-Annee5\Cours\2-NLP and LLM\Projet)

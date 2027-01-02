@@ -1,33 +1,38 @@
-\documentclass[10pt,a4paper,twocolumn]{article}
-\usepackage[T1]{fontenc}
-\usepackage[utf8]{inputenc}
-\usepackage[margin=1.8cm]{geometry}
-\usepackage{lmodern,microtype,booktabs,graphicx,amsmath,xcolor}
-\usepackage[hidelinks]{hyperref}
-\usepackage[numbers,sort&compress]{natbib}
+\documentclass{article}
 
-% Names that may change later: edit them here only
-\newcommand{\ralph}{Ralph loop}
-\newcommand{\pilot}{pilot}
+\input{preamble}
+\usepackage{multicol}
 
-\title{Can We Trust the End of a \ralph{}?\\ \large Comparing Stopping Rules Across Task Types}
-\author{Thibault GAREL \and Antoine GOUDEDRANCHE\\ \small IP Paris, M2, NLP and LLM (MDC\_53607\_EP), group 26}
-\date{January 2027}
+\title{Can We Trust the End of a Ralph Loop?}
+\renewcommand{\undertitle}{Comparing stopping rules for coding agents across task types}
+\renewcommand{\shorttitle}{Can we trust the end of a Ralph loop?}
+\author{\textbf{Thibault GAREL}\,{\small(ORCID \href{https://orcid.org/0009-0007-4736-7837}{0009-0007-4736-7837})}\quad\textbf{Antoine GOUDEDRANCHE}\\
+  {\small Group 26, Natural Language Processing and Large Language Models (MDC\_53607\_EP), IP Paris, January 2027}}
+\date{}
+\renewcommand{\headeright}{Project report}
 
 \begin{document}
 \maketitle
+
+% At most 4 pages, figures and tables included. References and AI-use statement do not count.
 \input{sections/00_abstract}
 \input{sections/01_introduction}
 \input{sections/02_related_work}
 \input{sections/03_method}
-\input{sections/04_experimental_setup}
+\input{sections/04_verification}
 \input{sections/05_results}
 \input{sections/06_discussion}
 \input{sections/07_conclusion}
 
-\bibliographystyle{plainnat}
-\bibliography{references}
-
-\appendix
+\clearpage
 \input{sections/08_ai_use_statement}
+
+\raggedcolumns
+\begin{multicols}{2}
+{\footnotesize
+\bibliographystyle{unsrtnat}
+\setlength{\bibsep}{1pt}
+\bibliography{references}}
+\end{multicols}
+
 \end{document}

@@ -1,2 +1,9 @@
-\section{Related Work}
-% TODO
+\textbf{What is known.}
+Yang et al.~\cite{yang2026done} replay stopping rules on recorded runs of SWE-bench, and we reuse this idea and their rule ``the same code passes twice''.
+They study one type of task and agents that keep their context.
+LLMs struggle to correct themselves without external feedback~\cite{huang2024selfcorrect}, passing the given tests does not prove that code is right~\cite{liu2023evalplus}, and judges favour their own model family~\cite{awuni2026family}.
+We add a fresh context at each round, a comparison \emph{by type of task}, a judge from another family, and the cost, as recommended for agents~\cite{kapoor2024agents}.
+
+\textbf{Hypothesis} (submitted before the experiments).
+The best rule depends on the risk of the task: the agent alone for \emph{simple} tasks, visible tests for \emph{ambiguous} ones, hidden tests against \emph{reward hacking}, a judge from another family when the result is \emph{hard to test}, and a combination for \emph{complex} tasks.
+It is supported if the expected rule delivers less wrong code than the others on its type, and challenged if the rules are equal or if another one wins.

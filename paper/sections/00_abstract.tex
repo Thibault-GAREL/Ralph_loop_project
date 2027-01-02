@@ -1,4 +1,9 @@
-egin{abstract}
-% TODO
-nd{abstract}
-% TODO
+\begin{abstract}
+A Ralph loop calls a coding agent again and again on the same task, with a fresh context each time, until something says ``done''.
+We ask which stopping rule gives an end we can trust, and at what cost.
+We ran Claude Haiku 150 times on 42 programming tasks, always up to a fixed number of iterations, and replayed seven stopping rules on the same runs.
+\textbf{Our hypothesis, that each type of task has its own best rule, is mostly not supported.}
+On one-shot tasks every rule delivers 8 or 9 wrong programs out of 90, because the loop almost never repairs its own code.
+On multistep tasks, stopping at the first success of the visible tests delivers the most wrong code (13 of 60, against 8 for the agent's own ``done''), but this gap comes from a single family of tasks.
+Checking the AI changed our conclusions: an audit of the truth tests written by an AI turned 8 runs from right to wrong.
+\end{abstract}

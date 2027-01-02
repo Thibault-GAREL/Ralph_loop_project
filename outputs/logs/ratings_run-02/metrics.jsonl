@@ -1,0 +1,8 @@
+{"t": 7.271, "ratings/agree": 0.6052631578947368, "ratings/kappa": 0.18803418803418806, "ratings/done_thibault": 0.5263157894736842, "ratings/done_antoine": 0.7631578947368421}
+{"t": 7.3, "ratings/self/done_thibault": 0.5555555555555556, "ratings/self/done_antoine": 0.9444444444444444, "ratings/self/done_both": 0.5}
+{"t": 7.304, "ratings/visible/done_thibault": 0.5555555555555556, "ratings/visible/done_antoine": 0.9444444444444444, "ratings/visible/done_both": 0.5}
+{"t": 7.311, "ratings/hidden/done_thibault": 0.5555555555555556, "ratings/hidden/done_antoine": 0.9444444444444444, "ratings/hidden/done_both": 0.5}
+{"t": 7.319, "ratings/judge/done_thibault": 0.5555555555555556, "ratings/judge/done_antoine": 0.9444444444444444, "ratings/judge/done_both": 0.5}
+{"t": 7.329, "ratings/judge_same/done_thibault": 0.5555555555555556, "ratings/judge_same/done_antoine": 0.9444444444444444, "ratings/judge_same/done_both": 0.5}
+{"t": 7.335, "ratings/combination/done_thibault": 0.5555555555555556, "ratings/combination/done_antoine": 0.9444444444444444, "ratings/combination/done_both": 0.5}
+{"t": 7.34, "ratings/twice/done_thibault": 0.5, "ratings/twice/done_antoine": 0.9444444444444444, "ratings/twice/done_both": 0.4444444444444444}

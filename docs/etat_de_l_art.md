@@ -54,7 +54,7 @@ Personne n'a encore comparé des règles d'arrêt **par type de tâche**, dans u
 | **Juge d'une autre famille** | Un juge favorise ses propres textes. Il favorise aussi sa famille : « positive same-family lift (3.4-8.4 percentage points) ». Une partie de la préférence pour soi est légitime (les sorties sont vraiment meilleures). | Panickssery et al. (2024) `[résumé]` https://arxiv.org/abs/2404.13076 · Awuni et al. (2026) `[résumé]` https://arxiv.org/abs/2609.17857 · Chen et al. (2025) `[résumé]` https://arxiv.org/abs/2504.03846 · Zheng et al. (2023) `[résumé]` https://arxiv.org/abs/2306.05685 |
 | **Combinaison** | Un juge et une trace non modifiable « caught different things », d'où l'intérêt de combiner. Sur 55 tricheries, le juge les attrape toutes, les règles fixes 27. | Ghosh (2026), Truthgate `[résumé]` https://arxiv.org/abs/2611.23335 |
 
-¹ Auteurs d'EvilGenie non relevés, à noter depuis la page arXiv avant de citer.
+¹ Gabor, Lynch et Rosenfeld (relevé sur arXiv le 2027-01-02).
 
 ---
 

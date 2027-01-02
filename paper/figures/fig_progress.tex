@@ -1,0 +1,8 @@
+% Share of runs whose code is right at each iteration. Data: make_data.py
+\begin{tikzpicture}
+\begin{axis}[paperplot, width=\linewidth, height=3.9cm, ymin=0, ymax=105, xmin=0.7, xmax=12.3, xtick={1,2,4,6,8,10,12}, ytick={0,50,100},
+  xlabel={iteration}, ylabel={right code (\%) $\uparrow$}, every axis plot/.append style={line width=1pt, mark size=1.5pt}]
+  \addplot[teal, mark=*] table[x=iter, y=right] {data/progress_oneshot.dat} node[pos=0.0, above right, font=\scriptsize, xshift=-3pt] {one-shot: flat from the start};
+  \addplot[orangec, mark=*] table[x=iter, y=right] {data/progress_multistep.dat} node[pos=0.42, right, font=\scriptsize, xshift=5pt, yshift=-5pt] {multistep: built step by step};
+\end{axis}
+\end{tikzpicture}

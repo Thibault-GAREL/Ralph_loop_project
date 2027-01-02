@@ -1,0 +1,10 @@
+% Wrong code delivered out of 60 multistep runs, before and after the audit of the scoring tests
+\begin{tikzpicture}
+\begin{axis}[paperplot, width=0.94\linewidth, height=3.75cm, xmin=0, xmax=15, ymin=0.4, ymax=7.6, ytick={1,...,7}, y tick style={draw=none},
+  yticklabels={Twice, Combination, Qwen judge, Haiku judge, Hidden tests, Visible tests, Agent alone},
+  xlabel={wrong code out of 60 multistep runs $\downarrow$}, legend columns=2, legend style={at={(0.4,1.0)}, anchor=south}]
+  \addplot+[only marks, mark=o, mark size=2pt, soft, mark options={line width=0.8pt}, error bars/.cd, x dir=plus, x explicit, error bar style={line width=0.8pt, greyc}, error mark options={draw=none, mark size=0pt}]
+    table[x=before, y=y, x error expr=\thisrow{wrong}-\thisrow{before}] {data/rules_multistep.dat}; \addlegendentry{before the audit~~}
+  \addplot+[only marks, mark=*, mark size=2pt, badc, mark options={fill=badc}] table[x=wrong, y=y] {data/rules_multistep.dat}; \addlegendentry{after}
+\end{axis}
+\end{tikzpicture}

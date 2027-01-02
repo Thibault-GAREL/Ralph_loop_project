@@ -24,7 +24,7 @@ from pathlib import Path
 from tqdm import tqdm
 
 from src.config import config
-from src.score import SCORES_V1, run_suite, scores_path, suite_dir
+from src.score import SCORES_V1, checkout_workspace, run_suite, scores_path, suite_dir
 
 WORKERS = 8
 
@@ -55,6 +55,7 @@ def main() -> None:
         if run_dir.name.startswith(prefixes) and (run_dir / SCORES_V1).exists():
             task_dir = config.TASKS_DIR / json.loads((run_dir / "iterations.jsonl").read_text().splitlines()[0])["task_id"]
             rows = [json.loads(x) for x in (run_dir / SCORES_V1).read_text(encoding="utf-8").splitlines()]
+            checkout_workspace(run_dir)
             jobs += [(run_dir, row, task_dir) for row in rows]
     with ThreadPoolExecutor(WORKERS) as pool:
         news = list(tqdm(pool.map(lambda job: rescore_snapshot(*job), jobs), total=len(jobs),

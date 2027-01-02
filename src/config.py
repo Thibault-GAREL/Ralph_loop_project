@@ -20,10 +20,10 @@ class Config(BaseModel):
     # Agent (runs on the Raspberry Pi through Claude Code headless)
     AGENT_MODEL: str = "haiku"
     AGENT_EFFORT: str = "low"         # the pilot at default effort solved 4 of 5 tasks at iteration 1
-    MAX_ITERATIONS: int = 8           # fixed cap, every run goes to the end (offline replay)
+    MAX_ITERATIONS: int = 8           # one-shot tasks. Multistep: 10 (m1 to m6) or 12 (m7 to m9, n7 to n9)
     HANDOFF_MAX_CHARS: int = 500      # summary passed from one iteration to the next
     ITERATION_TIMEOUT_S: int = 900    # one claude -p call
-    REPETITIONS: int = 3              # runs per task, the agent is not deterministic
+    REPETITIONS: int = 3              # one-shot tasks, the agent is not deterministic. Multistep: 5
 
     # Scoring (runs on the PC, never on the Pi)
     TEST_TIMEOUT_S: int = 120

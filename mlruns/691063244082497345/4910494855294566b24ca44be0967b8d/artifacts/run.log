@@ -1,0 +1,11 @@
+[18:11:20] === ratings_run-01 ===
+[18:11:20] projet   : D:\Ecole\travail-ECE-Annee5\Cours\2-NLP and LLM\Projet
+[18:11:25] python   : 3.12.1 | torch 2.5.1+cu121, cuda sur NVIDIA GeForce GTX 1660 Ti with Max-Q Design (6.0 Go)
+[18:11:26] git      : 51ba17b8 (fix/scoring-and-antoine-ideas, modifie)
+[18:11:26] logs     : D:\Ecole\travail-ECE-Annee5\Cours\2-NLP and LLM\Projet\outputs\logs\ratings_run-01\run.log
+[18:11:29] mlflow   : D:\Ecole\travail-ECE-Annee5\Cours\2-NLP and LLM\Projet\mlruns (experience ralph-stop-rules, run 4910494855294566b24ca44be0967b8d)
+[18:11:29] config   : raters=thibault+antoine, versions=38, done_at=8, unblind=False
+[18:11:29]            detail complet dans config.json
+[18:11:29] --- termine en 00:09 ---
+[18:11:29] final    : ratings/agree 0.6053  ratings/kappa 0.1880  ratings/done_thibault 0.5263  ratings/done_antoine 0.7632
+[18:11:29] courbes  : mlflow ui (depuis D:\Ecole\travail-ECE-Annee5\Cours\2-NLP and LLM\Projet)
